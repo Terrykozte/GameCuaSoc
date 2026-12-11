@@ -153,19 +153,36 @@ export function createStaticServer({ silent = false } = {}) {
 // Direct CLI invocation
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
-  const port = Number(process.env.PORT || 3000);
+  const startPort = Number(process.env.PORT || 3000);
   const host = process.env.HOST || '0.0.0.0';
   const server = createStaticServer();
 
-  server.listen(port, host, () => {
+  let currentPort = startPort;
+  const maxAttempts = 20;
+
+  server.on('error', (err) => {
+    if (err && err.code === 'EADDRINUSE' && currentPort - startPort < maxAttempts) {
+      const busy = currentPort;
+      currentPort += 1;
+      console.log(`⚠️  Cổng ${busy} đang được sử dụng, tự động thử cổng ${currentPort}...`);
+      server.listen(currentPort, host);
+      return;
+    }
+    console.error('❌ Không thể khởi động dev server:', err.message);
+    process.exit(1);
+  });
+
+  server.on('listening', () => {
     const ips = getLanIps();
     console.log('\n🚀 Game Của Sóc — Dev Server đang chạy (mô phỏng chuẩn Vercel)');
-    console.log(`   ➜  Local:   http://localhost:${port}/`);
+    console.log(`   ➜  Local:   http://localhost:${currentPort}/`);
     for (const ip of ips) {
-      console.log(`   ➜  Network: http://${ip}:${port}/  (dùng link này để quét QR trên điện thoại cùng Wi-Fi)`);
+      console.log(`   ➜  Network: http://${ip}:${currentPort}/  (dùng link này để quét QR trên điện thoại cùng Wi-Fi)`);
     }
     console.log('   ➜  Nhấn Ctrl+C để dừng server.\n');
   });
+
+  server.listen(currentPort, host);
 
   const shutdown = () => {
     server.close(() => process.exit(0));
