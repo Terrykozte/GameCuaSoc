@@ -3,494 +3,516 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#110b0f">
-  <meta name="description" content="Game Của Sóc — Bộ ba trò chơi suy luận xã hội cho nhóm 5–20 người: Ma Sói, Kịch Bản Sát và Đêm Đấu Tố. Chơi ngay trên trình duyệt, không cần cài app, hỗ trợ quét mã QR và chơi online.">
-  <meta name="keywords" content="Ma Sói, Kịch Bản Sát, Đêm Đấu Tố, board game online, trò chơi nhóm, suy luận xã hội, Game Của Sóc">
+  <meta name="theme-color" content="#13111c" id="themeColorMeta">
+  <meta name="description" content="Game Của Sóc — Chọn nhanh Ma Sói, Kịch Bản Sát hoặc Đêm Đấu Tố để chơi ngay trên điện thoại và máy tính, hỗ trợ quét mã QR và chơi online.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:site_name" content="Game Của Sóc">
-  <meta property="og:title" content="Game Của Sóc — Đêm Nay Ai Chết?">
-  <meta property="og:description" content="Ba trò chơi suy luận xã hội cho hội bạn 5–20 người: Ma Sói, Kịch Bản Sát, Đêm Đấu Tố. Quét mã QR vào phòng ngay trên trình duyệt.">
+  <meta property="og:title" content="Game Của Sóc — Chọn game chơi ngay">
+  <meta property="og:description" content="Ma Sói · Kịch Bản Sát · Đêm Đấu Tố — Chơi ngay trên điện thoại hoặc máy tính, không cần cài app.">
   <meta property="og:image" content="/og-image.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Game Của Sóc — Đêm Nay Ai Chết?">
-  <meta name="twitter:description" content="Ma Sói · Kịch Bản Sát · Đêm Đấu Tố — Mở phòng nhóm ngay trên trình duyệt, không cần cài đặt.">
-  <title>Game Của Sóc — Đêm Nay Ai Chết?</title>
+  <meta name="twitter:title" content="Game Của Sóc — Chọn game chơi ngay">
+  <meta name="twitter:description" content="Ma Sói · Kịch Bản Sát · Đêm Đấu Tố — Mở phòng nhanh, quét QR là vào chơi.">
+  <title>Game Của Sóc — Chọn game chơi ngay</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('gcs-theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
-      --bg: #110b0f;
-      --bg-soft: #170f14;
-      --sf: #1c1418;
-      --sf2: #261b20;
-      --ln: #3a2a31;
-      --ln-hi: #553c47;
-      --ink: #f3e9de;
-      --mu: #bfae9f;
-      --red: #e0313f;
-      --red-hi: #ff4b58;
-      --tl: #4fb8a8;
-      --pu: #b07cff;
-      --gold: #f0b95c;
+      --bg: #13111c;
+      --bg-glow: rgba(229, 72, 88, 0.16);
+      --bg-glow2: rgba(143, 103, 245, 0.12);
+      --surface: #1d1a29;
+      --surface-2: #272336;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-hi: rgba(255, 255, 255, 0.22);
+      --text: #f7f4f0;
+      --muted: #b8b1c7;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      --topbar-bg: rgba(19, 17, 28, 0.84);
+      --badge-bg: rgba(19, 17, 28, 0.78);
+      --badge-text: #f7f4f0;
+      --pill-active-bg: #f7f4f0;
+      --pill-active-text: #13111c;
+      --ok: #26c6a8;
+      --red: #e54858;
+      --radius: 20px;
     }
-    * { box-sizing: border-box; }
+
+    :root[data-theme="light"] {
+      --bg: #f7f5f0;
+      --bg-glow: rgba(229, 72, 88, 0.08);
+      --bg-glow2: rgba(143, 103, 245, 0.08);
+      --surface: #ffffff;
+      --surface-2: #f1ede6;
+      --border: rgba(28, 22, 38, 0.10);
+      --border-hi: rgba(28, 22, 38, 0.22);
+      --text: #1b1626;
+      --muted: #5c546e;
+      --shadow: 0 8px 24px rgba(27, 22, 38, 0.07);
+      --topbar-bg: rgba(247, 245, 240, 0.88);
+      --badge-bg: rgba(27, 22, 38, 0.76);
+      --badge-text: #ffffff;
+      --pill-active-bg: #1b1626;
+      --pill-active-text: #ffffff;
+      --ok: #0e9f84;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
     html, body {
       margin: 0;
+      padding: 0;
       background: var(--bg);
-      color: var(--ink);
-      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
     body {
-      min-height: 100vh;
-      background:
-        radial-gradient(1200px 620px at 50% -220px, #431020 0%, transparent 72%),
-        radial-gradient(700px 420px at 90% 25%, rgba(176, 124, 255, 0.08) 0%, transparent 70%),
-        var(--bg);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(880px 420px at 18% -120px, var(--bg-glow), transparent 65%),
+        radial-gradient(760px 420px at 88% -80px, var(--bg-glow2), transparent 65%);
+      background-repeat: no-repeat;
     }
     a { color: inherit; }
     button { font: inherit; color: inherit; cursor: pointer; }
-    :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 8px; }
+    :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 10px; }
 
-    /* Top bar */
+    /* Compact sticky header */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(17, 11, 15, 0.84);
+      z-index: 20;
+      background: var(--topbar-bg);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(58, 42, 49, 0.8);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
     }
     .topbar-in {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 12px;
     }
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      font-weight: 700;
-      letter-spacing: -0.2px;
+      font-weight: 800;
       font-size: 17px;
-      white-space: nowrap;
+      letter-spacing: -0.02em;
     }
     .brand img {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       display: block;
+      flex: none;
     }
-    .nav {
-      margin-left: auto;
+    .top-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
-    .nav a {
-      text-decoration: none;
-      color: var(--mu);
-      font-size: 14px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 999px;
-      transition: color .15s, background .15s;
-    }
-    .nav a:hover { color: var(--ink); background: var(--sf2); }
-    .btn {
+    .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 14px;
       border-radius: 999px;
-      border: 1px solid var(--ln);
-      background: var(--sf2);
-      color: var(--ink);
-      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
       font-size: 14px;
-      text-decoration: none;
-      transition: transform .15s, border-color .15s, background .15s;
-      white-space: nowrap;
-    }
-    .btn:hover { transform: translateY(-1px); border-color: var(--ln-hi); }
-    .btn.primary {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(224, 49, 63, 0.28);
-    }
-    .btn.primary:hover { background: var(--red-hi); border-color: var(--red-hi); }
-    .btn.ghost { background: transparent; }
-    @media (max-width: 680px) {
-      .nav a.hide-sm { display: none; }
-    }
-
-    main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 36px 18px 72px;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 18px 0 36px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
       font-weight: 600;
-      color: var(--gold);
-      background: rgba(240, 185, 92, 0.1);
-      border: 1px solid rgba(240, 185, 92, 0.28);
-      padding: 5px 13px;
-      border-radius: 999px;
-      margin-bottom: 16px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
     }
-    .eyebrow .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--tl);
-      box-shadow: 0 0 0 4px rgba(79, 184, 168, 0.22);
-    }
-    h1 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-weight: 900;
-      font-size: clamp(40px, 8vw, 68px);
-      line-height: 1.04;
-      margin: 0 0 14px;
-      letter-spacing: -0.6px;
-    }
-    h1 span { color: var(--red); }
-    .lead {
-      color: var(--mu);
-      max-width: 62ch;
-      font-size: 17px;
-      margin: 0 0 24px;
-    }
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-    @media (max-width: 720px) {
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    .stat {
-      background: rgba(28, 20, 24, 0.85);
-      border: 1px solid var(--ln);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-    .stat b {
-      display: block;
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 24px;
-      color: var(--ink);
-      line-height: 1.15;
-    }
-    .stat span { font-size: 13px; color: var(--mu); }
+    .icon-btn:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+    .icon-btn:active { transform: translateY(0); }
+    .icon-btn.square { width: 40px; padding: 0; font-size: 17px; }
 
-    /* Section heading & filters */
-    .sec { margin-top: 44px; }
-    .sec-head {
+    /* Main container */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+    }
+    @media (min-width: 768px) {
+      main { padding: 30px 24px 48px; }
+    }
+
+    /* Compact Intro + Filter Bar */
+    .head {
       display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
-    .sec-head h2 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(26px, 4vw, 34px);
+    @media (min-width: 860px) {
+      .head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+    }
+    .head h1 {
       margin: 0 0 4px;
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 800;
       line-height: 1.15;
+      letter-spacing: -0.025em;
     }
-    .sec-head p { margin: 0; color: var(--mu); font-size: 15px; }
+    .head h1 span { color: var(--red); }
+    .head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 52ch;
+    }
+
+    /* Touch-friendly horizontal filter pills */
     .filters {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
     }
+    .filters::-webkit-scrollbar { display: none; }
     .fbtn {
-      padding: 7px 14px;
+      flex: none;
+      min-height: 40px;
+      padding: 0 15px;
       border-radius: 999px;
-      border: 1px solid var(--ln);
-      background: var(--sf);
-      color: var(--mu);
-      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 14px;
       font-weight: 600;
-      transition: all .15s;
+      transition: all 0.15s ease;
     }
-    .fbtn:hover { color: var(--ink); border-color: var(--ln-hi); }
+    .fbtn:hover { color: var(--text); border-color: var(--border-hi); }
     .fbtn[aria-pressed="true"] {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border-color: var(--pill-active-bg);
     }
 
-    /* Game cards */
+    /* Game Grid: 1 col mobile, 2 col tablet, 3 col desktop */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
+      grid-template-columns: 1fr;
+      gap: 16px;
     }
-    a.g {
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 960px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    }
+
+    /* Game Card */
+    a.card {
       display: flex;
       flex-direction: column;
       text-decoration: none;
       color: inherit;
-      background: var(--sf);
-      border: 1px solid var(--ln);
-      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       overflow: hidden;
-      transition: transform .18s, border-color .18s, box-shadow .18s;
-      position: relative;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    a.g[hidden] { display: none; }
-    a.g:hover, a.g:focus-visible {
+    a.card[hidden] { display: none; }
+    a.card:hover {
       transform: translateY(-4px);
-      border-color: var(--c);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+      border-color: var(--accent);
     }
-    .art-wrap { position: relative; }
-    .art { height: 164px; display: block; width: 100%; }
-    .pill-live {
+    a.card:active { transform: translateY(-1px); }
+
+    .cover {
+      position: relative;
+      height: 132px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    @media (min-width: 960px) {
+      .cover { height: 152px; }
+    }
+    .cover svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .cover-badges {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(17, 11, 15, 0.86);
-      border: 1px solid var(--tl);
-      color: #b7f5ea;
-      display: none;
+      inset: 10px 12px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .chip-top {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--badge-bg);
+      color: var(--badge-text);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
-    .pill-live.show { display: inline-flex; }
-    .pill-live::before {
+    .chip-live {
+      display: none;
+      border: 1px solid var(--ok);
+      color: #bff8ec;
+    }
+    .chip-live.show { display: inline-flex; }
+    .chip-live::before {
       content: "";
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--tl);
+      background: var(--ok);
     }
-    .b {
-      padding: 18px 20px 22px;
+
+    .card-body {
+      padding: 16px 18px 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       flex: 1;
     }
-    .b-top {
+    .title-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
     }
-    .b h3 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 26px;
+    .card-body h2 {
       margin: 0;
-      line-height: 1.15;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
     }
-    .b .dur {
-      font-size: 12px;
-      color: var(--mu);
+    .time {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
       white-space: nowrap;
     }
-    .b p { margin: 0; color: var(--mu); font-size: 14.5px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
     .tags span {
       font-size: 12.5px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--sf2);
-      border: 1px solid var(--ln);
-      color: var(--ink);
-    }
-    .session-note {
-      font-size: 12.5px;
-      color: var(--tl);
       font-weight: 600;
-      display: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
-    .session-note.show { display: block; }
-    .go {
+    .saved-info {
+      display: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ok);
+      background: color-mix(in srgb, var(--ok) 12%, transparent);
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+    .saved-info.show { display: block; }
+
+    .cta {
       margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid rgba(58, 42, 49, 0.65);
+      min-height: 46px;
+      border-radius: 13px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-weight: 700;
-      color: var(--c);
-      font-size: 15px;
+      justify-content: center;
+      gap: 8px;
+      transition: filter 0.15s ease;
     }
+    a.card:hover .cta { filter: brightness(1.08); }
 
-    /* Steps */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    @media (max-width: 780px) {
-      .steps { grid-template-columns: 1fr; }
-    }
-    .step-card {
-      background: var(--sf);
-      border: 1px solid var(--ln);
+    /* Compact Quick-Guide Strip */
+    .quick-strip {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
     }
-    .step-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(224, 49, 63, 0.14);
-      border: 1px solid rgba(224, 49, 63, 0.45);
-      color: #ff8e97;
-      font-weight: 700;
+    @media (min-width: 768px) {
+      .quick-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        padding: 16px 20px;
+      }
+    }
+    .qitem {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .qnum {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 14px;
       display: grid;
       place-items: center;
-      margin-bottom: 12px;
+      flex: none;
     }
-    .step-card h3 { margin: 0 0 6px; font-size: 17px; }
-    .step-card p { margin: 0; color: var(--mu); font-size: 14.5px; }
+    .qitem b { display: block; font-size: 14px; line-height: 1.3; }
+    .qitem span { display: block; font-size: 13px; color: var(--muted); }
 
-    /* FAQ */
-    .faq { display: grid; gap: 10px; }
-    details.qa {
-      background: var(--sf);
-      border: 1px solid var(--ln);
-      border-radius: 14px;
-      padding: 14px 18px;
+    /* Optional collapsible help */
+    details.help-box {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
     }
-    details.qa[open] { border-color: var(--ln-hi); }
-    details.qa summary {
+    details.help-box summary {
       cursor: pointer;
+      list-style: none;
+      font-size: 14px;
       font-weight: 700;
-      list-style: none;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    details.qa summary::-webkit-details-marker { display: none; }
-    details.qa summary::after {
-      content: "+";
-      font-size: 20px;
-      color: var(--mu);
-      line-height: 1;
-    }
-    details.qa[open] summary::after { content: "−"; color: var(--red); }
-    details.qa p { margin: 10px 0 0; color: var(--mu); font-size: 14.5px; }
-    .util-bar {
-      margin-top: 16px;
-      background: var(--sf);
-      border: 1px dashed var(--ln);
-      border-radius: 14px;
-      padding: 14px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .util-bar span { color: var(--mu); font-size: 14px; }
-
-    /* Footer */
-    footer.site-footer {
-      border-top: 1px solid var(--ln);
-      background: rgba(11, 7, 9, 0.72);
-      margin-top: 24px;
-    }
-    .footer-in {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 32px 18px 40px;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 24px;
-    }
-    @media (max-width: 720px) {
-      .footer-in { grid-template-columns: 1fr; }
-    }
-    .footer-in h4 {
-      margin: 0 0 10px;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--ink);
-    }
-    .footer-in p { margin: 0; color: var(--mu); font-size: 14px; max-width: 40ch; }
-    .footer-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 8px;
-      font-size: 14px;
-      color: var(--mu);
-    }
-    .footer-links a { text-decoration: none; }
-    .footer-links a:hover { color: var(--ink); }
-    .footer-bottom {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 16px 18px 28px;
-      border-top: 1px solid rgba(58, 42, 49, 0.6);
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 13px;
-      color: var(--mu);
+      min-height: 28px;
     }
+    details.help-box summary::-webkit-details-marker { display: none; }
+    details.help-box summary::after {
+      content: "Xem thêm";
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    details.help-box[open] summary::after { content: "Thu gọn"; }
+    .help-grid {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .help-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    }
+    .help-grid p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .help-grid strong { display: block; color: var(--text); margin-bottom: 2px; font-size: 14px; }
+
+    /* Minimal Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+    }
+    .footer-in {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .footer-links a:hover,
+    .footer-links button:hover { color: var(--text); }
 
     /* Toast */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 22px;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--sf2);
-      border: 1px solid var(--tl);
-      color: var(--ink);
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(14px);
+      background: var(--text);
+      color: var(--bg);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
       opacity: 0;
       pointer-events: none;
-      transition: opacity .2s, transform .2s;
-      z-index: 60;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
@@ -499,209 +521,175 @@
   <header class="topbar">
     <div class="topbar-in">
       <a class="brand" href="/">
-        <img src="/favicon.svg" alt="" width="32" height="32">
+        <img src="/favicon.svg" alt="" width="34" height="34">
         <span>Game Của Sóc</span>
       </a>
-      <nav class="nav" aria-label="Điều hướng chính">
-        <a href="#games">Kho game</a>
-        <a href="#how" class="hide-sm">Cách tổ chức</a>
-        <a href="#faq" class="hide-sm">Hỏi đáp</a>
-        <button type="button" class="btn" id="shareBtn">Chia sẻ</button>
-      </nav>
+      <div class="top-actions">
+        <button type="button" class="icon-btn square" id="themeBtn" aria-label="Đổi giao diện sáng hoặc tối" title="Đổi giao diện Sáng / Tối">☀️</button>
+        <button type="button" class="icon-btn" id="shareBtn">Chia sẻ</button>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Chơi trực tiếp trên trình duyệt · Không cần cài app</div>
-      <h1>Đêm nay <span>ai chết?</span></h1>
-      <p class="lead">Cổng trò chơi suy luận xã hội cho hội bạn, teambuilding và tụ họp cuối tuần. Quản trò mở phòng trên một máy, người chơi chỉ cần quét mã QR bằng điện thoại để vào ngay.</p>
-      <div class="hero-cta">
-        <a class="btn primary" href="#games">Chọn trò chơi ngay ↓</a>
-        <a class="btn" href="#how">Xem cách mở phòng</a>
+    <section class="head" aria-label="Chọn trò chơi">
+      <div>
+        <h1>Đêm nay <span>chơi gì?</span></h1>
+        <p>Chọn trò bên dưới để vào ngay trên điện thoại hoặc máy tính — không cần cài app.</p>
       </div>
-      <div class="stats" aria-label="Thông số nổi bật">
-        <div class="stat"><b>3 tựa game</b><span>Ma Sói · Kịch Bản Sát · Đấu Tố</span></div>
-        <div class="stat"><b>5 – 20 người</b><span>Linh hoạt nhóm nhỏ tới tiệc lớn</span></div>
-        <div class="stat"><b>Quét mã QR</b><span>Vào phòng trong 5 giây, không đăng ký</span></div>
-        <div class="stat"><b>Tự lưu ván</b><span>Rớt mạng hay đổi máy vẫn vào lại được</span></div>
+      <div class="filters" role="group" aria-label="Lọc nhanh chế độ chơi">
+        <button type="button" class="fbtn" data-filter="all" aria-pressed="true">Tất cả</button>
+        <button type="button" class="fbtn" data-filter="qr" aria-pressed="false">Quét QR</button>
+        <button type="button" class="fbtn" data-filter="online" aria-pressed="false">Online</button>
+        <button type="button" class="fbtn" data-filter="single" aria-pressed="false">1 máy</button>
       </div>
     </section>
 
-    <section class="sec" id="games" aria-labelledby="games-title">
-      <div class="sec-head">
-        <div>
-          <h2 id="games-title">Kho trò chơi</h2>
-          <p>Lọc theo hình thức chơi của nhóm bạn tối nay.</p>
+    <section class="grid" id="games" aria-label="Danh sách trò chơi">
+      <!-- Ma Sói -->
+      <a class="card" href="/masoi/" style="--accent:#e54858" data-modes="qr single">
+        <div class="cover">
+          <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#200d1b"/><stop offset="100%" stop-color="#6b182c"/></linearGradient></defs>
+            <rect width="320" height="150" fill="url(#g1)"/>
+            <circle cx="240" cy="48" r="25" fill="#f7efe5"/>
+            <circle cx="250" cy="42" r="21" fill="#2c0f1d" opacity="0.28"/>
+            <path d="M0 150 L0 112 L34 94 L56 108 L82 84 L108 104 L138 88 L168 112 L200 92 L236 108 L268 88 L302 104 L320 96 L320 150Z" fill="#0d0710"/>
+            <path d="M120 118 l10 -26 l8 14 l10 -4 l4 -16 l8 20 l-2 12 l-14 6 l-20 -2Z" fill="#0d0710"/>
+            <circle cx="142" cy="104" r="2.3" fill="#ff5b6b"/>
+            <circle cx="151" cy="103" r="2.3" fill="#ff5b6b"/>
+          </svg>
+          <div class="cover-badges">
+            <span class="chip-top">5–20 người</span>
+            <span class="chip-top chip-live" data-badge="masoi">Đang lưu</span>
+          </div>
         </div>
-        <div class="filters" role="group" aria-label="Lọc theo chế độ chơi">
-          <button type="button" class="fbtn" data-filter="all" aria-pressed="true">Tất cả (3)</button>
-          <button type="button" class="fbtn" data-filter="qr" aria-pressed="false">Quét QR</button>
-          <button type="button" class="fbtn" data-filter="online" aria-pressed="false">Online từ xa</button>
-          <button type="button" class="fbtn" data-filter="single" aria-pressed="false">Chung 1 máy</button>
+        <div class="card-body">
+          <div class="title-row">
+            <h2>Ma Sói</h2>
+            <span class="time">20–45 phút</span>
+          </div>
+          <p class="desc">Hơn 80 vai trò. Chơi thử với bot, chung 1 máy có giọng dẫn, hoặc mở phòng quét QR.</p>
+          <div class="tags">
+            <span>Quét QR</span>
+            <span>Chung 1 máy</span>
+            <span>Có bot</span>
+          </div>
+          <div class="saved-info" data-note="masoi"></div>
+          <div class="cta">Vào chơi Ma Sói →</div>
         </div>
+      </a>
+
+      <!-- Kịch Bản Sát -->
+      <a class="card" href="/kich-ban-sat/" style="--accent:#8f67f5" data-modes="qr online">
+        <div class="cover">
+          <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#17122b"/><stop offset="100%" stop-color="#472b70"/></linearGradient></defs>
+            <rect width="320" height="150" fill="url(#g2)"/>
+            <rect x="94" y="28" width="134" height="104" rx="8" fill="#f3e8d7"/>
+            <rect x="94" y="28" width="134" height="14" rx="8" fill="#c7b599"/>
+            <g fill="#61524b">
+              <rect x="108" y="54" width="88" height="6" rx="3"/>
+              <rect x="108" y="68" width="104" height="6" rx="3"/>
+              <rect x="108" y="82" width="74" height="6" rx="3"/>
+              <rect x="108" y="96" width="96" height="6" rx="3"/>
+            </g>
+            <rect x="160" y="102" width="56" height="22" rx="4" fill="none" stroke="#c41e2e" stroke-width="3" transform="rotate(-8 188 113)"/>
+            <circle cx="66" cy="110" r="18" fill="none" stroke="#f7efe5" stroke-width="5"/>
+            <path d="M79 123 l18 18" stroke="#f7efe5" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+          <div class="cover-badges">
+            <span class="chip-top">6–12 người</span>
+            <span class="chip-top chip-live" data-badge="kbs">Đang lưu</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title-row">
+            <h2>Kịch Bản Sát</h2>
+            <span class="time">60–120 phút</span>
+          </div>
+          <p class="desc">Nhập vai phá án theo kịch bản, đọc hồ sơ mật, tìm manh mối và truy tìm hung thủ online.</p>
+          <div class="tags">
+            <span>Online</span>
+            <span>DM / Máy dẫn</span>
+            <span>Nhiều kịch bản</span>
+          </div>
+          <div class="saved-info" data-note="kbs"></div>
+          <div class="cta">Vào chơi Kịch Bản Sát →</div>
+        </div>
+      </a>
+
+      <!-- Đêm Đấu Tố -->
+      <a class="card" href="/dem-dau-to/" style="--accent:#16a897" data-modes="qr single">
+        <div class="cover">
+          <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#132236"/><stop offset="100%" stop-color="#1d5b5b"/></linearGradient></defs>
+            <rect width="320" height="150" fill="url(#g3)"/>
+            <circle cx="72" cy="44" r="20" fill="#f7efe5" opacity="0.92"/>
+            <path d="M40 150 L40 104 L160 70 L280 104 L280 150Z" fill="#0b1017"/>
+            <path d="M20 106 Q160 46 300 106 L280 98 Q160 52 40 98Z" fill="#0b1017"/>
+            <rect x="146" y="106" width="28" height="44" fill="#e54858" opacity="0.9"/>
+            <g fill="#f7efe5" opacity="0.8">
+              <rect x="70" y="112" width="18" height="16"/>
+              <rect x="232" y="112" width="18" height="16"/>
+            </g>
+          </svg>
+          <div class="cover-badges">
+            <span class="chip-top">5–20 người</span>
+            <span class="chip-top chip-live" data-badge="ddt">Đang lưu</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title-row">
+            <h2>Đêm Đấu Tố</h2>
+            <span class="time">30–60 phút</span>
+          </div>
+          <p class="desc">Kết hợp Ma Sói &amp; Kịch Bản Sát với 4 bối cảnh, bảng lời khai và đồng hồ phát biểu.</p>
+          <div class="tags">
+            <span>Quét QR</span>
+            <span>Chung 1 máy</span>
+            <span>3 phe</span>
+          </div>
+          <div class="saved-info" data-note="ddt"></div>
+          <div class="cta">Vào chơi Đêm Đấu Tố →</div>
+        </div>
+      </a>
+    </section>
+
+    <section class="quick-strip" aria-label="Cách bắt đầu nhanh">
+      <div class="qitem">
+        <div class="qnum">1</div>
+        <div><b>Chọn trò chơi</b><span>Nhấn trực tiếp vào thẻ game ở trên.</span></div>
       </div>
-
-      <div class="grid">
-        <a class="g" href="/masoi/" style="--c:#e0313f" data-modes="qr single" data-game="masoi">
-          <div class="art-wrap">
-            <svg class="art" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0b16"/><stop offset="1" stop-color="#5a1324"/></linearGradient></defs>
-              <rect width="320" height="150" fill="url(#s1)"/>
-              <circle cx="235" cy="48" r="26" fill="#f3e9de"/>
-              <circle cx="246" cy="42" r="23" fill="#2a0e1b" opacity=".25"/>
-              <path d="M0 150 L0 112 L30 96 L48 108 L70 84 L96 104 L120 90 L150 112 L180 92 L210 108 L240 88 L270 106 L300 94 L320 104 L320 150Z" fill="#07040a"/>
-              <path d="M118 118 l10 -26 l8 14 l10 -4 l4 -16 l8 20 l-2 12 l-14 6 l-20 -2Z" fill="#07040a"/>
-              <circle cx="140" cy="104" r="2.2" fill="#e0313f"/>
-              <circle cx="149" cy="103" r="2.2" fill="#e0313f"/>
-            </svg>
-            <span class="pill-live" data-badge="masoi">Đang có phòng</span>
-          </div>
-          <div class="b">
-            <div class="b-top"><h3>Ma Sói</h3><span class="dur">20–45 phút</span></div>
-            <p>Ma sói cổ điển với hơn 80 vai trò. Hỗ trợ chơi thử với bot, chơi chung 1 máy có máy dẫn giọng đọc, hoặc quản trò mở phòng QR cho tới 20 người.</p>
-            <div class="tags"><span>5–20 người</span><span>Quản trò dẫn</span><span>Quét QR</span><span>Có bot chơi thử</span></div>
-            <div class="session-note" data-note="masoi"></div>
-            <div class="go"><span>Vào chơi Ma Sói</span><span>→</span></div>
-          </div>
-        </a>
-
-        <a class="g" href="/kich-ban-sat/" style="--c:#b07cff" data-modes="qr online" data-game="kbs">
-          <div class="art-wrap">
-            <svg class="art" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120f22"/><stop offset="1" stop-color="#3a2357"/></linearGradient></defs>
-              <rect width="320" height="150" fill="url(#s2)"/>
-              <rect x="92" y="30" width="136" height="104" rx="6" fill="#efe4d3"/>
-              <rect x="92" y="30" width="136" height="14" rx="6" fill="#b9a68b"/>
-              <g fill="#5a4a44">
-                <rect x="106" y="56" width="90" height="6" rx="3"/>
-                <rect x="106" y="70" width="108" height="6" rx="3"/>
-                <rect x="106" y="84" width="76" height="6" rx="3"/>
-                <rect x="106" y="98" width="98" height="6" rx="3"/>
-              </g>
-              <rect x="160" y="104" width="58" height="22" rx="4" fill="none" stroke="#b3121f" stroke-width="3" transform="rotate(-8 189 115)"/>
-              <circle cx="64" cy="112" r="18" fill="none" stroke="#f3e9de" stroke-width="5"/>
-              <path d="M77 125 l18 18" stroke="#f3e9de" stroke-width="7" stroke-linecap="round"/>
-            </svg>
-            <span class="pill-live" data-badge="kbs">Đang có phiên</span>
-          </div>
-          <div class="b">
-            <div class="b-top"><h3>Kịch Bản Sát</h3><span class="dur">60–120 phút</span></div>
-            <p>Nhập vai theo kịch bản trinh thám có cốt truyện sâu, đọc hồ sơ nhân vật, thu thập manh mối và lật mặt hung thủ. Có DM dẫn hoặc để máy làm quản trò.</p>
-            <div class="tags"><span>6–12 người</span><span>Online Realtime</span><span>DM hoặc máy dẫn</span><span>Nhiều kịch bản</span></div>
-            <div class="session-note" data-note="kbs"></div>
-            <div class="go"><span>Vào chơi Kịch Bản Sát</span><span>→</span></div>
-          </div>
-        </a>
-
-        <a class="g" href="/dem-dau-to/" style="--c:#4fb8a8" data-modes="qr single" data-game="ddt">
-          <div class="art-wrap">
-            <svg class="art" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs><linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160f2a"/><stop offset="1" stop-color="#5a1a3a"/></linearGradient></defs>
-              <rect width="320" height="150" fill="url(#s3)"/>
-              <circle cx="70" cy="44" r="20" fill="#f3e9de" opacity=".9"/>
-              <path d="M40 150 L40 104 L160 70 L280 104 L280 150Z" fill="#07040a"/>
-              <path d="M20 106 Q160 46 300 106 L280 98 Q160 52 40 98Z" fill="#07040a"/>
-              <rect x="146" y="106" width="28" height="44" fill="#e0313f" opacity=".85"/>
-              <g fill="#f3e9de" opacity=".75">
-                <rect x="70" y="112" width="18" height="16"/>
-                <rect x="232" y="112" width="18" height="16"/>
-              </g>
-            </svg>
-            <span class="pill-live" data-badge="ddt">Đang có ván dở</span>
-          </div>
-          <div class="b">
-            <div class="b-top"><h3>Đêm Đấu Tố</h3><span class="dur">30–60 phút</span></div>
-            <p>Ma sói gặp kịch bản sát: 4 bối cảnh cổ trang, hiện đại, kinh dị, trường nội trú. Ai cũng có ký ức đêm án mạng, bảng lời khai và đồng hồ đấu tố bắt buộc.</p>
-            <div class="tags"><span>5–20 người</span><span>3 phe</span><span>Chung 1 máy</span><span>Quét QR</span></div>
-            <div class="session-note" data-note="ddt"></div>
-            <div class="go"><span>Vào chơi Đêm Đấu Tố</span><span>→</span></div>
-          </div>
-        </a>
+      <div class="qitem">
+        <div class="qnum">2</div>
+        <div><b>Mở phòng hoặc chơi 1 máy</b><span>Cả nhóm quét mã QR để nhận vai bí mật.</span></div>
+      </div>
+      <div class="qitem">
+        <div class="qnum">3</div>
+        <div><b>Tự động lưu ván</b><span>Lỡ tải lại trang vẫn vào lại đúng vai cũ.</span></div>
       </div>
     </section>
 
-    <section class="sec" id="how" aria-labelledby="how-title">
-      <div class="sec-head">
-        <div>
-          <h2 id="how-title">Tổ chức buổi chơi trong 3 bước</h2>
-          <p>Phù hợp cả ngồi quán cà phê, phòng khách lẫn gọi voice online cùng nhóm bạn.</p>
-        </div>
+    <details class="help-box">
+      <summary>Mẹo chơi &amp; Hỏi đáp nhanh</summary>
+      <div class="help-grid">
+        <p><strong>Không cần tải app</strong>Chạy thẳng trên Safari (iPhone) và Chrome (Android/PC), có thể thêm ra màn hình chính.</p>
+        <p><strong>Rớt mạng có sao không?</strong>Chỉ cần quét lại mã QR hoặc tải lại link phòng là khôi phục đúng hồ sơ đang chơi.</p>
+        <p><strong>Lưu ý cho quản trò</strong>Khi chơi chế độ QR ở Ma Sói / Đêm Đấu Tố, máy quản trò nên giữ trang mở suốt ván.</p>
       </div>
-      <div class="steps">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <h3>Chọn trò phù hợp số người</h3>
-          <p>Nhóm thích nhanh gọn chọn <strong>Ma Sói</strong>, thích đấu khẩu kịch tính chọn <strong>Đêm Đấu Tố</strong>, thích cốt truyện phá án dài chọn <strong>Kịch Bản Sát</strong>.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <h3>Mở phòng &amp; chia sẻ mã QR</h3>
-          <p>Quản trò tạo phòng hoặc chọn chế độ chung 1 máy. Nếu chơi nhiều điện thoại, mọi người chỉ cần giơ camera quét mã QR là nhận đúng vai bí mật.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <h3>Chơi mượt, tự lưu trạng thái</h3>
-          <p>Mỗi trò tự lưu tiến trình trên trình duyệt. Lỡ khóa màn hình hay rớt mạng? Quét lại mã QR hoặc tải lại trang là tiếp tục ngay đúng vai cũ.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="faq" aria-labelledby="faq-title">
-      <div class="sec-head">
-        <div>
-          <h2 id="faq-title">Hỏi đáp nhanh</h2>
-          <p>Các câu hỏi thường gặp khi mở phòng cho cả nhóm.</p>
-        </div>
-      </div>
-      <div class="faq">
-        <details class="qa">
-          <summary>Chơi trên điện thoại có cần tải app hay đăng ký tài khoản không?</summary>
-          <p>Không cần. Cả 3 trò đều chạy trực tiếp trên Safari (iPhone) và Chrome (Android/PC). Bạn cũng có thể chọn "Thêm vào màn hình chính" để mở nhanh như một ứng dụng.</p>
-        </details>
-        <details class="qa">
-          <summary>Nếu người chơi lỡ tắt trình duyệt hoặc mất mạng thì sao?</summary>
-          <p>Tiến trình và vai trò đều được lưu tự động. Với chế độ QR (Ma Sói, Đêm Đấu Tố), quản trò chỉ cần bật lại mã QR của người đó để họ quét vào lại. Với Kịch Bản Sát, tải lại link phòng là tự đồng bộ lại.</p>
-        </details>
-        <details class="qa">
-          <summary>Quản trò cần lưu ý gì khi mở phòng QR?</summary>
-          <p>Ở chế độ nhiều thiết bị của Ma Sói và Đêm Đấu Tố, máy quản trò đóng vai trò máy chủ phòng nên cần giữ trang mở và kết nối mạng ổn định trong suốt ván chơi.</p>
-        </details>
-      </div>
-
-      <div class="util-bar">
-        <span>Muốn dọn sạch các ván đang lưu dở trên trình duyệt này?</span>
-        <button type="button" class="btn ghost" id="clearDataBtn">Xóa dữ liệu ván lưu</button>
-      </div>
-    </section>
+    </details>
   </main>
 
-  <footer class="site-footer">
+  <footer>
     <div class="footer-in">
-      <div>
-        <h4>Game Của Sóc</h4>
-        <p>Bộ trò chơi suy luận xã hội cho nhóm bạn Việt Nam. Thiết kế gọn nhẹ, ưu tiên trải nghiệm di động và sẵn sàng triển khai trên Vercel.</p>
+      <span>© 2026 Game Của Sóc</span>
+      <div class="footer-links">
+        <a href="/privacy/">Quyền riêng tư</a>
+        <a href="/terms/">Điều khoản</a>
+        <button type="button" id="clearDataBtn">Xóa ván lưu</button>
+        <a href="https://github.com/Terrykozte/GameCuaSoc" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <div>
-        <h4>Trò chơi</h4>
-        <ul class="footer-links">
-          <li><a href="/masoi/">Ma Sói Online</a></li>
-          <li><a href="/kich-ban-sat/">Kịch Bản Sát</a></li>
-          <li><a href="/dem-dau-to/">Đêm Đấu Tố</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Thông tin &amp; Pháp lý</h4>
-        <ul class="footer-links">
-          <li><a href="/privacy/">Chính sách quyền riêng tư</a></li>
-          <li><a href="/terms/">Điều khoản sử dụng</a></li>
-          <li><a href="https://github.com/Terrykozte/GameCuaSoc" target="_blank" rel="noopener noreferrer">Mã nguồn GitHub</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Game Của Sóc. All rights reserved.</span>
-      <span>Hosted on Vercel · v1.0.0</span>
     </div>
   </footer>
 
@@ -715,16 +703,34 @@
         toastEl.textContent = msg;
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
       }
 
-      // Share link
+      // Light / Dark theme toggle
+      const themeBtn = document.getElementById('themeBtn');
+      const themeMeta = document.getElementById('themeColorMeta');
+      function syncThemeUI() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (themeBtn) themeBtn.textContent = isLight ? '🌙' : '☀️';
+        if (themeMeta) themeMeta.setAttribute('content', isLight ? '#f7f5f0' : '#13111c');
+      }
+      syncThemeUI();
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('gcs-theme', next); } catch (e) {}
+          syncThemeUI();
+        });
+      }
+
+      // Share button
       const shareBtn = document.getElementById('shareBtn');
       if (shareBtn) {
         shareBtn.addEventListener('click', async () => {
           const shareData = {
-            title: 'Game Của Sóc — Đêm Nay Ai Chết?',
-            text: 'Vào chơi Ma Sói, Kịch Bản Sát hoặc Đêm Đấu Tố ngay trên trình duyệt!',
+            title: 'Game Của Sóc',
+            text: 'Vào chơi Ma Sói, Kịch Bản Sát hoặc Đêm Đấu Tố cùng nhóm nhé!',
             url: location.origin + '/'
           };
           try {
@@ -739,26 +745,26 @@
             await navigator.clipboard.writeText(shareData.url);
             showToast('Đã sao chép link trang chủ!');
           } catch (e) {
-            showToast('Link: ' + shareData.url);
+            showToast(shareData.url);
           }
         });
       }
 
-      // Filter games by mode
+      // Filter pills
       const filterBtns = Array.from(document.querySelectorAll('.fbtn[data-filter]'));
-      const gameCards = Array.from(document.querySelectorAll('a.g[data-modes]'));
+      const cards = Array.from(document.querySelectorAll('a.card[data-modes]'));
       filterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const mode = btn.dataset.filter;
           filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-          gameCards.forEach((card) => {
+          cards.forEach((card) => {
             const modes = (card.dataset.modes || '').split(' ');
             card.hidden = mode !== 'all' && !modes.includes(mode);
           });
         });
       });
 
-      // Detect saved local sessions
+      // Saved local sessions indicator
       function inspectSessions() {
         try {
           const msRaw = localStorage.getItem('ms-room-gm');
@@ -769,7 +775,7 @@
               const note = document.querySelector('[data-note="masoi"]');
               if (note) {
                 const count = Array.isArray(ms.players) ? ms.players.length : 0;
-                note.textContent = `● Phòng quản trò ${ms.code} (${count} người) đang lưu trên máy`;
+                note.textContent = `Tiếp tục phòng ${ms.code} (${count} người)`;
                 note.classList.add('show');
               }
             }
@@ -782,7 +788,7 @@
             document.querySelector('[data-badge="kbs"]')?.classList.add('show');
             const note = document.querySelector('[data-note="kbs"]');
             if (note) {
-              note.textContent = `● Có ${kbsKeys.length} phiên Kịch Bản Sát đã lưu trên máy`;
+              note.textContent = `Có ${kbsKeys.length} phiên đang lưu trên máy`;
               note.classList.add('show');
             }
           }
@@ -797,7 +803,7 @@
               const note = document.querySelector('[data-note="ddt"]');
               if (note) {
                 const n = Array.isArray(ddt.pl) ? ddt.pl.length : 0;
-                note.textContent = `● Ván đang chơi (${n} người · Ngày ${ddt.day || 1}) được lưu tự động`;
+                note.textContent = `Tiếp tục ván (${n} người · Ngày ${ddt.day || 1})`;
                 note.classList.add('show');
               }
             }
@@ -810,17 +816,17 @@
       const clearBtn = document.getElementById('clearDataBtn');
       if (clearBtn) {
         clearBtn.addEventListener('click', () => {
-          if (!confirm('Xóa toàn bộ ván chơi và cài đặt đang lưu trên trình duyệt này?')) return;
+          if (!confirm('Xóa toàn bộ ván chơi đang lưu trên máy này?')) return;
           try {
             localStorage.removeItem('ms-room-gm');
             localStorage.removeItem('demdauto_v3');
             Object.keys(localStorage)
               .filter((k) => k.startsWith('kbs:') || k.startsWith('ms-'))
               .forEach((k) => localStorage.removeItem(k));
-            document.querySelectorAll('.pill-live, .session-note').forEach((el) => el.classList.remove('show'));
-            showToast('Đã xóa dữ liệu ván lưu trên máy này.');
+            document.querySelectorAll('.chip-live, .saved-info').forEach((el) => el.classList.remove('show'));
+            showToast('Đã xóa dữ liệu ván lưu.');
           } catch (e) {
-            showToast('Không thể xóa dữ liệu trình duyệt.');
+            showToast('Không thể xóa dữ liệu.');
           }
         });
       }
