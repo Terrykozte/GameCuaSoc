@@ -2,8 +2,9 @@
 
 Cổng trò chơi suy luận xã hội cho nhóm **5–20 người**, chạy trực tiếp trên trình duyệt (không cần cài app, không cần đăng ký tài khoản), tối ưu triển khai trên **Vercel** và quản lý quy trình chuẩn qua **GitHub**.
 
+- **Production URL:** https://gamecuasoc.vercel.app/
 - **Repository:** https://github.com/Terrykozte/GameCuaSoc
-- **Vercel Dashboard:** https://vercel.com/terrykozte
+- **Vercel Dashboard:** https://vercel.com/terrykozte/gamecuasoc
 
 ---
 
