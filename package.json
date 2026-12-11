@@ -1,0 +1,23 @@
+{
+  "name": "game-cua-soc",
+  "version": "1.0.0",
+  "description": "Game Của Sóc — Cổng trò chơi suy luận xã hội (Ma Sói, Kịch Bản Sát, Đêm Đấu Tố) tối ưu cho Vercel.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Terrykozte/GameCuaSoc.git"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "preview": "node scripts/check-all.mjs && node scripts/dev-server.mjs",
+    "build": "node scripts/check-all.mjs",
+    "pull": "node scripts/git-pull.mjs",
+    "check": "node scripts/check-all.mjs",
+    "check:http": "node scripts/check-http.mjs",
+    "check:all": "node scripts/check-all.mjs && node scripts/check-http.mjs"
+  }
+}

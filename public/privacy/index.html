@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#110b0f">
+  <meta name="description" content="Chính sách quyền riêng tư và cách lưu trữ dữ liệu trên nền tảng Game Của Sóc.">
+  <title>Chính sách quyền riêng tư | Game Của Sóc</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#110b0f; --sf:#1c1418; --sf2:#261b20; --ln:#3a2a31; --ink:#f3e9de; --mu:#bfae9f; --red:#e0313f; --tl:#4fb8a8; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; background:var(--bg); color:var(--ink); font-family:"Be Vietnam Pro",system-ui,sans-serif; font-size:16px; line-height:1.65; }
+    body { min-height:100vh; background:radial-gradient(1000px 460px at 50% -180px,#3a0f1a 0%,transparent 70%),var(--bg); }
+    header { position:sticky; top:0; z-index:10; backdrop-filter:blur(12px); background:rgba(17,11,15,.85); border-bottom:1px solid var(--ln); }
+    .bar { max-width:860px; margin:0 auto; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .bar a { color:var(--ink); text-decoration:none; font-weight:700; font-size:15px; }
+    .bar a.back { padding:7px 14px; border-radius:999px; background:var(--sf2); border:1px solid var(--ln); }
+    .bar a.back:hover { border-color:var(--red); }
+    main { max-width:860px; margin:0 auto; padding:36px 18px 72px; }
+    h1 { font-family:"Playfair Display",Georgia,serif; font-size:clamp(30px,5vw,44px); margin:0 0 8px; }
+    .meta { color:var(--mu); font-size:14px; margin:0 0 28px; }
+    section { background:var(--sf); border:1px solid var(--ln); border-radius:16px; padding:22px; margin-bottom:16px; }
+    h2 { font-family:"Playfair Display",Georgia,serif; font-size:22px; margin:0 0 10px; }
+    p, li { color:var(--mu); }
+    strong { color:var(--ink); }
+    ul { padding-left:20px; margin:8px 0 0; }
+    footer { max-width:860px; margin:0 auto; padding:20px 18px 40px; border-top:1px solid var(--ln); color:var(--mu); font-size:14px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+    footer a { color:var(--ink); text-decoration:none; }
+    footer a:hover { color:var(--red); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="back" href="/">← Về trang chủ</a>
+      <span>Game Của Sóc</span>
+    </div>
+  </header>
+  <main>
+    <h1>Chính sách quyền riêng tư</h1>
+    <p class="meta">Cập nhật lần cuối: 12/2026 · Áp dụng cho toàn bộ cổng trò chơi Game Của Sóc.</p>
+
+    <section>
+      <h2>1. Không yêu cầu đăng ký tài khoản</h2>
+      <p>Game Của Sóc được thiết kế để nhóm bạn vào chơi ngay lập tức. Chúng tôi <strong>không thu thập email, số điện thoại, vị trí GPS hay thông tin thanh toán</strong> của người chơi.</p>
+    </section>
+
+    <section>
+      <h2>2. Dữ liệu lưu cục bộ trên trình duyệt (LocalStorage)</h2>
+      <p>Để tránh mất tiến trình khi lỡ tải lại trang hoặc tắt nhầm tab, mỗi trò chơi lưu tạm trạng thái ván chơi, tên người chơi và giao diện bạn chọn ngay trong trình duyệt của chính bạn:</p>
+      <ul>
+        <li><strong>Ma Sói:</strong> cấu hình bộ vai, danh sách tên, giao diện và mã phòng quản trò.</li>
+        <li><strong>Kịch Bản Sát:</strong> thông tin phiên vào phòng để tự động kết nối lại khi rớt mạng.</li>
+        <li><strong>Đêm Đấu Tố:</strong> danh sách người chơi, bối cảnh, bảng lời khai và tiến độ ngày/đêm.</li>
+      </ul>
+      <p>Bạn có thể xóa toàn bộ dữ liệu cục bộ bất kỳ lúc nào ngay ở mục Hỏi đáp trên trang chủ hoặc trong cài đặt trình duyệt.</p>
+    </section>
+
+    <section>
+      <h2>3. Kết nối phòng chơi nhiều thiết bị</h2>
+      <ul>
+        <li><strong>Ma Sói &amp; Đêm Đấu Tố (chế độ QR):</strong> sử dụng kết nối ngang hàng WebRTC thông qua máy chủ tín hiệu PeerJS để truyền trạng thái phòng từ máy quản trò đến điện thoại người chơi.</li>
+        <li><strong>Kịch Bản Sát (chế độ Online):</strong> sử dụng Firebase Anonymous Authentication và Realtime Database để đồng bộ phòng chơi, manh mối và bình chọn theo thời gian thực.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Liên hệ &amp; góp ý</h2>
+      <p>Mọi thắc mắc về quyền riêng tư hoặc yêu cầu gỡ bỏ dữ liệu phòng chơi, bạn có thể tạo Issue trực tiếp tại kho mã nguồn <a href="https://github.com/Terrykozte/GameCuaSoc" style="color:var(--tl)">GitHub GameCuaSoc</a>.</p>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 Game Của Sóc</span>
+    <div style="display:flex;gap:16px">
+      <a href="/">Trang chủ</a>
+      <a href="/terms/">Điều khoản sử dụng</a>
+    </div>
+  </footer>
+</body>
+</html>

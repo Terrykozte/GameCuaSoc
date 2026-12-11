@@ -1,0 +1,2331 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Ma Sói Online | Game Của Sóc</title>
+<meta name="description" content="Ma Sói Online cho hội bạn 5–20 người với hơn 80 vai trò. Chơi thử với bot, chung một máy hoặc quản trò mở phòng QR trên trình duyệt.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ma Sói Online | Game Của Sóc">
+<meta property="og:description" content="Ma Sói cổ điển với hơn 80 vai trò. Quản trò mở phòng, người chơi quét mã QR vào chơi ngay.">
+<meta property="og:image" content="/og-image.svg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: sticker-book village. Default skin is pastel blue (follows light/dark); other skins set data-skin on <html> and fix their own look. */
+:root{
+  --bg:#eef6ff;--bg2:#e1effc;--paper:#ffffff;--fg:#1f3556;--muted:#5d7594;--line:#1f3556;
+  --berry:#3a92dc;--on-accent:#ffffff;--berry-soft:#d8ebff;
+  --mint:#5fcfac;--mint-soft:#dcf7ee;--honey:#ffc94d;--honey-soft:#fff2cc;--wolf:#8c74d9;--wolf-soft:#ebe4ff;
+  --sky1:#9fd0ff;--sky2:#e2f3ff;--hill1:#bdeedc;--hill2:#93dcc2;--moon:#fff3b0;
+  --hero-fg:#1b3354;--hero-fg2:#2c4a70;
+  --fur:#93c0f0;--fur2:#6ea2dc;--shirt:#ffd3e2;--ear:#ffc4d8;--eye:#1f3556;
+  --display:"Baloo 2","Nunito",ui-rounded,system-ui,sans-serif;
+  --body:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:22px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11213a;--bg2:#162945;--paper:#1e3558;--fg:#e8f2ff;--muted:#a3bbd8;--line:#06101f;
+  --berry:#6cb8f7;--on-accent:#06203a;--berry-soft:#20406a;
+  --mint:#6fdcb9;--mint-soft:#1d3f3d;--honey:#ffd36e;--honey-soft:#45391e;--wolf:#a993ff;--wolf-soft:#2f2f63;
+  --sky1:#183462;--sky2:#3a6299;--hill1:#2b5a5c;--hill2:#22494c;--moon:#fff1a8;
+  --hero-fg:#ffffff;--hero-fg2:#dbe9ff;
+  --fur:#8db8ea;--fur2:#6a9ad4;--shirt:#ffc6da;--ear:#ffc4d8;--eye:#13243d;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11213a;--bg2:#162945;--paper:#1e3558;--fg:#e8f2ff;--muted:#a3bbd8;--line:#06101f;
+  --berry:#6cb8f7;--on-accent:#06203a;--berry-soft:#20406a;
+  --mint:#6fdcb9;--mint-soft:#1d3f3d;--honey:#ffd36e;--honey-soft:#45391e;--wolf:#a993ff;--wolf-soft:#2f2f63;
+  --sky1:#183462;--sky2:#3a6299;--hill1:#2b5a5c;--hill2:#22494c;--moon:#fff1a8;
+  --hero-fg:#ffffff;--hero-fg2:#dbe9ff;
+  --fur:#8db8ea;--fur2:#6a9ad4;--shirt:#ffc6da;--ear:#ffc4d8;--eye:#13243d;
+  color-scheme:dark}
+/* fixed-look skins (declared after the dark blocks so they win) */
+:root[data-skin="keo"]{
+  --bg:#f6f1ff;--bg2:#fff4f8;--paper:#ffffff;--fg:#3a2850;--muted:#7b6b91;--line:#3a2850;
+  --berry:#ff6f9f;--on-accent:#ffffff;--berry-soft:#ffe1ec;
+  --mint:#5fcfac;--mint-soft:#dcf7ee;--honey:#ffc94d;--honey-soft:#fff2cc;--wolf:#8c74d9;--wolf-soft:#ebe4ff;
+  --sky1:#b9a6ff;--sky2:#ffc6dc;--hill1:#a8e6cf;--hill2:#7fd4b4;--moon:#fff3b0;
+  --hero-fg:#2d1f45;--hero-fg2:#3d2e55;
+  --fur:#a993ff;--fur2:#8c74d9;--shirt:#ff8fb5;--ear:#ffb3cf;--eye:#3a2850;
+  color-scheme:light}
+:root[data-skin="noel"]{
+  --bg:#fff7f4;--bg2:#eef8f1;--paper:#ffffff;--fg:#3b2420;--muted:#85625b;--line:#3b2420;
+  --berry:#d93f46;--on-accent:#ffffff;--berry-soft:#ffe0df;
+  --mint:#3fae7a;--mint-soft:#dbf3e5;--honey:#f2bd45;--honey-soft:#fff0c7;--wolf:#7c6bc9;--wolf-soft:#ebe6ff;
+  --sky1:#2f4b78;--sky2:#9bbfe4;--hill1:#ffffff;--hill2:#e4eef9;--moon:#fff7d6;
+  --hero-fg:#ffffff;--hero-fg2:#eef4ff;
+  --fur:#c3d1e3;--fur2:#98abc6;--shirt:#3fae7a;--ear:#ffc4d0;--eye:#3b2420;
+  color-scheme:light}
+:root[data-skin="tet"]{
+  --bg:#fff8ec;--bg2:#fff0de;--paper:#fffdf8;--fg:#4a1d12;--muted:#8a5a48;--line:#4a1d12;
+  --berry:#d4302c;--on-accent:#ffffff;--berry-soft:#ffe0d4;
+  --mint:#4caf6e;--mint-soft:#e0f4e3;--honey:#f5b324;--honey-soft:#ffefc0;--wolf:#8a5fc0;--wolf-soft:#efe4fb;
+  --sky1:#ffb06e;--sky2:#ffe7ad;--hill1:#a6db8e;--hill2:#79c46c;--moon:#ffd23f;
+  --hero-fg:#5a170c;--hero-fg2:#6e2a16;
+  --fur:#eab38a;--fur2:#c98c62;--shirt:#d4302c;--ear:#ffc4b0;--eye:#4a1d12;
+  color-scheme:light}
+:root[data-skin="vutru"]{
+  --bg:#0f1030;--bg2:#15173d;--paper:#1f2257;--fg:#eef0ff;--muted:#a9acd8;--line:#04051a;
+  --berry:#b690ff;--on-accent:#140a33;--berry-soft:#2f2768;
+  --mint:#5ee6d0;--mint-soft:#163f4b;--honey:#ffd36e;--honey-soft:#3f3520;--wolf:#9f8cff;--wolf-soft:#2c2768;
+  --sky1:#07081f;--sky2:#3b2a85;--hill1:#3c418f;--hill2:#2b2f73;--moon:#ffbf7a;
+  --hero-fg:#ffffff;--hero-fg2:#d8dbff;
+  --fur:#a8b6ff;--fur2:#8193ee;--shirt:#ff9ec7;--ear:#ffc4e0;--eye:#151a4a;
+  color-scheme:dark}
+:root[data-skin="kinhdi"]{
+  --bg:#141012;--bg2:#1b1416;--paper:#251b1e;--fg:#f3e7e7;--muted:#b49c9c;--line:#000000;
+  --berry:#e2383e;--on-accent:#ffffff;--berry-soft:#3c191b;
+  --mint:#86c486;--mint-soft:#1f2e22;--honey:#e8a33d;--honey-soft:#3a2a14;--wolf:#9566d1;--wolf-soft:#2b1f38;
+  --sky1:#0e080c;--sky2:#4f1520;--hill1:#2a1c21;--hill2:#1b1316;--moon:#e2383e;
+  --hero-fg:#ffffff;--hero-fg2:#ead2d2;
+  --fur:#7a748a;--fur2:#58526a;--shirt:#2c2a33;--ear:#c44c5a;--eye:#ff3b3b;
+  color-scheme:dark}
+:root[data-skin="tet"] .stars{display:none}
+:root[data-skin="kinhdi"] .hills .houses{filter:brightness(.5) saturate(.5)}
+:root[data-skin="kinhdi"] .hero h1 span{text-shadow:0 0 18px rgba(226,56,62,.7)}
+.acc{display:none}
+:root:not([data-skin]) .acc-xanh,:root[data-skin="xanh"] .acc-xanh,:root[data-skin="keo"] .acc-keo,:root[data-skin="noel"] .acc-noel,:root[data-skin="tet"] .acc-tet,:root[data-skin="vutru"] .acc-vutru,:root[data-skin="kinhdi"] .acc-kinhdi{display:inline}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* sticker primitives */
+.sticker{background:var(--paper);border:2.5px solid var(--line);border-radius:var(--r);box-shadow:0 5px 0 var(--line)}
+.btn{display:inline-flex;align-items:center;gap:.5em;border:2.5px solid var(--line);border-radius:999px;padding:.7em 1.3em;font-family:var(--display);font-weight:700;font-size:1.05rem;background:var(--paper);box-shadow:0 4px 0 var(--line);transition:transform .12s,box-shadow .12s;text-decoration:none;color:var(--fg)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn.primary{background:var(--berry);color:var(--on-accent)}
+.btn.mint{background:var(--mint);color:#16352c}
+.btn.honey{background:var(--honey);color:#3a2a00}
+.btn.small{font-size:.92rem;padding:.45em 1em}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid color-mix(in srgb,var(--line) 12%,transparent)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--fg)}
+.brand svg{width:38px;height:38px}
+.nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.nav a{font-weight:700;font-size:.92rem;color:var(--muted);text-decoration:none;padding:.35em .8em;border-radius:999px}
+.nav a:hover{background:var(--berry-soft);color:var(--fg)}
+@media (max-width:640px){.nav a.hide-sm{display:none}}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,var(--sky1),var(--sky2));overflow:hidden;border-bottom:2.5px solid var(--line)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding-block:48px 120px}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-block:32px 110px}}
+.stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#fff 60%,transparent),radial-gradient(2px 2px at 32% 8%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 52% 22%,#fff 60%,transparent),radial-gradient(2px 2px at 72% 12%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 88% 30%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 6% 42%,#fff 60%,transparent),radial-gradient(2px 2px at 44% 40%,#fff 60%,transparent);opacity:.85;animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.4}}
+.hills{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:150px;z-index:1}
+.online{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:.25em .9em;font-weight:800;font-size:.88rem}
+.online i{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px var(--mint-soft)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;letter-spacing:-.01em;margin-top:14px;color:var(--hero-fg)}
+.hero h1 span{color:var(--berry);display:inline-block;transform:rotate(-3deg);-webkit-text-stroke:0}
+:root[data-skin="noel"] .hero h1 span,:root[data-skin="tet"] .hero h1 span{color:var(--paper);background:var(--berry);padding:0 .25em;border-radius:.3em;border:3px solid var(--line)}
+.hero .lede{font-size:1.15rem;max-width:34ch;margin-top:10px;color:var(--hero-fg2);font-weight:600}
+/* skin effects */
+.fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fx span{position:absolute;line-height:1;will-change:top,left,transform,opacity}
+.fx .fall{animation:fall var(--d) linear infinite,sway 3s ease-in-out infinite alternate;animation-delay:var(--dl),0s}
+.fx .drift{animation:drift var(--d) linear infinite,sway 2.4s ease-in-out infinite alternate;animation-delay:var(--dl),0s}
+.fx .tw{animation:tw var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes fall{from{top:-10%}to{top:105%}}
+@keyframes drift{from{left:-10%}to{left:108%}}
+@keyframes sway{from{transform:translateX(-12px) rotate(-12deg)}to{transform:translateX(12px) rotate(12deg)}}
+@keyframes tw{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.15)}}
+.deco{position:absolute;z-index:1;font-size:2.4rem;line-height:1;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.2))}
+.deco.hang{top:0;font-size:2rem;animation:swing 2.6s ease-in-out infinite alternate;transform-origin:top center}
+.deco.hang::before{content:"";display:block;width:2px;height:22px;margin:0 auto;background:var(--hero-fg2);opacity:.6}
+@keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+
+/* skin picker */
+.skin-btn{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:.3em .8em;font-weight:800;font-size:.9rem;box-shadow:0 3px 0 var(--line);display:inline-flex;gap:6px;align-items:center}
+@media (max-width:480px){.skin-btn .lbl{display:none}}
+.top .wrap{position:relative}
+.skin-panel{position:absolute;top:calc(100% + 6px);right:max(16px,env(safe-area-inset-right,0px));z-index:30;padding:12px;width:min(320px,calc(100vw - 32px))}
+.skin-panel h3{font-size:1rem;margin-bottom:8px}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.skins button{display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:8px 10px;font-weight:800;font-size:.92rem;text-align:left;box-shadow:0 3px 0 var(--line);transition:transform .12s}
+.skins button:hover{transform:translateY(-2px)}
+.skins button i{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;font-size:.95rem}
+.skins button[aria-pressed="true"]{background:var(--berry-soft);outline:3px solid var(--berry);outline-offset:1px}
+.skin-strip{padding:18px;display:flex;flex-direction:column;gap:12px}
+.skin-strip .skins{grid-template-columns:repeat(6,1fr)}
+@media (max-width:900px){.skin-strip .skins{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:420px){.skin-strip .skins{grid-template-columns:repeat(2,1fr)}}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.mascot{justify-self:center;width:min(320px,80%);filter:drop-shadow(0 8px 0 rgba(58,40,80,.25))}
+.mascot svg{width:100%;height:auto;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.blink{animation:blink 5s infinite;transform-origin:center 92px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.speech{position:absolute;top:2%;right:4%;background:var(--paper);border:2.5px solid var(--line);border-radius:18px;padding:.4em .9em;font-family:var(--display);font-weight:700;box-shadow:0 4px 0 var(--line);transform:rotate(4deg)}
+.mascot-box{position:relative;display:grid;place-items:center}
+
+/* quick tiles */
+.quick{margin-top:-64px;position:relative;z-index:3}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:820px){.quick-grid{grid-template-columns:repeat(2,1fr)}}
+.qt{padding:16px;display:flex;flex-direction:column;gap:4px;text-align:left;cursor:pointer;transition:transform .15s}
+.qt:hover{transform:translateY(-3px) rotate(-.6deg)}
+.qt .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;border:2px solid var(--line);margin-bottom:6px}
+.qt b{font-family:var(--display);font-size:1.12rem}
+.qt small{color:var(--muted);font-size:.88rem;line-height:1.4}
+
+section{padding-block:56px}
+.eyebrow{display:inline-block;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--berry);background:var(--berry-soft);border-radius:999px;padding:.25em .8em}
+.sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:24px;max-width:62ch}
+.sec-head h2{font-size:clamp(1.8rem,4.4vw,2.6rem);font-weight:800}
+.sec-head p{color:var(--muted)}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:820px){.feat{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:440px){.feat{grid-template-columns:1fr}}
+.feat .sticker{padding:18px}
+.feat .num{font-family:var(--display);font-weight:800;font-size:2.2rem;color:var(--berry);line-height:1}
+.feat h3{font-size:1.15rem;margin:6px 0 4px}
+.feat p{color:var(--muted);font-size:.94rem}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.step{padding:18px 18px 18px 18px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:16px;width:34px;height:34px;border-radius:50%;background:var(--honey);border:2.5px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#3a2a00}
+.step h3{font-size:1.12rem;margin:8px 0 4px}
+.step p{font-size:.94rem;color:var(--muted)}
+.tip-bar{margin-top:22px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--mint-soft)}
+.tip-bar p{flex:1 1 280px;min-width:0}
+
+/* role sets */
+.sets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:820px){.sets{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.sets{grid-template-columns:1fr}}
+.set{padding:14px 16px}
+.set h3{font-size:1.1rem;display:flex;justify-content:space-between;align-items:baseline}
+.set h3 small{font-family:var(--body);font-size:.8rem;color:var(--muted);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:.15em .65em .15em .35em;font-size:.86rem;font-weight:700;border:1.5px solid color-mix(in srgb,var(--line) 35%,transparent)}
+.chip.x{background:var(--berry-soft)}.chip.v{background:var(--mint-soft)}.chip.w{background:var(--wolf-soft)}.chip.s{background:var(--honey-soft)}
+.chip em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+@media (max-width:720px){.flow{grid-template-columns:1fr}}
+.phase{padding:20px;position:relative;overflow:hidden}
+.phase .big{font-size:2.4rem;line-height:1}
+.phase h3{font-size:1.3rem;margin:8px 0 4px}
+.phase p{font-size:.95rem;color:var(--muted)}
+.phase.n{background:linear-gradient(160deg,#3b2f6e,#5b3f86);color:#fff}
+.phase.n p{color:#e1d6ff}
+.phase.d{background:linear-gradient(160deg,#fff3c4,#ffd9e6);color:#3a2850}
+.phase.d p{color:#6a5a7e}
+.phase.vt{background:var(--berry-soft)}
+.wins{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:600px){.wins{grid-template-columns:1fr}}
+.win{padding:16px 18px;display:flex;gap:14px;align-items:center}
+.win .face{font-size:2rem;flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:2.5px solid var(--line)}
+.win.v .face{background:var(--mint-soft)}.win.w .face{background:var(--wolf-soft)}
+
+/* role gallery */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:.35em 1em;font-weight:800;font-size:.92rem}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.role{padding:16px;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.role:hover{transform:translateY(-3px) rotate(.5deg)}
+.role .top-row{display:flex;align-items:center;gap:12px}
+.face{font-size:1.9rem;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;border:2.5px solid var(--line);flex:none}
+.role.v .face{background:var(--mint-soft)}.role.w .face{background:var(--wolf-soft)}.role.s .face{background:var(--honey-soft)}.role.x .face{background:var(--berry-soft)}
+.role.x .tag{background:var(--berry);color:var(--on-accent)}
+.role h3{font-size:1.12rem}
+.tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.1em .55em;border-radius:999px;display:inline-block}
+.role.v .tag{background:var(--mint);color:#16352c}.role.w .tag{background:var(--wolf);color:#fff}.role.s .tag{background:var(--honey);color:#3a2a00}
+.role p{font-size:.92rem;color:var(--muted)}
+.role .demo{font-size:.78rem;font-weight:800;color:var(--berry)}
+
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:820px){.tips{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.tips{grid-template-columns:1fr}}
+.tipc{padding:16px;font-weight:700;font-size:.95rem;transform:rotate(var(--rot,0deg))}
+.tipc:nth-child(1){background:var(--honey-soft);--rot:-1.2deg}.tipc:nth-child(2){background:var(--mint-soft);--rot:1deg}.tipc:nth-child(3){background:var(--berry-soft);--rot:-.6deg}.tipc:nth-child(4){background:var(--wolf-soft);--rot:1.4deg}
+
+.final{text-align:center;padding:36px 20px;background:linear-gradient(160deg,var(--sky1),var(--sky2));display:flex;flex-direction:column;align-items:center;gap:10px}
+.final h2{font-size:clamp(1.8rem,5vw,2.8rem);color:var(--hero-fg)}
+.final p{color:var(--hero-fg2);font-weight:600}
+footer{padding-block:28px 40px;color:var(--muted);font-size:.88rem;text-align:center}
+
+/* ============ GAME OVERLAY ============ */
+#game{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;
+  --g-bg:var(--bg2);--g-fg:var(--fg);--g-card:var(--paper);--g-muted:var(--muted);--g-line:var(--line);
+  background:var(--g-bg);color:var(--g-fg);transition:background .6s,color .6s;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#game.night{--g-bg:#211a3d;--g-fg:#f3ecff;--g-card:#2f2554;--g-muted:#b6a8d6;--g-line:#0c0819}
+#game .gbar{display:flex;align-items:center;gap:10px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:2px solid color-mix(in srgb,var(--g-line) 20%,transparent)}
+.pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none;font-family:var(--display);font-weight:800;border:2px solid var(--g-line);border-radius:999px;padding:.15em .8em;background:var(--g-card)}
+.gbar .myrole{font-weight:700;font-size:.9rem;color:var(--g-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gbar .sp{margin-left:auto;display:flex;gap:8px}
+.gbtn{white-space:nowrap;border:2px solid var(--g-line);background:var(--g-card);color:var(--g-fg);border-radius:999px;padding:.3em .85em;font-weight:800;font-size:.88rem;box-shadow:0 3px 0 var(--g-line)}
+.gbtn.on{background:var(--honey);color:#3a2a00}
+.gmain{flex:1;min-height:0;display:grid;grid-template-columns:1.3fr 1fr;gap:16px;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1100px;width:100%;margin:0 auto}
+@media (max-width:760px){.gmain{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
+.board{display:flex;flex-direction:column;gap:12px;min-width:0;overflow:auto}
+.prompt{background:var(--g-card);border:2.5px solid var(--g-line);border-radius:20px;box-shadow:0 4px 0 var(--g-line);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.prompt h3{font-size:1.15rem}
+.prompt p{font-size:.92rem;color:var(--g-muted)}
+.prompt .acts{display:flex;flex-wrap:wrap;gap:8px}
+.prompt .gbtn.go{background:var(--berry);color:var(--on-accent)}
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.pl{background:var(--g-card);border:2.5px solid var(--g-line);border-radius:18px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;box-shadow:0 3px 0 var(--g-line);color:var(--g-fg);transition:transform .12s}
+.pl .av{font-size:2rem;line-height:1.1}
+.pl .nm{font-weight:800;font-size:.86rem;text-align:center;line-height:1.2}
+.pl .rl{font-size:.72rem;color:var(--g-muted);font-weight:700;min-height:1em;text-align:center}
+.pl.you{background:color-mix(in srgb,var(--honey) 35%,var(--g-card))}
+.pl.dead{opacity:.5;filter:grayscale(.8)}
+.pl.dead .av::after{content:"👻";font-size:1rem;position:absolute;top:4px;right:6px}
+.pl.pickable{cursor:pointer}
+.pl.pickable:hover{transform:translateY(-3px)}
+.pl.sel{outline:3px solid var(--berry);outline-offset:2px;transform:translateY(-3px) rotate(-2deg)}
+.pl .badge{position:absolute;top:-8px;left:-6px;font-size:.7rem;font-weight:800;background:var(--berry);color:#fff;border-radius:999px;padding:0 .5em;border:2px solid var(--g-line)}
+.log{background:var(--g-card);border:2.5px solid var(--g-line);border-radius:20px;box-shadow:0 4px 0 var(--g-line);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.log h4{margin:0;padding:10px 14px;font-family:var(--display);font-size:1rem;border-bottom:2px solid color-mix(in srgb,var(--g-line) 15%,transparent)}
+.log ol{list-style:none;margin:0;padding:10px 12px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:8px;min-height:160px}
+.log li{font-size:.9rem;line-height:1.45}
+.log li.sys{background:color-mix(in srgb,var(--honey) 25%,transparent);border-radius:12px;padding:6px 10px;font-weight:700}
+.log li.sys.n{background:color-mix(in srgb,var(--wolf) 30%,transparent)}
+.log li.priv{background:color-mix(in srgb,var(--berry) 22%,transparent);border-radius:12px;padding:6px 10px;font-weight:700}
+.log li.chat{display:flex;gap:8px;align-items:flex-start}
+.log li.chat .bub{background:color-mix(in srgb,var(--g-fg) 8%,transparent);border-radius:4px 14px 14px 14px;padding:5px 10px;min-width:0}
+.log li.chat b{display:block;font-size:.78rem;color:var(--g-muted)}
+/* deal & end card */
+.deal{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,#140f26 70%,transparent);z-index:5;padding:16px}
+.card3d{width:min(300px,86vw);aspect-ratio:3/4.2;perspective:900px;cursor:pointer;max-width:100%}
+.card3d .inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.card3d.flip .inner{transform:rotateY(180deg)}
+.card3d .side{position:absolute;inset:0;backface-visibility:hidden;border:3px solid #3a2850;border-radius:24px;box-shadow:0 8px 0 #3a2850;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}
+.card3d .back{background:repeating-linear-gradient(45deg,var(--fur2) 0 14px,var(--fur) 14px 28px);color:#fff;font-family:var(--display);font-weight:800;font-size:1.3rem}
+.card3d .front{transform:rotateY(180deg);background:#fff;color:#3a2850}
+.card3d .front .big{font-size:4.5rem;line-height:1}
+.card3d .front h3{font-size:1.7rem}
+.card3d .front p{font-size:.92rem;color:#6a5a7e}
+.endbox{background:#fff;color:#3a2850;border:3px solid #3a2850;border-radius:24px;box-shadow:0 8px 0 #3a2850;padding:22px;max-width:520px;width:100%;max-height:90%;overflow:auto;display:flex;flex-direction:column;gap:12px;text-align:center}
+.endbox h2{font-size:2rem}
+.endbox .reveal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;text-align:left}
+.endbox .reveal div{border:2px solid #e3d9f5;border-radius:12px;padding:6px 8px;font-size:.85rem;font-weight:700}
+.setup{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.setup button{border:2px solid #3a2850;border-radius:999px;background:#fff;color:#3a2850;font-weight:800;padding:.3em .9em}
+.setup button[aria-pressed="true"]{background:#3a2850;color:#fff}
+
+.pl .seat{position:absolute;top:4px;left:8px;font-size:.68rem;font-weight:800;color:var(--g-muted);font-variant-numeric:tabular-nums}
+.tablenote{font-size:.8rem;color:var(--g-muted);margin:0}
+.setupbox{text-align:left;max-width:640px;padding-bottom:0}
+.setupbox h2,.setupbox>p{text-align:center}
+.setupbox>p{font-size:.92rem;color:#6a5a7e}
+.presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700;font-size:.86rem}
+.presets button{border:2px solid #3a2850;border-radius:999px;background:#fff;color:#3a2850;font-weight:800;padding:.2em .8em}
+.setupbox h4{margin:14px 0 6px;font-family:var(--display);font-size:1.05rem}
+.rrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 10px;border:2px solid #ece4f7;border-radius:14px;margin-bottom:6px}
+.rrow.on{border-color:#3a2850;background:#f3f8ff}
+.rrow .re{font-size:1.6rem;line-height:1}
+.rrow .rt{min-width:0}
+.rrow small{display:block;color:#6a5a7e;font-size:.8rem;line-height:1.35}
+.ctr{display:flex;align-items:center;gap:6px}
+.ctr button{width:32px;height:32px;border-radius:50%;border:2px solid #3a2850;background:#fff;color:#3a2850;font-weight:800;font-size:1.1rem;line-height:1;padding:0}
+.ctr button[disabled]{opacity:.3}
+.ctr output{min-width:1.4em;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.sum{position:sticky;bottom:0;background:#fff;padding:12px 0 18px;margin-top:8px;border-top:2px solid #ece4f7;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.sum .err,.sum .warn{display:block;font-size:.85rem;font-weight:700}
+.npick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border:2px solid #3a2850;border-radius:14px;background:#f3f8ff;margin-bottom:12px}
+.npick small{color:#6a5a7e;font-weight:700;flex:1 1 200px;min-width:0}
+.linkbtn{border:2px solid #3a2850;border-radius:999px;background:#fff;color:#3a2850;font-weight:800;padding:.2em .9em}
+.modes{display:grid;gap:12px}
+.mode{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;text-align:left;border:2.5px solid #3a2850;border-radius:18px;background:#fff;color:#3a2850;padding:14px 16px;box-shadow:0 4px 0 #3a2850}
+.mode span{grid-row:span 2;font-size:2.2rem}
+.mode b{font-family:var(--display);font-size:1.2rem}
+.mode small{color:#6a5a7e;font-size:.88rem;line-height:1.4}
+.mode:hover{background:#f3f8ff}
+.seatwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:560px){.seatwrap{grid-template-columns:1fr}}
+.circle{position:relative;width:100%;max-width:280px;aspect-ratio:1;margin:0 auto}
+.table-top{position:absolute;inset:24%;border-radius:50%;background:#f3eadb;border:3px solid #3a2850;display:grid;place-items:center;font-size:1.8rem;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)}
+.seatdot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;font-size:.68rem;font-weight:800;color:#3a2850;line-height:1.1;max-width:64px;text-align:center}
+.seatdot b{width:24px;height:24px;border-radius:50%;background:#ffc94d;border:2px solid #3a2850;display:grid;place-items:center;font-size:.75rem;margin-bottom:2px}
+.seatlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}
+.seatlist li{display:grid;grid-template-columns:4.2em 1fr;gap:8px;align-items:center}
+.seatlist label{font-weight:800;font-size:.85rem;color:#6a5a7e}
+.seatlist input{font:inherit;font-size:1rem;border:2px solid #3a2850;border-radius:12px;padding:6px 10px;background:#fff;color:#3a2850;min-width:0;width:100%}
+.endbox .err{color:#c62828;font-weight:700;min-height:1.2em;margin:0}
+#room{position:fixed;inset:0;z-index:55;background:var(--bg2);color:var(--fg);overflow:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#room .rbar{position:sticky;top:0;z-index:2;background:var(--bg2);display:flex;align-items:center;gap:10px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:2px solid color-mix(in srgb,var(--line) 15%,transparent)}
+#room .rbar .sp{margin-left:auto}
+#room .pill{background:var(--paper);border-color:var(--line);color:var(--fg)}
+#room .gbtn{background:var(--paper);color:var(--fg);border-color:var(--line);box-shadow:0 3px 0 var(--line)}
+.rbody{max-width:720px;margin:0 auto;padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+.rcard{background:var(--paper);border:2.5px solid var(--line);border-radius:20px;box-shadow:0 4px 0 var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rcard h2{font-size:1.5rem}.rcard h3{font-size:1.15rem}
+.rcard label{font-weight:800;font-size:.9rem}
+.rcard input,.rcard textarea,.rcard select,.rmbox input,.rmbox textarea,.rmbox select{font:inherit;font-size:1rem;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.rcard .btn,.rmbox .btn{align-self:flex-start}
+.hint{color:var(--muted);font-size:.88rem;margin:0}.center{text-align:center}
+.rcard .err,.rmbox .err{color:#d33b3b;font-weight:700;margin:0;min-height:1em}
+.rbtns{display:flex;flex-wrap:wrap;gap:8px;flex-direction:row}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.rcode{font-family:var(--display);font-weight:800;font-size:2.4rem;letter-spacing:.12em;line-height:1}
+.rme{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1.1}
+.rstat{font-weight:800;text-align:right;font-size:.92rem}
+.warnc{background:var(--honey-soft)}
+.rqr{flex-direction:row;flex-wrap:wrap;align-items:center}
+.rqr>div:last-child{flex:1 1 200px;min-width:0}
+.qrbox{background:#fff;border-radius:14px;padding:8px;width:min(220px,100%);border:2px solid var(--line)}
+.qrbox svg{display:block;width:100%;height:auto}
+.sel{user-select:all;word-break:break-all;font-family:ui-monospace,monospace;font-size:.85rem;background:var(--bg);border-radius:8px;padding:4px 8px;margin:0}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rplayers,.rvote,.rorder,.rmsgs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rplayers li,.rvote li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid color-mix(in srgb,var(--line) 18%,transparent);border-radius:12px;padding:6px 10px}
+.rplayers li.dead{opacity:.55}
+.rn{font-weight:800;flex:1 1 auto;min-width:0}
+.rr{font-size:.88rem;color:var(--muted);font-weight:700}
+.ra{display:flex;gap:4px;margin-left:auto}
+.ra button,.rchips button{border:2px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;font-weight:800;padding:.15em .7em;font-size:.85rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#c9c2d6;flex:none}.dot.on{background:var(--mint);box-shadow:0 0 0 3px var(--mint-soft)}
+.rcnt{font-family:var(--display);font-size:1.3rem;min-width:1.5em;text-align:center;font-variant-numeric:tabular-nums}
+.rby{font-size:.8rem;color:var(--muted);flex-basis:100%}
+.rorder li{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:4px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 20%,transparent)}
+.rorder li em{font-size:.75rem;font-style:normal;background:var(--honey-soft);border-radius:999px;padding:0 .5em}
+.rorder li span{font-size:.88rem;background:var(--bg);border-radius:999px;padding:0 .6em}
+.rorder li span.gone{text-decoration:line-through;opacity:.6}
+.rmsgs li{background:var(--bg);border-radius:12px;padding:8px 10px;font-weight:700}
+.rchips{display:flex;flex-wrap:wrap;gap:6px}
+.rinline{display:flex;gap:8px}.rinline select{flex:1}
+.rmodal{position:fixed;inset:0;z-index:60;background:color-mix(in srgb,#140f26 65%,transparent);display:grid;place-items:center;padding:16px}
+.rmbox{background:var(--paper);color:var(--fg);border:3px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line);padding:18px;width:min(560px,100%);max-height:92%;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.rmbox .setupbox{text-align:left}
+.rmbox details summary{cursor:pointer;font-weight:800}
+.rrole{align-items:center;text-align:center}
+.rolebtn{width:min(300px,100%);min-height:230px;border:3px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line);background:repeating-linear-gradient(45deg,var(--fur2) 0 14px,var(--fur) 14px 28px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font-family:var(--display)}
+.rolebtn.open{background:#fff;color:#3a2850}
+.rolebtn .big{font-size:3.6rem;line-height:1}.rolebtn b{font-size:1.5rem}
+.rolebtn small{font-family:var(--body);font-size:.9rem;color:#6a5a7e}.rolebtn em{font-family:var(--body);font-style:normal;font-size:.8rem;opacity:.8}
+.rolebtn .tag{background:#5fcfac;color:#16352c}
+.deadnote{font-weight:800;color:var(--muted)}
+.vbtn{width:100%;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--fg);text-align:left}
+.vbtn.mine{background:var(--berry);color:var(--on-accent)}
+.vbtn[disabled]{opacity:.75;cursor:default}
+.rvote.plv li{border:0;padding:0;display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.prompt .who{display:inline-block;font-size:.8rem;font-family:var(--body);font-weight:800;background:var(--honey);color:#3a2a00;border-radius:999px;padding:.1em .7em;margin-right:8px;vertical-align:middle}
+.sum .err{color:#c62828}.sum .warn{color:#a06200}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ma Sói Online">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#wolfhead"/></svg>Ma Sói
+    </a>
+    <nav class="nav" aria-label="Mục lục">
+      <a href="/">← Trang chủ</a>
+      <a href="#cach-choi" class="hide-sm">Cách chơi</a>
+      <a href="#bo-vai" class="hide-sm">Bộ vai</a>
+      <a href="#vai">Các vai</a>
+      <a href="#" data-play>Chơi thử</a>
+    </nav>
+    <button class="skin-btn" id="skinBtn" aria-expanded="false" aria-controls="skinPanel">🎨 <span class="lbl">Giao diện</span></button>
+    <div class="sticker skin-panel" id="skinPanel" hidden>
+      <h3>Chọn giao diện làng</h3>
+      <div class="skins" data-skins></div>
+    </div>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="wolfhead">
+      <path d="M18 46 L22 8 L44 30 Z" fill="var(--fur2)" stroke="#3a2850" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M82 46 L78 8 L56 30 Z" fill="var(--fur2)" stroke="#3a2850" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M25 36 L26 18 L38 30 Z" fill="var(--ear)"/>
+      <path d="M75 36 L74 18 L62 30 Z" fill="var(--ear)"/>
+      <ellipse cx="50" cy="58" rx="38" ry="34" fill="var(--fur)" stroke="#3a2850" stroke-width="4"/>
+      <ellipse cx="50" cy="72" rx="20" ry="15" fill="#fff" stroke="#3a2850" stroke-width="3"/>
+      <ellipse cx="50" cy="64" rx="6" ry="4.5" fill="#3a2850"/>
+      <circle cx="36" cy="52" r="5.5" fill="var(--eye)"/><circle cx="64" cy="52" r="5.5" fill="var(--eye)"/>
+      <circle cx="38" cy="50" r="1.8" fill="#fff"/><circle cx="66" cy="50" r="1.8" fill="#fff"/>
+      <ellipse cx="26" cy="66" rx="6" ry="3.5" fill="#ff8fb5" opacity=".8"/><ellipse cx="74" cy="66" rx="6" ry="3.5" fill="#ff8fb5" opacity=".8"/>
+      <path d="M44 75 Q50 81 56 75" fill="none" stroke="#3a2850" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<main id="top">
+  <div class="hero">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="fx" id="fx" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <span class="online"><i></i>Chơi ngay với bot, không cần đăng nhập</span>
+        <h1>Ma Sói <span>Online</span></h1>
+        <p class="lede">Ma Sói cho hội bạn ngồi cùng nhau. Đặt điện thoại giữa bàn, máy làm quản trò: chia vai, gọi từng vai mỗi đêm và tự tính hết luật. Ai cũng được chơi.</p>
+        <div class="cta-row">
+          <button class="btn primary" data-play>Vào chơi ngay</button>
+          <a class="btn" href="#cach-choi">Xem cách chơi</a>
+        </div>
+      </div>
+      <div class="mascot-box">
+        <div class="mascot">
+          <svg viewBox="0 0 220 220" role="img" aria-label="Chú sói nhỏ mặc áo choàng đang cười">
+            <circle cx="170" cy="40" r="26" fill="var(--moon)" stroke="#3a2850" stroke-width="4"/>
+            <circle cx="162" cy="34" r="5" fill="#000" opacity=".08"/><circle cx="178" cy="48" r="3.5" fill="#000" opacity=".08"/>
+            <ellipse class="acc acc-vutru" cx="170" cy="40" rx="40" ry="9" fill="none" stroke="#ffe2b8" stroke-width="4" transform="rotate(-18 170 40)"/>
+            <path d="M58 200 Q60 140 110 132 Q160 140 162 200 Z" fill="var(--shirt)" stroke="#3a2850" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M92 140 L110 162 L128 140" fill="#fff" stroke="#3a2850" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="110" cy="176" r="5" fill="#ffc94d" stroke="#3a2850" stroke-width="3"/>
+            <path class="acc acc-kinhdi" d="M66 152 L46 112 L96 136Z M154 152 L174 112 L124 136Z" fill="#e2383e" stroke="#3a2850" stroke-width="4" stroke-linejoin="round"/>
+            <g class="acc acc-noel"><path d="M74 146 Q110 162 146 146 L148 158 Q110 174 72 158Z" fill="#d93f46" stroke="#3a2850" stroke-width="4" stroke-linejoin="round"/><rect x="128" y="156" width="14" height="34" rx="5" fill="#d93f46" stroke="#3a2850" stroke-width="4"/></g>
+            <path d="M150 178 Q196 168 188 128 Q184 152 160 160" fill="var(--fur)" stroke="#3a2850" stroke-width="5" stroke-linejoin="round"/>
+            <g class="acc acc-tet"><rect x="132" y="158" width="28" height="36" rx="5" fill="#d4302c" stroke="#3a2850" stroke-width="3.5" transform="rotate(-10 146 176)"/><circle cx="146" cy="175" r="6.5" fill="#ffd23f" stroke="#3a2850" stroke-width="2"/></g>
+            <g class="acc acc-keo"><line x1="160" y1="196" x2="176" y2="150" stroke="#3a2850" stroke-width="5" stroke-linecap="round"/><circle cx="178" cy="140" r="16" fill="#ff8fb5" stroke="#3a2850" stroke-width="4"/><path d="M178 140 m-9 0 a9 9 0 1 1 9 9 a5 5 0 1 1 -5 -5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+            <g transform="translate(40 18) scale(1.4)">
+              <path d="M18 46 L22 8 L44 30 Z" fill="var(--fur2)" stroke="#3a2850" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M82 46 L78 8 L56 30 Z" fill="var(--fur2)" stroke="#3a2850" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M25 36 L26 18 L38 30 Z" fill="var(--ear)"/><path d="M75 36 L74 18 L62 30 Z" fill="var(--ear)"/>
+              <ellipse cx="50" cy="58" rx="38" ry="34" fill="var(--fur)" stroke="#3a2850" stroke-width="3.5"/>
+              <path d="M22 44 Q50 30 78 44 Q66 40 50 40 Q34 40 22 44Z" fill="var(--fur2)"/>
+              <ellipse cx="50" cy="72" rx="20" ry="15" fill="#fff" stroke="#3a2850" stroke-width="3"/>
+              <ellipse cx="50" cy="64" rx="6" ry="4.5" fill="#3a2850"/>
+              <g class="blink">
+                <circle cx="35" cy="53" r="6" fill="var(--eye)"/><circle cx="65" cy="53" r="6" fill="var(--eye)"/>
+                <circle cx="37" cy="51" r="2" fill="#fff"/><circle cx="67" cy="51" r="2" fill="#fff"/>
+              </g>
+              <ellipse cx="24" cy="66" rx="6.5" ry="3.8" fill="#ff8fb5" opacity=".85"/><ellipse cx="76" cy="66" rx="6.5" ry="3.8" fill="#ff8fb5" opacity=".85"/>
+              <path d="M43 75 Q50 82 57 75" fill="#ff6f9f" stroke="#3a2850" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M45 75 L47 79 L49 75" fill="#fff"/>
+              <!-- accessories -->
+              <g class="acc acc-xanh" transform="translate(72 28)"><path d="M0 0 L-12 -8 L-12 8Z M0 0 L12 -8 L12 8Z" fill="#7fc4ff" stroke="#3a2850" stroke-width="2.5" stroke-linejoin="round"/><circle r="3.5" fill="#ffd3e2" stroke="#3a2850" stroke-width="2"/></g>
+              <g class="acc acc-keo" transform="translate(72 28)"><path d="M0 0 L-12 -8 L-12 8Z M0 0 L12 -8 L12 8Z" fill="#ff6f9f" stroke="#3a2850" stroke-width="2.5" stroke-linejoin="round"/><circle r="3.5" fill="#fff2cc" stroke="#3a2850" stroke-width="2"/></g>
+              <g class="acc acc-noel">
+                <path d="M16 38 C22 12 46 -2 70 4 C84 8 92 18 96 30 L88 33 C82 24 76 22 72 24 C78 28 84 33 86 38 Z" fill="#d93f46" stroke="#3a2850" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="10" y="33" width="80" height="13" rx="6.5" fill="#fff" stroke="#3a2850" stroke-width="3"/>
+                <circle cx="94" cy="32" r="7" fill="#fff" stroke="#3a2850" stroke-width="3"/>
+              </g>
+              <g class="acc acc-tet" transform="translate(24 30)">
+                <circle cx="0" cy="-7" r="5" fill="#ffd23f" stroke="#3a2850" stroke-width="1.6"/><circle cx="6.7" cy="-2" r="5" fill="#ffd23f" stroke="#3a2850" stroke-width="1.6"/><circle cx="4" cy="6" r="5" fill="#ffd23f" stroke="#3a2850" stroke-width="1.6"/><circle cx="-4" cy="6" r="5" fill="#ffd23f" stroke="#3a2850" stroke-width="1.6"/><circle cx="-6.7" cy="-2" r="5" fill="#ffd23f" stroke="#3a2850" stroke-width="1.6"/><circle r="3" fill="#f08a24"/>
+              </g>
+              <g class="acc acc-kinhdi">
+                <path d="M45.5 76 L47.5 84 L49.5 76Z M50.5 76 L52.5 84 L54.5 76Z" fill="#fff" stroke="#3a2850" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M57 32 L72 40 M60 30 L58 37 M65 33 L63 40 M70 36 L68 42" stroke="#3a2850" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g class="acc acc-vutru">
+              <circle cx="110" cy="96" r="76" fill="rgba(190,220,255,.16)" stroke="#d6e8ff" stroke-width="5"/>
+              <path d="M58 70 Q70 42 100 32" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>
+              <line x1="152" y1="38" x2="164" y2="14" stroke="#d6e8ff" stroke-width="4"/><circle cx="165" cy="12" r="6" fill="#ff9ec7" stroke="#3a2850" stroke-width="3"/>
+            </g>
+          </svg>
+        </div>
+        <div class="speech">Tối nay ai là Sói?</div>
+      </div>
+    </div>
+    <svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 80 Q150 20 320 70 T640 60 T960 55 T1200 70 V150 H0Z" fill="var(--hill1)"/>
+      <path d="M0 110 Q200 60 420 100 T820 95 T1200 100 V150 H0Z" fill="var(--hill2)"/>
+      <g class="houses" stroke="#3a2850" stroke-width="3" stroke-linejoin="round">
+        <rect x="140" y="60" width="44" height="34" rx="4" fill="#ffe1ec"/><path d="M134 62 L162 38 L190 62Z" fill="#ff6f9f"/><rect x="155" y="74" width="12" height="20" fill="#ffc94d"/>
+        <rect x="900" y="52" width="40" height="32" rx="4" fill="#fff2cc"/><path d="M894 54 L920 32 L946 54Z" fill="#8c74d9"/><rect x="914" y="64" width="12" height="12" fill="#ffc94d"/>
+        <rect x="1030" y="64" width="34" height="28" rx="4" fill="#dcf7ee"/><path d="M1025 66 L1047 46 L1069 66Z" fill="#5fcfac"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wrap quick">
+    <div class="quick-grid">
+      <button class="sticker qt" data-play><span class="ic" style="background:var(--berry-soft)">⚡</span><b>Vào chơi ngay</b><small>Chơi cùng hội bạn, máy làm quản trò</small></button>
+      <a class="sticker qt" href="#cach-choi" style="text-decoration:none;color:inherit"><span class="ic" style="background:var(--mint-soft)">🏡</span><b>Cách chơi</b><small>Xem các bước dẫn một ván cho cả nhóm</small></a>
+      <a class="sticker qt" href="#vai" style="text-decoration:none;color:inherit"><span class="ic" style="background:var(--wolf-soft)">🃏</span><b>Bộ sưu tập</b><small>Xem đủ <span data-count>86</span> vai và chức năng từng vai</small></a>
+      <button class="sticker qt" id="shareBtn"><span class="ic" style="background:var(--honey-soft)">📣</span><b id="shareLbl">Rủ bạn bè</b><small>Sao chép link để gửi vào nhóm chat</small></button>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sticker skin-strip" style="margin-bottom:40px">
+        <div class="sec-head" style="margin:0"><span class="eyebrow">Giao diện</span><h2 style="font-size:1.5rem">Đổi áo cho cả làng</h2></div>
+        <div class="skins" data-skins></div>
+      </div>
+      <div class="sec-head"><span class="eyebrow">Vì sao chơi ở đây</span><h2>Mở link là vào bàn</h2></div>
+      <div class="feat">
+        <div class="sticker"><div class="num">0đ</div><h3>Chơi ngay trên web</h3><p>Không cần cài app. Thích thì thêm vào màn hình chính.</p></div>
+        <div class="sticker"><div class="num">🎲</div><h3>Máy làm quản trò</h3><p>Máy đọc to lời gọi từng vai và tự tính ai sống ai chết. Không ai phải ngồi ngoài.</p></div>
+        <div class="sticker"><div class="num" data-count>86</div><h3>Rất nhiều vai</h3><p>Mọi vai đặc biệt đều mở miễn phí.</p></div>
+        <div class="sticker"><div class="num">🤖</div><h3>Tập chơi với bot</h3><p>Chưa đủ người thì chơi thử một mình với bot để làm quen luật.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cach-choi" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Cách chơi</span><h2>Hai phút là vào ván</h2><p>Cả nhóm ngồi thành vòng tròn, một chiếc điện thoại đặt giữa bàn.</p></div>
+      <div class="steps">
+        <div class="sticker step"><h3>Ngồi thành vòng tròn</h3><p>Bấm <b>Vào chơi ngay</b>, chọn <b>Chơi cùng bạn bè</b>, chọn số người rồi nhập tên theo chiều kim đồng hồ.</p></div>
+        <div class="sticker step"><h3>Chọn bộ bài</h3><p>Bấm gợi ý nhanh hoặc tự chọn từng lá. Lá phe Sói luôn được chia, các lá còn lại máy chọn ngẫu nhiên.</p></div>
+        <div class="sticker step"><h3>Chuyền máy xem vai</h3><p>Lần lượt từng người cầm máy, lật bài xem vai rồi ẩn đi trước khi đưa người kế tiếp.</p></div>
+        <div class="sticker step"><h3>Đặt máy giữa bàn</h3><p>Vặn to âm lượng. Cả làng nhắm mắt, máy sẽ đọc to và hiện lời gọi từng vai.</p></div>
+        <div class="sticker step"><h3>Ban đêm</h3><p>Ai được gọi thì mở mắt, cầm máy chạm chọn và xem thông tin riêng, rồi đặt máy lại và nhắm mắt.</p></div>
+        <div class="sticker step"><h3>Ban ngày</h3><p>Máy báo ai chết đêm qua. Cả làng thảo luận, giơ tay bỏ phiếu, rồi chạm vào người bị treo cổ.</p></div>
+      </div>
+      <div class="sticker tip-bar">
+        <p><b>Chưa đủ người?</b> Bấm Vào chơi ngay rồi chọn <b>Chơi thử với bot</b> để tự chơi một ván với các bot.</p>
+        <button class="btn primary small" data-play>Vào chơi ngay</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="bo-vai">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Bộ vai tiêu chuẩn</span><h2>Bao nhiêu người thì chia vai thế nào</h2></div>
+      <div class="sets" id="sets"></div>
+    </div>
+  </section>
+
+  <section style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Một ván diễn ra thế nào</span><h2>Đêm, ngày, rồi bỏ phiếu</h2></div>
+      <div class="flow">
+        <div class="sticker phase n"><div class="big">🌙</div><h3>Ban đêm</h3><p>Cả làng nhắm mắt. Bầy Sói chọn một người để cắn, các vai đặc biệt lần lượt thức dậy khi máy gọi.</p></div>
+        <div class="sticker phase d"><div class="big">☀️</div><h3>Ban ngày</h3><p>Máy báo ai chết đêm qua. Cả làng thảo luận, tìm xem ai đang nói dối.</p></div>
+        <div class="sticker phase vt"><div class="big">🗳️</div><h3>Bỏ phiếu</h3><p>Cả làng vote đưa người bị nghi lên dàn rồi quyết định treo cổ hay tha. Sau đó lại tới đêm.</p></div>
+      </div>
+      <div class="wins">
+        <div class="sticker win v"><span class="face">🏘️</span><p><b>Phe Dân thắng</b> khi loại hết Sói.</p></div>
+        <div class="sticker win w"><span class="face">🐺</span><p><b>Phe Sói thắng</b> khi số Sói còn sống bằng hoặc nhiều hơn số người còn lại.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vai">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Bộ sưu tập</span><h2><span data-count>86</span> lá bài trong làng</h2><p>Vai có dấu ✦ dùng được khi chơi. Bạn tự chọn vai nào có mặt, máy sẽ chia ngẫu nhiên.</p></div>
+      <div class="filters" role="group" aria-label="Lọc theo phe">
+        <button id="f-all" data-f="all" aria-pressed="true">Tất cả</button>
+        <button id="f-v" data-f="v" aria-pressed="false">Phe Dân</button>
+        <button id="f-w" data-f="w" aria-pressed="false">Phe Sói</button>
+        <button id="f-s" data-f="s" aria-pressed="false">Phe riêng</button>
+        <button id="f-x" data-f="x" aria-pressed="false">Biến đổi</button>
+      </div>
+      <div class="roles" id="roles"></div>
+    </div>
+  </section>
+
+  <section style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Mẹo cho ván đầu</span><h2>Vài điều nhỏ mà có võ</h2></div>
+      <div class="tips">
+        <div class="sticker tipc">Cầm máy xong thì đặt lại đúng chỗ giữa bàn, để tiếng động không làm lộ ai vừa thức.</div>
+        <div class="sticker tipc">Vai đã chết hoặc không có trong ván vẫn được máy gọi giả vài giây, để làng không đoán ra.</div>
+        <div class="sticker tipc">Ngồi đúng thứ tự đã nhập tên. Mất ngủ, Yêu tinh, Điều tra viên đều tính theo người ngồi cạnh.</div>
+        <div class="sticker tipc">Người chết thì im lặng nhé, không được gợi ý cho người còn sống.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sticker final">
+        <svg viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"><use href="#wolfhead"/></svg>
+        <h2>Tối nay ai là Sói?</h2>
+        <p>Gom cả nhóm lại, đặt máy giữa bàn, ván đầu chỉ mất vài phút để bắt đầu.</p>
+        <button class="btn primary" data-play>Vào chơi ngay</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Ma Sói Online · chạy ngay trong trình duyệt, không cần máy chủ</div></footer>
+
+<!-- ============ ROOM ============ -->
+<div id="room" hidden role="dialog" aria-modal="true" aria-label="Phòng chơi">
+  <div class="gbar rbar"><span class="pill" id="rTitle">📱 Phòng chơi</span><div class="sp"><button class="gbtn" id="rClose">Thu nhỏ</button></div></div>
+  <div id="roomBody" class="rbody"></div>
+  <div id="rModal" class="rmodal" hidden></div>
+</div>
+
+<!-- ============ GAME ============ -->
+<div id="game" hidden role="dialog" aria-modal="true" aria-label="Ván chơi thử">
+  <div class="gbar">
+    <span class="pill" id="gPhase">🌙 Đêm 1</span>
+    <span class="myrole" id="gMy"></span>
+    <div class="sp">
+      <button class="gbtn" id="gVoice" hidden aria-pressed="true">🔊 Giọng đọc</button>
+      <button class="gbtn" id="gFast" aria-pressed="false">⏩ Nhanh</button>
+      <button class="gbtn" id="gClose">Thoát</button>
+    </div>
+  </div>
+  <div class="gmain">
+    <div class="board">
+      <div class="prompt" id="gPrompt"><h3>Đang chia bài…</h3></div>
+      <div class="players" id="gPlayers"></div>
+      <p class="tablenote">Mọi người ngồi quanh bàn tròn theo số ghế. Ghế cuối ngồi cạnh ghế 1, người đã chết rời bàn.</p>
+    </div>
+    <div class="log"><h4>Nhật ký làng</h4><ol id="gLog" aria-live="polite"></ol></div>
+  </div>
+  <div class="deal" id="gDeal" hidden></div>
+</div>
+
+<script>
+const ROLES = {
+  villager:{n:"Dân làng",e:"🧑‍🌾",f:"v",d:"Không có chức năng đặc biệt. Hãy dùng lý lẽ và trực giác để tìm ra Ma Sói.",demo:1},
+  seer:{n:"Tiên tri",e:"🔮",f:"v",d:"Mỗi đêm được soi một người để biết vai của người đó."},
+  bodyguard:{n:"Bảo vệ",e:"🛡️",f:"v",d:"Mỗi đêm bảo vệ một người khỏi bị Sói cắn. Không được bảo vệ cùng một người hai đêm liên tiếp.",demo:1},
+  witch:{n:"Phù thủy",e:"🧪",f:"v",d:"Có một bình cứu và một bình độc, mỗi bình dùng một lần."},
+  hunter:{n:"Thợ săn",e:"🏹",f:"v",d:"Mỗi đêm chọn một người. Khi bạn chết, người đó chết theo bạn."},
+  huntress:{n:"Nữ thợ săn",e:"🎯",f:"v",d:"Một lần mỗi ván, được bắn chết một người trong đêm."},
+  insomniac:{n:"Mất ngủ",e:"🦉",f:"v",d:"Mỗi đêm biết những người ngồi cạnh mình đang ngủ hay thức."},
+  cursed:{n:"Kẻ lụi tàn",e:"🥀",f:"v",d:"Nếu bị Sói cắn, bạn không chết mà hóa thành Sói. Nếu không, bạn vẫn là dân làng."},
+  exposer:{n:"Kẻ phơi bày",e:"🔦",f:"v",d:"Mỗi đêm chọn một người, sáng hôm sau vai của người đó bị lộ ra."},
+  exposerJr:{n:"Kẻ phơi bày tập sự",e:"💡",f:"v",d:"Chọn một người để sáng hôm sau vai của họ bị lộ ra. Chỉ dùng được một lần."},
+  fairy:{n:"Yêu tinh",e:"🧚",f:"v",d:"Biết ai chết trong đêm và có thể chuyển cái chết sang người ngồi cạnh họ."},
+  mage:{n:"Pháp sư",e:"🧙",f:"v",d:"Biết ai chết trong đêm. Một lần mỗi ván, chuyển cái chết đó sang bất kỳ ai."},
+  investigator:{n:"Điều tra viên",e:"🕵️",f:"v",d:"Đêm đầu tiên chọn ba người ngồi cạnh nhau. Kết quả sẽ quyết định bạn thuộc phe nào."},
+  psychologist:{n:"Nhà tinh thần học",e:"🧠",f:"v",d:"Mỗi đêm chọn hai người bất kỳ, kể cả bản thân, để biết họ cùng phe hay khác phe."},
+  cupid:{n:"Thần tình yêu",e:"💘",f:"s",d:"Đêm đầu tiên ghép đôi hai người. Nếu một người chết, người kia chết theo."},
+  idiot:{n:"Thằng Ngốc",e:"🤪",f:"v",d:"Nếu bị làng vote treo cổ, bạn lật bài và được sống, nhưng từ đó mất quyền vote."},
+  lycan:{n:"Người Sói Lai",e:"🌗",f:"v",d:"Mang dòng máu Sói: Tiên tri soi bạn sẽ thấy là Sói, nhưng bạn vẫn thắng cùng dân làng."},
+  sister:{n:"Chị Em",e:"👭",f:"v",d:"Hai chị em biết nhau ngay từ đầu. Hãy tin nhau và cùng tìm ra Sói."},
+  wildChild:{n:"Đứa Trẻ Hoang",e:"🧒",f:"v",d:"Đêm đầu tiên, chọn một người làm thần tượng. Thần tượng chết thì bạn hóa thành Ma Sói."},
+  medium:{n:"Thầy đồng",e:"🕯️",f:"v",d:"Nghe được tiếng người đã khuất. Một lần mỗi ván được hồi sinh một người."},
+  fortuneTeller:{n:"Thầy bói",e:"🪬",f:"v",d:"Mỗi đêm gọi hồn một người đã chết để biết vai của họ."},
+  mayor:{n:"Trưởng Làng",e:"🎩",f:"v",d:"Phiếu của bạn tính gấp đôi, cả khi vote lên dàn lẫn khi vote treo cổ."},
+  knight:{n:"Hiệp Sĩ Rỉ Sét",e:"⚔️",f:"v",d:"Nếu bị Sói cắn chết, thanh gươm rỉ của bạn khiến một con Sói chết vào đêm hôm sau."},
+  werewolf:{n:"Ma Sói",e:"🐺",f:"w",d:"Mỗi đêm, cả bầy Sói cùng thống nhất cắn chết một người. Ban ngày hãy giả làm dân lành.",demo:1},
+  cursedWolf:{n:"Sói Nguyền",e:"🌑",f:"w",d:"Một lần mỗi ván, có thể nguyền người bị cắn: nếu không được cứu, người đó hóa thành Ma Sói."},
+  wolfSeer:{n:"Sói Tiên Tri",e:"👁️",f:"w",d:"Cắn cùng bầy mỗi đêm. Mỗi đêm còn được soi một người để biết chính xác vai của họ."},
+  bigBadWolf:{n:"Sói To Xấu Xa",e:"😈",f:"w",d:"Cắn cùng bầy, rồi được cắn thêm một người nữa mỗi đêm. Mất khả năng này khi có một con Sói chết."},
+  silencer:{n:"Sói Bịt Miệng",e:"🤐",f:"w",d:"Mỗi đêm chọn một người: hôm sau người đó không được chat, mở mic hay vote."},
+  minion:{n:"Kẻ Phản Bội",e:"🦹",f:"w",d:"Là người nhưng thắng cùng bầy Sói. Bạn biết ai là Sói, còn họ không biết bạn."},
+  whiteWolf:{n:"Sói Trắng",e:"🤍",f:"s",d:"Cắn cùng bầy, và cứ hai đêm được giết một con Sói. Chỉ thắng khi là người cuối cùng còn sống."},
+  serialKiller:{n:"Sát Nhân Hàng Loạt",e:"🔪",f:"s",d:"Mỗi đêm giết một người. Sói cắn bạn không chết. Chỉ thắng khi là người cuối cùng còn sống."},
+  arsonist:{n:"Kẻ Phóng Hỏa",e:"🔥",f:"s",d:"Mỗi đêm tưới xăng một nhà, hoặc châm lửa đốt tất cả nhà đã tưới. Chỉ thắng khi còn lại một mình."},
+  tanner:{n:"Kẻ Chán Đời",e:"😮‍💨",f:"s",d:"Bạn chỉ muốn bị treo cổ: nếu dân làng vote treo bạn, bạn thắng một mình."}
+};
+Object.assign(ROLES,{
+  apprentice:{n:"Tiên tri tập sự",e:"🔭",f:"v",d:"Ban đầu chưa có năng lực. Khi Tiên tri chết, bạn kế thừa năng lực soi."},
+  auraSeer:{n:"Tiên tri hào quang",e:"🌈",f:"v",d:"Mỗi đêm soi một người để thấy hào quang Thiện, Ác hoặc Không rõ."},
+  spiritSeer:{n:"Nhà ngoại cảm",e:"🫧",f:"v",d:"Mỗi đêm chọn hai người để biết trong đó có ai đã ra tay giết người đêm trước không."},
+  sheriff:{n:"Cảnh sát trưởng",e:"👮",f:"v",d:"Mỗi đêm theo dõi một người. Nếu người đó chết, bạn nhận tên hai nghi phạm."},
+  littleGirl:{n:"Cô bé",e:"👧",f:"v",d:"Có thể hé mắt nhìn lén bầy Sói. Bị phát hiện thì nguy to."},
+  beholder:{n:"Người dõi theo",e:"👀",f:"v",d:"Đêm đầu tiên biết ai là Tiên tri."},
+  count:{n:"Bá tước",e:"🎖️",f:"v",d:"Đêm đầu tiên biết mỗi nửa làng có bao nhiêu Sói."},
+  doctor:{n:"Bác sĩ",e:"🩺",f:"v",d:"Mỗi đêm chữa cho một người để họ không chết vì đòn tấn công ban đêm. Không tự chữa cho mình."},
+  strongman:{n:"Lực sĩ",e:"🏋️",f:"v",d:"Mỗi đêm che chắn cho một người. Chặn được đòn thì biết kẻ tấn công, nhưng phải trả giá."},
+  beastHunter:{n:"Thợ săn quái thú",e:"🪤",f:"v",d:"Mỗi đêm đặt bẫy lên một người để đón lõng bầy Sói."},
+  jailer:{n:"Quản ngục",e:"🔐",f:"v",d:"Mỗi đêm giam một người. Một lần mỗi ván được xử tử người đang bị giam."},
+  forger:{n:"Thợ rèn",e:"⚒️",f:"v",d:"Lần lượt rèn khiên và kiếm rồi trao cho người khác."},
+  redLady:{n:"Kỹ nữ",e:"💃",f:"v",d:"Mỗi đêm sang nhà một người ngủ nhờ. Vào nhầm nhà thì gặp nạn."},
+  spellcaster:{n:"Người phù phép",e:"🪄",f:"v",d:"Mỗi đêm chọn một người, ngày hôm sau người đó bị cấm nói và bỏ phiếu."},
+  crow:{n:"Con quạ",e:"🐦‍⬛",f:"v",d:"Mỗi đêm nguyền một người, sáng hôm sau người đó bị cộng sẵn phiếu treo cổ."},
+  loudmouth:{n:"Cậu bé miệng bự",e:"📢",f:"v",d:"Chọn một người. Khi bạn chết, vai của người đó bị lộ cho cả làng."},
+  gunner:{n:"Xạ thủ",e:"🔫",f:"v",d:"Có hai viên đạn để bắn vào ban ngày."},
+  marksman:{n:"Thiện xạ",e:"🪃",f:"v",d:"Ban đêm đánh dấu mục tiêu, ban ngày có thể bắn. Bắn nhầm thì tự hại mình."},
+  graveDigger:{n:"Kẻ đào mộ",e:"⚰️",f:"v",d:"Một lần mỗi ván, ban ngày đào mộ để lộ vai của một người đã chết."},
+  troublemaker:{n:"Kẻ phá rối",e:"🌀",f:"v",d:"Một lần mỗi ván, khiến làng phải bỏ phiếu treo cổ hai lần trong một ngày."},
+  pacifist:{n:"Người yêu hòa bình",e:"🕊️",f:"v",d:"Một lần mỗi ván, lộ diện để hủy cuộc bỏ phiếu hôm đó."},
+  flowerChild:{n:"Hoa bé con",e:"🌻",f:"v",d:"Một lần mỗi ván, cứu một người khỏi bị treo cổ."},
+  prince:{n:"Hoàng tử",e:"🤴",f:"v",d:"Lần đầu bị làng treo cổ, bạn lật bài và được tha."},
+  toughGuy:{n:"Người cứng cỏi",e:"💪",f:"v",d:"Bị Sói cắn không chết ngay mà còn cầm cự thêm một ngày."},
+  diseased:{n:"Con bệnh",e:"🤒",f:"v",d:"Nếu bị Sói cắn chết, bầy Sói sẽ bị lây bệnh."},
+  president:{n:"Tổng thống",e:"🏛️",f:"v",d:"Cả làng biết bạn là ai ngay từ đầu. Bạn mà chết thì phe Dân thua."},
+  wolfCub:{n:"Sói con",e:"🐾",f:"w",d:"Cắn cùng bầy. Nếu Sói con chết, bầy Sói sẽ nổi giận."},
+  alpha:{n:"Sói thủ lĩnh",e:"👑",f:"w",d:"Cắn cùng bầy. Khi là con Sói cuối cùng, sức mạnh tăng lên."},
+  bossWolf:{n:"Sói trùm",e:"🦍",f:"w",d:"Cắn cùng bầy, và cắn thêm một người ngồi cạnh nạn nhân."},
+  berserk:{n:"Sói điên cuồng",e:"💢",f:"w",d:"Một lần mỗi ván nổi điên: đòn cắn đêm đó không gì cản nổi."},
+  nightmare:{n:"Sói ác mộng",e:"😱",f:"w",d:"Hai lần mỗi ván, khiến một người không dùng được chức năng trong đêm."},
+  dreamWolf:{n:"Sói chiêm bao",e:"💤",f:"w",d:"Ngủ say cho tới khi bầy Sói mất một thành viên."},
+  fruitBrute:{n:"Sói ăn chay",e:"🥕",f:"w",d:"Thuộc phe Sói nhưng khi chỉ còn một mình thì không cắn ai."},
+  direWolf:{n:"Sói hung dữ",e:"🐕",f:"w",d:"Đêm đầu chọn một người đồng hành. Số phận hai người gắn với nhau."},
+  loneWolf:{n:"Sói cô đơn",e:"🌘",f:"w",d:"Cắn cùng bầy nhưng chỉ thắng khi là con Sói duy nhất còn sống."},
+  sorceress:{n:"Sói phù thủy",e:"🧿",f:"w",d:"Thuộc phe Sói nhưng không cắn cùng bầy. Mỗi đêm xem vai của một người."},
+  shadowWolf:{n:"Sói hắc ám",e:"🌚",f:"w",d:"Một lần mỗi ván, khiến phiếu của bầy Sói mạnh gấp đôi và giấu hết phiếu hôm đó."},
+  guardianWolf:{n:"Sói hộ vệ",e:"🧱",f:"w",d:"Một lần mỗi ván, cứu một người khỏi bị treo cổ."},
+  wolfPacifist:{n:"Sói hòa bình",e:"☮️",f:"w",d:"Một lần mỗi ván, ban ngày lộ vai một người và hủy cuộc bỏ phiếu hôm đó."},
+  assassinWolf:{n:"Sói thích khách",e:"🥷",f:"w",d:"Một lần mỗi ván, ban ngày đoán vai một người. Đoán đúng thì người đó chết."},
+  vampire:{n:"Ma cà rồng",e:"🧛",f:"s",d:"Mỗi đêm hút máu một người. Sói không làm gì được bạn. Thắng khi còn lại một mình."},
+  chupacabra:{n:"Chupacabra",e:"👹",f:"s",d:"Ban đêm đi săn Sói. Hết Sói thì săn tất cả."},
+  cannibal:{n:"Kẻ ăn thịt người",e:"🍖",f:"s",d:"Mỗi đêm ăn một người, hoặc nhịn đói để dồn sức cho một bữa thật lớn."},
+  bomber:{n:"Kẻ đặt bom",e:"💣",f:"s",d:"Đặt bom vào nhà một người, bom nổ vào đêm hôm sau. Sói không làm gì được bạn."},
+  piper:{n:"Người thổi sáo",e:"🪈",f:"s",d:"Mỗi đêm mê hoặc hai người. Thắng khi mọi người còn sống đều bị mê hoặc."},
+  cultLeader:{n:"Trưởng giáo phái",e:"📿",f:"s",d:"Mỗi đêm kéo một người vào giáo phái. Thắng khi cả làng là tín đồ."},
+  hoodlum:{n:"Du côn",e:"😎",f:"s",d:"Đêm đầu chọn hai mục tiêu. Thắng nếu cả hai chết còn bạn sống tới cuối ván."},
+  headhunter:{n:"Thợ săn người",e:"🎭",f:"s",d:"Được giao một mục tiêu. Thắng nếu làng treo cổ người đó."},
+  nostradamus:{n:"Nostradamus",e:"📜",f:"s",d:"Đêm đầu đoán phe sẽ thắng. Đoán đúng và còn sống thì bạn cũng thắng."},
+  wolfHound:{n:"Chó sói",e:"🐕‍🦺",f:"x",d:"Đêm đầu tự chọn theo phe Dân hay phe Sói."},
+  doppelganger:{n:"Nhân bản",e:"👯",f:"x",d:"Đêm đầu chọn một người. Khi người đó chết, bạn kế thừa vai của họ."},
+  drunk:{n:"Kẻ say rượu",e:"🍺",f:"x",d:"Mấy ngày đầu cứ tưởng mình là dân thường. Tỉnh rượu mới biết mình là ai."},
+  magician:{n:"Nhà ảo thuật",e:"🃏",f:"v",d:"Mỗi đêm bốc ngẫu nhiên một lá phe Dân trong xấp bài thừa để dùng chức năng của lá đó."},
+  judge:{n:"Thẩm phán",e:"⚖️",f:"v",d:"Khi bị làng treo cổ, bạn được chọn một người chết thay."},
+  juniorWolf:{n:"Sói trẻ",e:"🦴",f:"w",d:"Cắn cùng bầy. Khi chết, có thể kéo theo một người."},
+  butcher:{n:"Kẻ đồ tể",e:"🪓",f:"s",d:"Biết hết vai của cả làng. Mỗi đêm giết một người. Thắng khi là người cuối cùng."},
+  robber:{n:"Kẻ cướp",e:"🦝",f:"x",d:"Đêm đầu cướp chức năng của một người. Người bị cướp thành dân làng."},
+  sasquatch:{n:"Sasquatch",e:"🦶",f:"x",d:"Ban đầu là dân làng. Có đêm Sói không giết được ai thì bạn hóa Sói."}
+});
+ROLES.cursed.f="x"; ROLES.investigator.f="x"; ROLES.wildChild.f="x";
+const FACTION = {v:"Phe Dân",w:"Phe Sói",s:"Phe riêng",x:"Biến đổi"};
+const GAME_ROLES=["werewolf","wolfCub","juniorWolf","wolfSeer","alpha","bossWolf","berserk","nightmare","dreamWolf","fruitBrute","direWolf","loneWolf","sorceress","shadowWolf","guardianWolf","wolfPacifist","assassinWolf",
+ "villager","seer","apprentice","fortuneTeller","medium","magician","judge","auraSeer","spiritSeer","psychologist","sheriff","insomniac","littleGirl","beholder","count","bodyguard","doctor","strongman","beastHunter","jailer","forger","witch","hunter","huntress","gunner","marksman","exposer","exposerJr","loudmouth","graveDigger","fairy","mage","redLady","spellcaster","crow","mayor","prince","idiot","toughGuy","diseased","president","troublemaker","pacifist","flowerChild","sister","lycan",
+ "cupid","tanner","serialKiller","butcher","whiteWolf","vampire","chupacabra","cannibal","bomber","piper","cultLeader","hoodlum","headhunter","nostradamus",
+ "cursed","investigator","wildChild","wolfHound","robber","doppelganger","drunk","sasquatch"];
+const SETS = {
+  6:{werewolf:1,seer:1,bodyguard:1,villager:3},
+  7:{werewolf:2,seer:1,bodyguard:1,witch:1,villager:2},
+  8:{werewolf:2,seer:1,bodyguard:1,witch:1,villager:3},
+  9:{werewolf:2,seer:1,bodyguard:1,witch:1,hunter:1,villager:3},
+  10:{werewolf:2,seer:1,bodyguard:1,witch:1,hunter:1,villager:4},
+  12:{werewolf:3,seer:1,bodyguard:1,witch:1,hunter:1,cupid:1,villager:4}
+};
+
+/* ---------- page rendering ---------- */
+const $ = s => document.querySelector(s);
+$("#sets").innerHTML = Object.entries(SETS).map(([n,set])=>`
+  <div class="sticker set"><h3>${n} người <small>${set.werewolf} Sói</small></h3>
+  <div class="chips">${Object.entries(set).map(([k,c])=>`<span class="chip ${ROLES[k].f}">${ROLES[k].e} ${ROLES[k].n}${c>1?` <em>×${c}</em>`:""}</span>`).join("")}</div></div>`).join("");
+
+function renderRoles(f){
+  $("#roles").innerHTML = Object.entries(ROLES).filter(([k,r])=>f==="all"||r.f===f).map(([k,r])=>`
+    <article class="sticker role ${r.f}">
+      <div class="top-row"><span class="face">${r.e}</span><div><h3>${r.n}</h3><span class="tag">${FACTION[r.f]}</span></div></div>
+      <p>${r.d}</p>${GAME_ROLES.includes(k)?`<span class="demo">✦ Dùng được khi chơi</span>`:""}
+    </article>`).join("");
+}
+let roleFilter="all";
+try{roleFilter=localStorage.getItem("ms-filter")||"all"}catch(e){}
+document.querySelectorAll(".filters button").forEach(b=>{
+  b.setAttribute("aria-pressed",b.dataset.f===roleFilter);
+  b.onclick=()=>{roleFilter=b.dataset.f;document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderRoles(roleFilter);try{localStorage.setItem("ms-filter",roleFilter)}catch(e){}};
+});
+renderRoles(roleFilter);
+document.querySelectorAll("[data-count]").forEach(e=>e.textContent=Object.keys(ROLES).length);
+
+/* ---------- skins ---------- */
+const SKINS = {
+  xanh:{n:"Xanh pastel",i:"☁️",sw:"linear-gradient(135deg,#9fd0ff,#e2f3ff)",say:"Tối nay ai là Sói?",fx:["☁️","🫧"],mode:"drift",n2:9,deco:["🎈","🌷"]},
+  keo:{n:"Kẹo hồng",i:"🍬",sw:"linear-gradient(135deg,#b9a6ff,#ffc6dc)",say:"Ai ăn vụng kẹo của tớ?",fx:["🍬","💗","🍭"],mode:"fall",n2:14,deco:["🧁","🍭"]},
+  noel:{n:"Giáng sinh",i:"🎄",sw:"linear-gradient(135deg,#2f4b78,#d93f46)",say:"Giáng sinh này ai là Sói? 🎄",fx:["❄️","❄️","✦"],mode:"fall",n2:22,deco:["🎄","⛄"],hang:["🔔"]},
+  tet:{n:"Tết",i:"🧧",sw:"linear-gradient(135deg,#ffb06e,#d4302c)",say:"Năm mới, Sói mới! 🧧",fx:["🌸","🌼","🌸"],mode:"fall",n2:16,deco:["🌼","🎋"],hang:["🏮","🏮"]},
+  vutru:{n:"Vũ trụ",i:"🪐",sw:"linear-gradient(135deg,#07081f,#6a4bd6)",say:"Có Sói trên sao Hỏa!",fx:["✨","⭐","✦"],mode:"tw",n2:18,deco:["🚀","🛸"]},
+  kinhdi:{n:"Kinh dị",i:"🦇",sw:"linear-gradient(135deg,#0e080c,#e2383e)",say:"Đêm nay… ai sẽ biến mất?",fx:["🦇","🦇","👻"],mode:"drift",n2:8,deco:["🎃","🪦"],hang:["🕸️"]}
+};
+function applySkin(k){
+  if(!SKINS[k]) k="xanh";
+  const s=SKINS[k]; document.documentElement.dataset.skin=k;
+  document.querySelector(".speech").textContent=s.say;
+  document.querySelectorAll(".skins button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.skin===k));
+  const fx=$("#fx"); fx.innerHTML="";
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce) for(let i=0;i<s.n2;i++){
+    const e=document.createElement("span"); e.textContent=s.fx[i%s.fx.length]; e.className=s.mode;
+    const d=(s.mode==="tw"?1.5+Math.random()*2.5:7+Math.random()*9);
+    e.style.cssText=`--d:${d}s;--dl:${-Math.random()*d}s;font-size:${.8+Math.random()*1}rem;left:${Math.random()*100}%;top:${s.mode==="fall"?-10:Math.random()*80}%`;
+    if(s.mode==="drift") e.style.left="-10%";
+    fx.appendChild(e);
+  }
+  const hero=document.querySelector(".hero");
+  hero.querySelectorAll(".deco").forEach(x=>x.remove());
+  const spots=[["left:30%","bottom:66px"],["right:2%","bottom:72px"]];
+  s.deco.forEach((em,i)=>{const d=document.createElement("span");d.className="deco";d.setAttribute("aria-hidden","true");d.textContent=em;d.style.cssText=spots[i].join(";");hero.appendChild(d)});
+  (s.hang||[]).forEach((em,i)=>{const d=document.createElement("span");d.className="deco hang";d.setAttribute("aria-hidden","true");d.textContent=em;d.style.cssText=i?"left:46%;animation-delay:-1.3s":"right:4%";hero.appendChild(d)});
+  try{localStorage.setItem("ms-skin",k)}catch(e){}
+}
+document.querySelectorAll("[data-skins]").forEach(box=>{
+  box.innerHTML=Object.entries(SKINS).map(([k,s])=>`<button data-skin="${k}" aria-pressed="false"><i style="background:${s.sw}">${s.i}</i>${s.n}</button>`).join("");
+  box.addEventListener("click",e=>{const b=e.target.closest("button");if(b)applySkin(b.dataset.skin)});
+});
+let savedSkin="xanh"; try{savedSkin=localStorage.getItem("ms-skin")||"xanh"}catch(e){}
+applySkin(savedSkin);
+$("#skinBtn").onclick=()=>{const p=$("#skinPanel");p.hidden=!p.hidden;$("#skinBtn").setAttribute("aria-expanded",!p.hidden)};
+document.addEventListener("click",e=>{if(!e.target.closest("#skinPanel,#skinBtn")&&!$("#skinPanel").hidden){$("#skinPanel").hidden=true;$("#skinBtn").setAttribute("aria-expanded","false")}});
+
+$("#shareBtn").onclick = async ()=>{
+  const url = location.href.split("#")[0];
+  try{await navigator.clipboard.writeText(url);$("#shareLbl").textContent="Đã chép link!";}
+  catch(e){$("#shareLbl").textContent="Chép link ở thanh địa chỉ nhé";}
+  setTimeout(()=>$("#shareLbl").textContent="Rủ bạn bè",2200);
+};
+
+/* ---------- game ---------- */
+const MAXC = {werewolf:6, villager:10, sister:3};
+const BOTS = [["Mèo Mướp","🐱"],["Bé Na","🐰"],["Chú Tư","🐻"],["Cô Ba","🦊"],["Tí Hon","🐹"],["Bông","🐑"],["Sữa","🐼"],["Gấu Mập","🐨"],["Cún Con","🐶"],["Vịt Bầu","🦆"],["Heo Hồng","🐷"],["Chim Sẻ","🐦"],["Ếch Xanh","🐸"],["Gà Con","🐥"],["Khỉ Con","🐵"],["Hổ Vằn","🐯"],["Sư Tử","🦁"],["Bò Sữa","🐮"],["Kỳ Lân","🦄"],["Chuột Nhắt","🐭"]];
+const KILLERS = new Set(["butcher","serialKiller","vampire","whiteWolf","chupacabra","cannibal","bomber"]);
+const NEUTRAL = new Set(["tanner","hoodlum","headhunter","nostradamus","piper","cultLeader"]);
+const G = {}; let fast=false;
+const sleep = ms => new Promise(r=>setTimeout(r, fast? ms/4 : ms));
+const shuffle = a => {for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick = a => a && a.length ? a[Math.floor(Math.random()*a.length)] : null;
+const alive = () => G.ps.filter(p=>p.alive);
+const NOBODY = {alive:false,role:"villager",name:"",ava:""};
+const wait = ms => new Promise(r=>setTimeout(r,ms*(window.__fw||1)));
+let VOICE=true; try{VOICE=localStorage.getItem("ms-voice")!=="0"}catch(e){}
+function say(text){
+  if(!G.gm || !VOICE || !window.speechSynthesis) return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text); u.lang="vi-VN"; u.rate=.95;
+    const v=speechSynthesis.getVoices().find(x=>/^vi/i.test(x.lang)); if(v) u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+const you = () => G.gm ? NOBODY : G.ps[0];
+const ctl = p => !!p && p!==NOBODY && (G.gm || p===G.ps[0]);
+const I = p => G.ps.indexOf(p);
+const nmi = i => i===0 && !G.gm ? "bạn" : G.ps[i].name;
+const nm = p => `<b>${p.ava} ${p===you()?"Bạn":p.name}</b>`;
+const inPack = p => p.wolf && !p.lone;
+const pack = () => alive().filter(inPack);
+const startsWolf = r => ROLES[r].f==="w" || r==="whiteWolf";
+const seesWolf = p => (p.wolf && p.role!=="sorceress") || p.role==="lycan";
+const baseTxt = r => ROLES[r].e+" "+ROLES[r].n;
+const roleTxt = p => baseTxt(p.fake||p.role);
+const realTxt = p => baseTxt(p.role)+(p.from?` (từng là ${ROLES[p.from].n})`:"")+(p.wolf&&!startsWolf(p.role)?" 🐺":"");
+const findRole = r => alive().find(q=>q.role===r);
+function faction(p){
+  if(p.love || (p.role==="cupid" && G.lovers)) return "c";
+  if(p.role==="magician") return "v";
+  if(KILLERS.has(p.role)) return "k"+I(p);
+  if(p.wolf) return "w";
+  if(NEUTRAL.has(p.role)) return "n";
+  return "v";
+}
+function nb(i,dir){const n=G.ps.length;let j=i;for(let k=1;k<n;k++){j=(j+dir+n)%n;if(G.ps[j].alive)return j}return null}
+function sides(i){return [...new Set([nb(i,-1),nb(i,1)])].filter(x=>x!=null&&x!==i)}
+function trio(m){return [...new Set([nb(m,-1),m,nb(m,1)])].filter(x=>x!=null)}
+
+function log(html, cls="sys", who){
+  if(G.gm && cls==="priv"){
+    if(G.privBuf && (!who || who===G.cur)) G.privBuf.push(html);
+    else {const w=who||G.cur; if(w){const k=I(w); (G.pending[k]=G.pending[k]||[]).push(html)}}
+    return;
+  }
+  if(G.gm && G.pubBuf && cls!=="chat") G.pubBuf.push(html);
+  const li=document.createElement("li");li.className=cls;li.innerHTML=html;const ol=$("#gLog");ol.appendChild(li);ol.scrollTop=ol.scrollHeight}
+function chat(p, text){log(`<span>${p.ava}</span><div class="bub"><b>${p.name}</b>${text}</div>`,"chat")}
+function updMy(){
+  if(G.gm){$("#gMy").textContent="🎲 Máy làm quản trò"; return}
+  const me=you(); if(!me) return;
+  $("#gMy").textContent=`Vai của bạn: ${roleTxt(me)}${me.wolf&&!startsWolf(me.fake||me.role)?" · đã hóa Sói":""}${me.love?" · 💞 đang yêu":""}`;
+}
+
+function renderPlayers(){
+  if(G.gm) return renderGM();
+  const ch=G.choosing, me=you(); if(!me){$("#gPlayers").innerHTML="";return}
+  const loveVis = me.love || me.role==="cupid";
+  const cultVis = me.role==="cultLeader" || me.cult;
+  $("#gPlayers").innerHTML = G.ps.map((p,i)=>{
+    let rl="";
+    if(G.over) rl=realTxt(p);
+    else if(i===0) rl=roleTxt(p)+(p.wolf&&!startsWolf(p.fake||p.role)?" 🐺":"");
+    else if(G.revealed[i]) rl=baseTxt(p.role);
+    else if(!p.alive) rl="👻 Đã chết";
+    else if(inPack(me) && inPack(p)) rl="🐺 Đồng bọn";
+    else if(me.role==="sister" && p.role==="sister") rl="👭 Chị em";
+    else if(G.known[i]!==undefined) rl = G.known[i] ? "🐺 là Sói!" : "🙂 không phải Sói";
+    else if(G.notes[i]) rl=G.notes[i];
+    const tags=[];
+    if(G.lovers && G.lovers.includes(i) && (loveVis||G.over)) tags.push("💞");
+    if(me.alive){
+      if(me.role==="hunter" && me.drag===i) tags.push("🎯");
+      if(me.role==="loudmouth" && me.mark===i) tags.push("📢");
+      if(me.role==="marksman" && me.mark===i) tags.push("🪃");
+      if((me.role==="hoodlum" && me.targets && me.targets.includes(i)) || (me.role==="headhunter" && me.target===i)) tags.push("🎯");
+      if(["doppelganger","wildChild","direWolf"].includes(me.role) && me.link===i) tags.push("🔗");
+      if(me.role==="piper" && p.charmed) tags.push("🪈");
+    }
+    if(cultVis && (p.cult || p.role==="cultLeader")) tags.push("📿");
+    if(i===0 && p.shield) tags.push("🛡️");
+    if(i===0 && p.sword) tags.push("⚔️");
+    if(p.noVote) tags.push("🚫");
+    if(G.dyingNow && G.dyingNow.includes(i)) tags.push("💀");
+    if(!G.night && p.alive && p.mutedDay===G.day) tags.push("🤐");
+    const pickable = ch && ch.valid.has(i);
+    const votes = G.voteShow && G.voteShow[i] ? `<span class="badge">${G.voteShow[i]} phiếu</span>`:"";
+    return `<button class="pl ${i===0?"you":""} ${p.alive?"":"dead"} ${pickable?"pickable":""} ${ch&&ch.sel===i?"sel":""}" data-i="${i}" ${pickable?"":"tabindex=\"-1\""} aria-label="Ghế ${i+1}: ${i===0?"Bạn":p.name}">
+      ${votes}<span class="seat">${i+1}</span><span class="av">${p.ava}</span><span class="nm">${i===0?"Bạn":p.name}${tags.length?" "+tags.join(""):""}</span><span class="rl">${rl}</span></button>`;
+  }).join("");
+}
+function renderGM(){
+  const ch=G.choosing;
+  $("#gPlayers").innerHTML = G.ps.map((p,i)=>{
+    const rl = G.over ? realTxt(p)+(p.alive?"":" 👻") : G.revealed[i] ? baseTxt(p.role)+(p.alive?"":" 👻") : p.alive ? "" : "👻 Đã chết";
+    const tags=[];
+    if(G.over && G.lovers && G.lovers.includes(i)) tags.push("💞");
+    if(p.noVote) tags.push("🚫");
+    if(G.dyingNow && G.dyingNow.includes(i)) tags.push("💀");
+    if(!G.night && p.alive && p.mutedDay===G.day) tags.push("🤐");
+    const show = true;
+    const pickable = ch && ch.valid.has(i);
+    return `<button class="pl ${p.alive?"":"dead"} ${pickable?"pickable":""} ${ch&&ch.sel===i?"sel":""}" data-i="${i}" ${pickable?"":"tabindex=\"-1\""} aria-label="Ghế ${i+1}: ${p.name}">
+      <span class="seat">${i+1}</span><span class="av">${p.ava}</span><span class="nm">${p.name}${show&&tags.length?" "+tags.join(""):""}</span><span class="rl">${rl}</span></button>`;
+  }).join("");
+}
+$("#gPlayers").addEventListener("click",e=>{
+  const b=e.target.closest(".pl"); if(!b||!G.choosing) return;
+  const i=+b.dataset.i; if(!G.choosing.valid.has(i)) return;
+  G.choosing.sel=i; renderPlayers(); $("#gGo").disabled=false;
+});
+
+function setPrompt(title, text, acts=""){
+  if(G.gm && G.cur) title=`<span class="who">${G.cur.ava} ${G.cur.name} · ${G.curRole?ROLES[G.curRole].e+" "+ROLES[G.curRole].n:""}</span>`+title;
+  $("#gPrompt").innerHTML=`<h3>${title}</h3>${text?`<p>${text}</p>`:""}${acts?`<div class="acts">${acts}</div>`:""}`}
+function choose(title, text, valid, {skip=false, go="Xác nhận"}={}){
+  return new Promise(res=>{
+    if(!valid.length){res(null);return}
+    G.choosing={valid:new Set(valid),sel:null};
+    setPrompt(title,text,`<button class="gbtn go" id="gGo" disabled>${go}</button>${skip?`<button class="gbtn" id="gSkip">Bỏ qua</button>`:""}`);
+    renderPlayers();
+    $("#gGo").onclick=()=>{const s=G.choosing.sel;G.choosing=null;renderPlayers();res(s)};
+    if(skip) $("#gSkip").onclick=()=>{G.choosing=null;renderPlayers();res(null)};
+  });
+}
+function ask(title, text, opts){
+  return new Promise(res=>{
+    setPrompt(title,text,opts.map((o,k)=>`<button class="gbtn ${k===0?"go":""}" data-k="${k}">${o[0]}</button>`).join(""));
+    $("#gPrompt").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>res(opts[+b.dataset.k][1]));
+  });
+}
+function setPhase(night){
+  $("#game").classList.toggle("night",night);
+  $("#gPhase").textContent = night? `🌙 Đêm ${G.day}` : `☀️ Ngày ${G.day}`;
+}
+
+/* one role wakes up: you act by hand, a bot acts by itself */
+const NIGHT_ROLES=new Set(["seer","auraSeer","spiritSeer","psychologist","fortuneTeller","medium","bodyguard","doctor","strongman","beastHunter","jailer","forger","redLady","spellcaster","crow","hunter","loudmouth","marksman","sheriff","exposer","exposerJr","witch","huntress","fairy","mage","insomniac","littleGirl","beholder","count"]);
+const BORROW=["seer","auraSeer","spiritSeer","psychologist","fortuneTeller","bodyguard","doctor","beastHunter","spellcaster","exposer","huntress","fairy","mage","insomniac"];
+async function act(role, cond, human, bot){
+  const ps=alive().filter(q=>q.role===role||(q.role==="magician"&&q.borrow===role));
+  if(G.gm){
+    if(!ps.length && !G.dealt.has(role)) return;
+    const r=ROLES[role], live=ps.filter(p=>!cond||cond(p));
+    if(!live.length){await fakeCall(r); return}
+    for(const p of live){
+      await wakeCall(r);
+      G.cur=p; G.curRole=role; G.privBuf=[...(G.pending[I(p)]||[])]; delete G.pending[I(p)];
+      if(G.blocked.has(I(p))) G.privBuf.push("😴 Đêm nay bạn bị khóa, không dùng được chức năng.");
+      else {G.awake.add(I(p)); await human(p)}
+      if(G.privBuf.length) await ask("🔒 Chỉ mình bạn xem",G.privBuf.join("<br>"),[["Đã xem xong",1]]);
+      G.cur=null; G.curRole=null; G.privBuf=null;
+      await sleepCall(r);
+    }
+    return;
+  }
+  for(const p of ps){
+    if(cond && !cond(p)) continue;
+    if(G.blocked.has(I(p))){ if(p===you()) log("😴 Đêm nay bạn bị khóa, không dùng được chức năng.","priv"); continue; }
+    G.awake.add(I(p));
+    if(p===you()) await human(p);
+    else { setPrompt(`${ROLES[role].e} ${ROLES[role].n} đang thức…`,""); await sleep(500); bot(p); }
+  }
+}
+async function wakeCall(r){
+  say(`${r.n} hãy thức dậy`);
+  await ask(`🔔 ${r.e} ${r.n} hãy thức dậy`,"Mở mắt và cầm máy. Những người khác tiếp tục nhắm mắt.",[["Tôi đã cầm máy",1]]);
+}
+async function sleepCall(r){
+  say(`${r.n} hãy đi ngủ`);
+  setPrompt(`😴 ${r.e} ${r.n} hãy đi ngủ`,"Đặt máy về giữa bàn rồi nhắm mắt lại.");
+  await wait(2500);
+}
+async function fakeCall(r){
+  say(`${r.n} hãy thức dậy`);
+  setPrompt(`🔔 ${r.e} ${r.n} hãy thức dậy`,"…");
+  await wait(3500+Math.random()*3000);
+  say(`${r.n} hãy đi ngủ`);
+  setPrompt(`😴 ${r.e} ${r.n} hãy đi ngủ`,"");
+  await wait(1500);
+}
+async function eyes(open){
+  if(open){say("Cả làng mở mắt"); await ask("👀 Cả làng mở mắt","",[["Tiếp",1]])}
+  else {say("Cả làng nhắm mắt"); await ask("🙈 Cả làng nhắm mắt","Đặt máy giữa bàn. Ai được gọi thì mở mắt và cầm máy.",[["Bắt đầu",1]])}
+}
+/* a secret daytime choice: everyone closes their eyes while one role decides */
+async function secretStep(role, holder, fn){
+  if(!G.gm) return fn();
+  if(!G.dealt.has(role)) return false;
+  await eyes(false);
+  const r=ROLES[role]; let res=false;
+  if(holder){await wakeCall(r); G.cur=holder; G.curRole=role; res=await fn(); G.cur=null; G.curRole=null; await sleepCall(r)}
+  else await fakeCall(r);
+  await eyes(true);
+  return res;
+}
+function steal(p,t){
+  const q=G.ps[t], F=["used","uses","bullets","link","targets","target","guess","mark","hunger","drag","borrow"];
+  p.from="robber"; p.role=q.role; p.wolf=q.wolf; p.lone=q.lone; p.fake=q.fake;
+  F.forEach(k=>{p[k]=q[k]; delete q[k]});
+  q.from=q.role; q.role="villager"; q.wolf=false; q.lone=false; q.fake=null;
+  if(ctl(p)){log(`🦝 Bạn đã cướp vai của ${nm(q)}. Giờ bạn là ${roleTxt(p)}!`,"priv",p); updMy()}
+  if(ctl(q)){log("🦝 Đêm qua vai của bạn đã bị cướp! Giờ bạn là 🧑‍🌾 Dân làng.","priv",q); updMy()}
+  renderPlayers();
+}
+
+function link(a,b){
+  G.lovers=[a,b]; G.ps[a].love=G.ps[b].love=true;
+  const me=you();
+  if(me.role==="cupid") log(`💘 Bạn đã ghép đôi ${nm(G.ps[a])} và ${nm(G.ps[b])}. Ba người giờ là một phe riêng.`,"priv");
+  if(me.love){const o=G.ps[G.lovers.find(i=>G.ps[i]!==me)]; log(`💞 Bạn đã được ghép đôi với ${nm(o)}! Nếu một người chết, người kia chết theo. Hai bạn và Thần tình yêu giờ là một phe riêng.`,"priv")}
+  updMy(); renderPlayers();
+}
+function investigate(p,t){
+  const has=t.some(i=>G.ps[i].wolf);
+  if(!has) p.wolf=true;
+  if(ctl(p)){
+    log(`🕵️ Bạn điều tra ${t.map(i=>nm(G.ps[i])).join(", ")}. ${has?"Có Sói trong nhóm này, bạn thuộc <b>Phe Dân</b>.":"Không có Sói nào. Bạn <b>hóa Sói</b> 🐺 và từ giờ thức cùng bầy!"}`,"priv");
+    updMy(); renderPlayers();
+  }
+}
+
+async function night(tok){
+  const stop=()=>tok!==G.token;
+  G.night=true; G.awake=new Set(); G.blocked=new Set(); G.watchBy=null; G.visitBy=null; G.voteShow=null; G.crowT=null; G.jailed=null; G.visit=null; G.watch=null; G.expose=[];
+  setPhase(true); renderPlayers();
+  log(`🌙 Đêm ${G.day}. Cả làng đi ngủ…`,"sys n");
+  if(G.gm){say(`Đêm ${G.day}. Trời tối rồi, cả làng nhắm mắt`); await ask(`🌙 Đêm ${G.day}: cả làng nhắm mắt`,"Đặt máy giữa bàn. Khi được gọi thì mở mắt, cầm máy và làm theo hướng dẫn.",[["Bắt đầu đêm",1]])}
+  else await sleep(700);
+  const A=()=>alive().map(I), others=p=>A().filter(i=>i!==I(p));
+  const attacks=[]; const atk=(t,by,src)=>{if(t!=null) attacks.push({t,by,src:[].concat(src).filter(i=>i!=null&&i>=0&&G.ps[i])})};
+  const guardT=new Set(), docT=new Set(), strongT=new Set(), trapT=new Set(); let execute=null;
+
+  // the drunk sobers up on night 3
+  if(G.day===3){
+    const d=findRole("drunk");
+    if(d){
+      const used=new Set(G.ps.map(p=>p.role));
+      const r=pick(["seer","bodyguard","witch","hunter","doctor","huntress","exposer","psychologist","auraSeer","sheriff","gunner","beastHunter"].filter(x=>!used.has(x)))||"villager";
+      d.role=r; d.fake=null; d.from="drunk";
+      if(ctl(d)){log(`🍺 Bạn tỉnh rượu rồi! Vai thật của bạn là ${baseTxt(r)}.`,"priv",d); updMy()}
+    }
+  }
+
+  for(const mg of alive().filter(q=>q.role==="magician")){
+    mg.borrow=pick([...G.deckRoles].filter(r=>ROLES[r].f==="v"&&r!=="magician")); mg.used=false;
+    if(ctl(mg)) log(mg.borrow?`🃏 Đêm nay bạn bốc được lá ${baseTxt(mg.borrow)}.${NIGHT_ROLES.has(mg.borrow)?"":" Lá này không có chức năng ban đêm."}`:"🃏 Xấp bài thừa không còn lá phe Dân nào để bốc.","priv",mg);
+  }
+  if(G.day===1){
+    await act("robber",null,async p=>{const t=await choose("🦝 Cướp vai của ai?","Bạn sẽ nhận chức năng của người này.",others(p),{go:"Cướp"}); if(t!=null) steal(p,t)},p=>{const t=pick(others(p)); if(t!=null) steal(p,t)});
+    await act("cupid",null,async p=>{
+      const a=await choose("💘 Ghép đôi","Chọn người thứ nhất (có thể là chính bạn).",A(),{go:"Chọn"});
+      const b=await choose("💘 Ghép đôi",`Chọn người sẽ ghép với ${nmi(a)}.`,A().filter(i=>i!==a),{go:"Ghép đôi"});
+      link(a,b);
+    },p=>{const o=shuffle(A());link(o[0],o[1])});
+    if(stop()) return;
+    await act("wolfHound",null,async p=>{
+      const r=await ask("🐕‍🦺 Bạn theo phe nào?","",[["Phe Dân","v"],["Phe Sói","w"]]);
+      if(r==="w"){p.wolf=true; log("🐕‍🦺 Bạn đã theo bầy Sói!","priv")} else log("🐕‍🦺 Bạn ở lại với dân làng.","priv");
+      updMy(); renderPlayers();
+    },p=>{if(Math.random()<.5) p.wolf=true});
+    await act("investigator",null,async p=>{
+      const me=I(p), ok=A().filter(m=>{const t=trio(m);return t.length===3&&!t.includes(me)});
+      const m=await choose("🕵️ Chọn ba người ngồi cạnh nhau","Chọn người ngồi giữa, máy lấy thêm hai người ngồi hai bên họ.",ok,{go:"Điều tra"});
+      if(m!=null) investigate(p,trio(m));
+    },p=>{const me=I(p), ok=A().filter(m=>{const t=trio(m);return t.length===3&&!t.includes(me)}); if(ok.length) investigate(p,trio(pick(ok)))});
+    const linker=(role,title,text)=>act(role,null,async p=>{p.link=await choose(title,text,others(p),{go:"Chọn"}); renderPlayers()},p=>{p.link=pick(others(p))});
+    await linker("doppelganger","👯 Chọn người để nhân bản","Khi người này chết, bạn nhận vai của họ.");
+    await linker("wildChild","🧒 Chọn thần tượng","Hãy chọn người bạn tin sẽ sống lâu.");
+    await linker("direWolf","🐕 Chọn người đồng hành","Số phận của bạn gắn với người này.");
+    await act("hoodlum",null,async p=>{
+      const a=await choose("😎 Mục tiêu thứ nhất","",others(p),{go:"Chọn"});
+      const b=await choose("😎 Mục tiêu thứ hai","",others(p).filter(i=>i!==a),{go:"Chọn"});
+      p.targets=[a,b]; renderPlayers();
+    },p=>{p.targets=shuffle(others(p)).slice(0,2)});
+    await act("nostradamus",null,async p=>{p.guess=await ask("📜 Phe nào sẽ thắng?","",[["Phe Dân","v"],["Phe Sói","w"],["Phe khác","o"]])},p=>{p.guess=pick(["v","w","o"])});
+    await act("beholder",null,async p=>{
+      const s=G.ps.findIndex(q=>q.role==="seer");
+      log(s>=0?`👀 Tiên tri là ${nm(G.ps[s])}.`:"👀 Ván này không có Tiên tri.","priv");
+      if(s>=0){G.notes[s]="🔮 Tiên tri"; renderPlayers()}
+    },p=>{});
+    await act("count",null,async p=>{
+      const n=G.ps.length, h=Math.ceil(n/2);
+      const a=G.ps.slice(0,h).filter(q=>q.wolf).length, b=G.ps.slice(h).filter(q=>q.wolf).length;
+      log(`🎖️ Ghế 1–${h} có ${a} Sói · Ghế ${h+1}–${n} có ${b} Sói.`,"priv");
+    },p=>{});
+    if(stop()) return;
+  }
+
+  // roles that may have changed silently get a short check-in
+  for(const role of ["cursed","wildChild","sasquatch"]) if(G.gm && G.day>1) await act(role,null,async p=>{
+    if(!(G.privBuf&&G.privBuf.length)) log(p.wolf?"🐺 Bạn đang thuộc phe Sói.":"🙂 Chưa có gì thay đổi, bạn vẫn thuộc phe Dân.","priv");
+  },p=>{});
+  // blockers
+  await act("nightmare",p=>(p.uses??2)>0,async p=>{
+    const t=await choose("😱 Gieo ác mộng cho ai?",`Người này không dùng được chức năng đêm nay. Còn ${p.uses??2} lần.`,others(p),{skip:true,go:"Gieo"});
+    if(t!=null){G.blocked.add(t);p.uses=(p.uses??2)-1}
+  },p=>{if(Math.random()<.3){const t=pick(others(p).filter(i=>!G.ps[i].wolf)); if(t!=null){G.blocked.add(t);p.uses=(p.uses??2)-1}}});
+  await act("jailer",null,async p=>{
+    const t=await choose("🔐 Giam ai đêm nay?","Người bị giam không dùng được chức năng và được an toàn qua đêm.",others(p),{skip:true,go:"Giam"});
+    G.jailed=t; if(t!=null) G.blocked.add(t);
+    if(t!=null && !p.used && await ask("🔐 Xử tử người đang bị giam?","Chỉ được một lần mỗi ván.",[["Tha",false],["Xử tử",true]])){p.used=true; execute=t}
+  },p=>{const t=pick(others(p)); G.jailed=t; if(t!=null) G.blocked.add(t); if(t!=null&&!p.used&&Math.random()<.12){p.used=true;execute=t}});
+  await act("spellcaster",null,async p=>{
+    const t=await choose("🪄 Phù phép ai?","Ngày mai người này không được nói và bỏ phiếu.",others(p),{skip:true,go:"Phù phép"}); if(t!=null) G.ps[t].mutedDay=G.day;
+  },p=>{const t=pick(others(p)); if(t!=null) G.ps[t].mutedDay=G.day});
+  if(stop()) return;
+
+  // protectors and markers
+  const addT=(set,t)=>{if(t!=null) set.add(t)};
+  let newGuard=null;
+  await act("bodyguard",null,async p=>{
+    const last=p.role==="bodyguard"?G.lastGuard:null;
+    const t=await choose("🛡️ Bảo vệ ai đêm nay?",last!=null?`Không được bảo vệ ${nmi(last)} hai đêm liền.`:"Bạn có thể bảo vệ chính mình.",A().filter(i=>i!==last));
+    addT(guardT,t); if(p.role==="bodyguard") newGuard=t;
+  },p=>{const last=p.role==="bodyguard"?G.lastGuard:null; const t=pick(A().filter(i=>i!==last)); addT(guardT,t); if(p.role==="bodyguard") newGuard=t});
+  G.lastGuard=newGuard;
+  await act("doctor",null,async p=>{addT(docT,await choose("🩺 Chữa cho ai đêm nay?","Không tự chữa cho mình.",others(p)))},p=>{addT(docT,pick(others(p)))});
+  await act("strongman",null,async p=>{addT(strongT,await choose("🏋️ Che chắn cho ai?","",others(p),{skip:true}))},p=>{addT(strongT,pick(others(p)))});
+  await act("beastHunter",null,async p=>{addT(trapT,await choose("🪤 Đặt bẫy ở đâu?","Có thể đặt cho chính mình.",A(),{skip:true,go:"Đặt bẫy"}))},p=>{addT(trapT,pick(A()))});
+  await act("forger",()=>G.forge.shield+G.forge.sword>0,async p=>{
+    const opts=[]; if(G.forge.shield>0) opts.push([`Rèn khiên (còn ${G.forge.shield})`,"shield"]); if(G.forge.sword>0) opts.push(["Rèn kiếm","sword"]); opts.push(["Nghỉ đêm nay",null]);
+    const it=await ask("⚒️ Rèn gì đêm nay?","",opts); if(!it) return;
+    const t=await choose(`⚒️ Trao ${it==="shield"?"khiên":"kiếm"} cho ai?`,"",others(p),{go:"Trao"}); give(t,it);
+  },p=>{if(Math.random()<.6){const it=G.forge.shield>0?"shield":"sword"; give(pick(others(p)),it)}});
+  await act("redLady",null,async p=>{G.visitBy=I(p); G.visit=await choose("💃 Đêm nay ngủ nhờ nhà ai?","",others(p),{skip:true,go:"Sang nhà"})},p=>{G.visitBy=I(p); G.visit=pick(others(p))});
+  await act("hunter",null,async p=>{p.drag=await choose("🏹 Chọn người kéo theo","Nếu bạn chết, người này sẽ chết theo bạn.",others(p),{skip:true,go:"Chọn"}); renderPlayers()},
+    p=>{p.drag=pick(others(p).filter(i=>!(inPack(p)&&inPack(G.ps[i]))&&!(p.love&&G.ps[i].love)))});
+  await act("loudmouth",null,async p=>{p.mark=await choose("📢 Chọn người","Khi bạn chết, vai của người này sẽ bị lộ.",others(p),{go:"Chọn"}); renderPlayers()},p=>{p.mark=pick(others(p))});
+  await act("marksman",null,async p=>{p.mark=await choose("🪃 Đánh dấu mục tiêu","Ngày mai bạn có thể bắn người này.",others(p),{skip:true,go:"Đánh dấu"}); renderPlayers()},p=>{p.mark=pick(others(p))});
+  await act("crow",null,async p=>{G.crowT=await choose("🐦‍⬛ Nguyền ai?","Sáng mai người này bị cộng sẵn 2 phiếu.",others(p),{skip:true,go:"Nguyền"})},p=>{G.crowT=pick(others(p))});
+  if(stop()) return;
+
+  // wolves
+  let bites=[]; G.berserkNow=false;
+  const pk=pack().filter(p=>!G.blocked.has(I(p)));
+  const prey=()=>A().filter(i=>!inPack(G.ps[i]));
+  if(G.gm && (pk.length || G.dealt.has("werewolf"))) {
+    if(!pk.length) await fakeCall({e:"🐺",n:"Bầy Sói"});
+    else {await wakeCall({e:"🐺",n:"Bầy Sói"}); setPrompt("🐺 Bầy Sói nhận mặt nhau",`Bầy Sói đêm nay: ${pk.map(nm).join(", ")}`)}
+  }
+  if(pk.length){
+    pk.forEach(p=>G.awake.add(I(p)));
+    let n=1;
+    if(G.sickUntil===G.day) n=0;
+    else {
+      if(pk.length===1 && pk[0].role==="fruitBrute") n=0;
+      if(pk.length===1 && pk[0].role==="alpha") n=2;
+      if(G.rage){n+=1; G.rage=false}
+    }
+    const meIn=G.gm||pk.includes(you()), bers=pk.find(p=>p.role==="berserk"&&!p.used);
+    if(n>0){
+      if(meIn){
+        const mates=pk.filter(p=>p!==you()).map(nm).join(", ");
+        for(let k=0;k<n;k++){
+          const t=await choose(`🐺 Bầy Sói muốn cắn ai?${n>1?` (${k+1}/${n})`:""}`,k===0?(mates?`Đồng bọn: ${mates}`:"Đêm nay chỉ mình bạn đi săn."):"Đêm nay bầy được cắn thêm.",prey().filter(i=>!bites.includes(i)),{go:"Cắn"});
+          if(t!=null) bites.push(t);
+        }
+        if(ctl(bers) && bites.length && await ask("💢 Nổi điên đêm nay?","Chỉ được một lần mỗi ván.",[["Không",false],["Nổi điên",true]])){G.berserkNow=true; bers.used=true}
+      } else {
+        setPrompt("🐺 Bầy Sói đang chọn…",""); await sleep(800);
+        for(let k=0;k<n;k++){const o=prey().filter(i=>!bites.includes(i)); const pref=o.filter(i=>G.claims[i]); const t=pref.length&&Math.random()<.8?pref[0]:pick(o); if(t!=null) bites.push(t)}
+        if(bers && bites.length && Math.random()<.2){G.berserkNow=true; bers.used=true}
+      }
+      const boss=pk.find(p=>p.role==="bossWolf");
+      if(boss && bites.length){
+        const nbs=sides(bites[0]).filter(i=>!inPack(G.ps[i])&&!bites.includes(i));
+        const t = ctl(boss) ? await choose("🦍 Cắn thêm người ngồi cạnh nạn nhân?","",nbs,{skip:true,go:"Cắn"}) : pick(nbs);
+        if(t!=null) bites.push(t);
+      }
+    } else if(meIn) log(G.sickUntil===G.day?"🤒 Bầy Sói bị lây bệnh, đêm nay không cắn được ai.":"🥕 Đêm nay bầy không cắn ai.","priv");
+  }
+  if(G.gm && pk.length){
+    const msgs=pk.flatMap(p=>(G.pending[I(p)]||[]).map(m=>`<b>${p.name}:</b> ${m}`)); pk.forEach(p=>delete G.pending[I(p)]);
+    if(msgs.length) await ask("🔒 Tin riêng cho bầy Sói",msgs.join("<br>"),[["Đã xem",1]]);
+    await sleepCall({e:"🐺",n:"Bầy Sói"});
+  }
+  const me0=you();
+  if(me0.alive && me0.role==="cursed" && me0.wolf) log("🥀 Bạn là Sói nhưng ngủ riêng, không thức cùng bầy.","priv");
+  if(me0.alive && me0.role==="dreamWolf" && me0.lone) log("💤 Bạn vẫn đang ngủ say.","priv");
+  if(stop()) return;
+
+  await act("littleGirl",()=>pk.length>0,async p=>{
+    if(await ask("👧 Hé mắt nhìn lén bầy Sói?","Có thể bị phát hiện đó!",[["Nhìn lén",true],["Ngủ tiếp",false]])){
+      const w=pick(pk); log(`👧 Bạn thấy ${nm(w)} là Sói!`,"priv"); G.known[I(w)]=true; renderPlayers();
+      if(Math.random()<.25){log("👧 Ối! Bầy Sói đã phát hiện ra bạn…","priv"); if(bites.length) bites[0]=I(p); else bites.push(I(p))}
+    }
+  },p=>{if(Math.random()<.5 && Math.random()<.25){if(bites.length) bites[0]=I(p); else bites.push(I(p))}});
+  await act("whiteWolf",()=>G.day%2===0,async p=>{
+    const t=await choose("🤍 Giết một con Sói?","Có thể bỏ qua.",pack().filter(q=>q!==p).map(I),{skip:true,go:"Giết"}); atk(t,"white",I(p));
+  },p=>{const o=pack().filter(q=>q!==p).map(I); if(o.length&&Math.random()<.6) atk(pick(o),"white",I(p))});
+  if(stop()) return;
+
+  // information roles
+  await act("sorceress",null,async p=>{
+    const t=await choose("🧿 Xem vai ai?","",others(p).filter(i=>!G.notes[i]),{go:"Xem"});
+    if(t!=null){G.notes[t]=baseTxt(G.ps[t].role); log(`🧿 ${nm(G.ps[t])} là ${baseTxt(G.ps[t].role)}.`,"priv"); renderPlayers()}
+  },p=>{});
+  await act("wolfSeer",null,async p=>{
+    const t=await choose("👁️ Soi vai ai?","",others(p).filter(i=>!G.notes[i]&&!inPack(G.ps[i])),{go:"Soi"});
+    if(t!=null){G.notes[t]=baseTxt(G.ps[t].role); log(`👁️ ${nm(G.ps[t])} là ${baseTxt(G.ps[t].role)}.`,"priv"); renderPlayers()}
+  },p=>{});
+  const deadOnes=()=>G.ps.map((q,i)=>!q.alive?i:-1).filter(i=>i>=0);
+  await act("fortuneTeller",null,async p=>{
+    const d=deadOnes().filter(i=>!G.revealed[i]&&!G.notes[i]);
+    if(!d.length){log("🪬 Chưa có hồn nào để gọi.","priv");return}
+    const t=await choose("🪬 Gọi hồn ai?","",d,{go:"Gọi hồn"});
+    if(t!=null){G.notes[t]="👻 "+baseTxt(G.ps[t].role); log(`🪬 Hồn của ${nm(G.ps[t])} cho biết họ là <b>${baseTxt(G.ps[t].role)}</b>.`,"priv"); renderPlayers()}
+  },p=>{});
+  G.revive=null;
+  await act("medium",null,async p=>{
+    const d=deadOnes();
+    if(!d.length){log("🕯️ Đêm nay chưa có tiếng người đã khuất.","priv");return}
+    const ghost=G.ps[pick(d)], ws=alive().filter(q=>q.wolf&&q!==p), sus=ws.length&&Math.random()<.6?pick(ws):pick(alive().filter(q=>q!==p&&q!==ghost));
+    if(sus) log(`🕯️ Hồn của ${nm(ghost)} thì thầm: "Mình nghi ${sus===you()?"bạn":sus.name} lắm…"`,"priv");
+    const usedR=p.role==="magician"?G.magRevived:p.used;
+    if(!usedR){const t=await choose("🕯️ Hồi sinh ai?","Chỉ được một lần mỗi ván. Người được chọn sẽ sống lại vào sáng mai.",d,{skip:true,go:"Hồi sinh"}); if(t!=null){G.revive=t; if(p.role==="magician") G.magRevived=true; else p.used=true}}
+  },p=>{const d=deadOnes(); const usedR=p.role==="magician"?G.magRevived:p.used; if(d.length&&!usedR&&Math.random()<.2){G.revive=pick(d); if(p.role==="magician") G.magRevived=true; else p.used=true}});
+  await act("seer",null,async p=>{
+    const t=await choose("🔮 Soi ai đêm nay?","Bạn sẽ biết vai của người đó.",others(p).filter(i=>!G.notes[i]),{go:"Soi"});
+    if(t!=null){const q=G.ps[t]; const lb=q.role==="lycan"?baseTxt("werewolf"):baseTxt(q.role)+(q.wolf&&!startsWolf(q.role)?" 🐺":""); G.notes[t]=lb; log(`🔮 ${nm(q)} là <b>${lb}</b>.`,"priv"); renderPlayers()}
+  },p=>{p.seen=p.seen||{}; const t=pick(others(p).filter(i=>p.seen[i]===undefined)); if(t!=null) p.seen[t]=seesWolf(G.ps[t])});
+  await act("auraSeer",null,async p=>{
+    const t=await choose("🌈 Soi hào quang của ai?","",others(p),{go:"Soi"});
+    if(t!=null){const q=G.ps[t]; const lb=seesWolf(q)?"😈 Ác":faction(q)==="v"?"😇 Thiện":"❔ Không rõ"; G.notes[t]=lb; log(`🌈 Hào quang của ${nm(q)}: <b>${lb}</b>`,"priv"); renderPlayers()}
+  },p=>{});
+  await act("spiritSeer",null,async p=>{
+    if(G.day===1){log("🫧 Đêm đầu tiên, chưa có gì để cảm nhận.","priv");return}
+    const a=await choose("🫧 Chọn người thứ nhất","",others(p),{go:"Chọn"});
+    const b=await choose("🫧 Chọn người thứ hai","",others(p).filter(i=>i!==a),{go:"Xem"});
+    const has=G.lastKillers.has(a)||G.lastKillers.has(b);
+    log(`🫧 Trong ${nm(G.ps[a])} và ${nm(G.ps[b])}, ${has?"<b>có người</b> đã ra tay giết người đêm qua.":"không ai ra tay giết người đêm qua."}`,"priv");
+  },p=>{});
+  await act("psychologist",null,async p=>{
+    const a=await choose("🧠 Chọn người thứ nhất","Có thể chọn chính bạn.",A(),{go:"Chọn"});
+    const b=await choose("🧠 Chọn người thứ hai",`So sánh với ${nmi(a)}.`,A().filter(i=>i!==a),{go:"Xem kết quả"});
+    log(`🧠 ${nm(G.ps[a])} và ${nm(G.ps[b])} <b>${faction(G.ps[a])===faction(G.ps[b])?"cùng phe":"khác phe"}</b>.`,"priv");
+  },p=>{});
+  await act("sheriff",null,async p=>{G.watchBy=I(p); G.watch=await choose("👮 Theo dõi ai đêm nay?","",others(p),{go:"Theo dõi"})},p=>{G.watchBy=I(p); G.watch=pick(others(p))});
+  const exOpts=p=>others(p).filter(i=>!G.revealed[i]);
+  await act("exposer",null,async p=>{const t=await choose("🔦 Phơi bày ai?","Sáng mai vai của người này sẽ bị lộ.",exOpts(p),{skip:true,go:"Phơi bày"}); if(t!=null) G.expose.push(t)},
+    p=>{const t=pick(exOpts(p).filter(i=>!(inPack(p)&&inPack(G.ps[i])))); if(t!=null) G.expose.push(t)});
+  await act("exposerJr",p=>!p.used,async p=>{const t=await choose("💡 Phơi bày ai?","Bạn chỉ dùng được một lần. Có thể bỏ qua để giữ lại.",exOpts(p),{skip:true,go:"Phơi bày"}); if(t!=null){G.expose.push(t);p.used=true}},
+    p=>{if(Math.random()<.35){const t=pick(exOpts(p)); if(t!=null){G.expose.push(t);p.used=true}}});
+  if(stop()) return;
+
+  // solo killers and converters
+  const killer=(role,title,by)=>act(role,null,async p=>{atk(await choose(title,"",others(p),{skip:true,go:"Ra tay"}),by,I(p))},p=>{atk(pick(others(p)),by,I(p))});
+  await killer("butcher","🪓 Đêm nay giết ai?","butcher");
+  await killer("serialKiller","🔪 Đêm nay giết ai?","sk");
+  await killer("vampire","🧛 Hút máu ai đêm nay?","vamp");
+  await act("chupacabra",null,async p=>{
+    const t=await choose("👹 Săn ai đêm nay?","",others(p),{skip:true,go:"Săn"});
+    if(t!=null && (G.ps[t].wolf || !alive().some(q=>q.wolf))) atk(t,"chupa",I(p));
+  },p=>{const t=pick(others(p)); if(t!=null && (G.ps[t].wolf || !alive().some(q=>q.wolf))) atk(t,"chupa",I(p))});
+  await act("cannibal",null,async p=>{
+    const h=p.hunger||1;
+    const r=await ask("🍖 Ăn hay nhịn?","",[[`Ăn (tối đa ${h} người)`,"eat"],["Nhịn đói để dồn sức","starve"]]);
+    if(r==="starve"){p.hunger=Math.min(5,h+1); return}
+    const got=[]; for(let k=0;k<h;k++){const t=await choose(`🍖 Ăn ai? (${k+1}/${h})`,"",others(p).filter(i=>!got.includes(i)),{skip:true,go:"Ăn"}); if(t==null)break; got.push(t)}
+    got.forEach(t=>atk(t,"cannibal",I(p))); p.hunger=1;
+  },p=>{const h=p.hunger||1; if(Math.random()<.6){shuffle(others(p)).slice(0,h).forEach(t=>atk(t,"cannibal",I(p))); p.hunger=1} else p.hunger=Math.min(5,h+1)});
+  if(G.bomb!=null){const b=G.bomb; G.bomb=null; if(G.ps[b].alive) [b,...sides(b)].forEach(t=>atk(t,"bomb",G.bomber))}
+  await act("bomber",null,async p=>{G.bomb=await choose("💣 Đặt bom nhà ai?","Bom sẽ nổ vào đêm mai.",others(p),{skip:true,go:"Đặt bom"}); G.bomber=I(p)},p=>{G.bomb=pick(others(p)); G.bomber=I(p)});
+  G.newCharm=[];
+  await act("piper",null,async p=>{
+    for(let k=0;k<2;k++){const t=await choose(`🪈 Mê hoặc ai? (${k+1}/2)`,"",others(p).filter(i=>!G.ps[i].charmed),{skip:true,go:"Mê hoặc"}); if(t!=null){G.ps[t].charmed=true;G.newCharm.push(t)}}
+    renderPlayers();
+  },p=>{shuffle(others(p).filter(i=>!G.ps[i].charmed)).slice(0,2).forEach(t=>{G.ps[t].charmed=true;G.newCharm.push(t)})});
+  await act("cultLeader",null,async p=>{
+    const t=await choose("📿 Kéo ai vào giáo phái?","",others(p).filter(i=>!G.ps[i].cult),{skip:true,go:"Chiêu mộ"}); if(t!=null){G.ps[t].cult=true;G.newCharm.push(-1-t)} renderPlayers();
+  },p=>{const t=pick(others(p).filter(i=>!G.ps[i].cult)); if(t!=null){G.ps[t].cult=true;G.newCharm.push(-1-t)}});
+  if(stop()) return;
+
+  // witch & huntress
+  await act("huntress",p=>!p.used,async p=>{
+    const t=await choose("🎯 Bắn ai đêm nay?","Bạn chỉ có một phát bắn. Có thể bỏ qua để giữ lại.",others(p),{skip:true,go:"Bắn"});
+    if(t!=null){atk(t,"shot",I(p));p.used=true}
+  },p=>{if(G.day>1 && Math.random()<.2){const t=pick(others(p).filter(i=>!(inPack(p)&&inPack(G.ps[i])))); if(t!=null){atk(t,"shot",I(p));p.used=true}}});
+  bites.forEach(t=>atk(t,"wolf",pk.map(I)));
+  if(stop()) return;
+
+  // resolve the night
+  const deaths=new Map();
+  const die=(i,src)=>{if(i!=null && G.ps[i].alive && !deaths.has(i)) deaths.set(i,src||[])};
+  const protectors=i=>[["bodyguard",guardT],["doctor",docT],["strongman",strongT],["beastHunter",trapT]].map(([r,t])=>{const q=findRole(r);return q&&t.has(i)?I(q):null}).filter(x=>x!=null);
+  const safe=i=>G.jailed===i || docT.has(i);
+  const shield=i=>{const p=G.ps[i]; if(p.shield>0){p.shield--; if(i===0) log("🛡️ Khiên của bạn vừa đỡ một đòn!","priv"); return true} return false};
+  for(const a of attacks){
+    const t=G.ps[a.t]; if(!t.alive) continue;
+    if(a.by==="wolf"){
+      if(G.berserkNow){die(a.t,a.src); protectors(a.t).forEach(i=>die(i,a.src)); continue}
+      if(G.visitBy===a.t && G.visit!=null) continue;
+      if(["vampire","serialKiller","bomber"].includes(t.role)) continue;
+      if(guardT.has(a.t) || safe(a.t)) continue;
+      if(strongT.has(a.t)){const sm=findRole("strongman"); if(sm){sm.dieAt=G.day; if(ctl(sm)) log(`🏋️ Bạn chặn được đòn! Kẻ tấn công là ${baseTxt(G.ps[pick(a.src)].role)}. Nhưng bạn đã kiệt sức…`,"priv",sm)} continue}
+      if(trapT.has(a.t)){const ws=a.src.map(i=>G.ps[i]).filter(q=>q.alive); const v=ws.find(q=>q.role==="werewolf")||pick(ws); const bh=findRole("beastHunter"); if(v) die(I(v),bh?[I(bh)]:[]); trapT.delete(a.t); continue}
+      if(shield(a.t)) continue;
+      if(t.role==="cursed" && !t.wolf){t.wolf=true; t.lone=true; if(ctl(t)){log("🥀 Đêm nay bạn bị Sói cắn… và đã hóa thành Sói! Bạn không biết đồng bọn là ai.","priv",t); updMy()} continue}
+      if(t.role==="toughGuy" && !t.hurt){t.hurt=true; t.dieAt=G.day; if(ctl(t)) log("💪 Bạn bị Sói cắn! Bạn chỉ cầm cự được hết ngày hôm nay.","priv",t); continue}
+      die(a.t,a.src); if(t.role==="diseased") G.sickUntil=G.day+1;
+    } else {
+      if(safe(a.t) || shield(a.t)) continue;
+      die(a.t,a.src);
+    }
+  }
+  if(execute!=null){const j=findRole("jailer"); die(execute,j?[I(j)]:[])}
+  const rl=G.visitBy!=null?G.ps[G.visitBy]:null;
+  if(rl && rl.alive && G.visit!=null && (G.ps[G.visit].wolf || attacks.some(a=>a.t===G.visit))) die(I(rl),[]);
+  let dying=[...deaths].map(([i,src])=>({i,src}));
+  const transfer=(from,to)=>{const d=dying.find(x=>x.i===from); if(d&&to!=null) d.i=to};
+  // the witch wakes once the night's harm is known
+  const notDying=i=>!dying.some(d=>d.i===i);
+  const poisonT=(p,t)=>{if(t==null) return; G.poison=false; if(!(safe(t)||shield(t))) dying.push({i:t,src:[I(p)]})};
+  await act("witch",()=>G.heal||G.poison,async p=>{
+    const opts=[]; if(G.heal) opts.push(["💚 Dùng bình cứu","heal"]); if(G.poison) opts.push(["☠️ Dùng bình độc","poison"]); opts.push(["Không dùng",null]);
+    const c=await ask("🧪 Đêm nay bạn dùng bình nào?",`Bạn còn ${[G.heal&&"bình cứu",G.poison&&"bình độc"].filter(Boolean).join(" và ")}. Nếu chọn cứu: đêm có 1 người chết thì cứu luôn người đó; có từ 2 người trở lên thì bạn được xem tên và phải cứu một người.`,opts);
+    if(c==="heal"){
+      if(!dying.length){log("💚 Đêm nay không ai chết. Bình cứu vẫn còn nguyên.","priv"); return}
+      let t;
+      if(dying.length===1) t=dying[0].i;
+      else {
+        G.dyingNow=dying.map(d=>d.i); renderPlayers();
+        t=await choose("💚 Cứu ai?",`Đêm nay có ${dying.length} người sắp chết 💀: ${dying.map(d=>nm(G.ps[d.i])).join(", ")}. Bạn đã biết ai chết nên bắt buộc phải cứu một người.`,G.dyingNow,{go:"Cứu"});
+        G.dyingNow=null; renderPlayers();
+      }
+      if(t!=null){const many=dying.length>1; dying=dying.filter(d=>d.i!==t); G.heal=false; log(many?`💚 Bạn đã cứu ${nm(G.ps[t])}.`:"💚 Bạn đã cứu người gặp nạn đêm nay.","priv")}
+    } else if(c==="poison"){
+      const t=await choose("☠️ Đầu độc ai?","Người này sẽ chết vào sáng mai.",others(p).filter(notDying),{skip:true,go:"Đầu độc"});
+      if(t!=null) poisonT(p,t);
+    }
+  },p=>{
+    const me=I(p);
+    if(G.heal && dying.length && (!notDying(me) || Math.random()<.5)){const t=notDying(me)?pick(dying).i:me; dying=dying.filter(d=>d.i!==t); G.heal=false}
+    else if(G.poison && Math.random()<.15) poisonT(p,pick(others(p).filter(i=>notDying(i)&&!(p.love&&G.ps[i].love))));
+  });
+
+  await act("fairy",null,async p=>{
+    if(!dying.length){log("🧚 Đêm nay không ai chết.","priv");return}
+    const ds=dying.map(d=>d.i);
+    log(`🧚 Đêm nay sẽ chết: ${ds.map(i=>nm(G.ps[i])).join(", ")}`,"priv");
+    const opts=[...new Set(ds.flatMap(sides))].filter(i=>!ds.includes(i));
+    G.dyingNow=ds;
+    const t=await choose("🧚 Chuyển cái chết?",`Đêm nay ${ds.map(i=>nm(G.ps[i])).join(", ")} sẽ chết 💀. Chọn một người ngồi ngay cạnh họ để chết thay, hoặc bỏ qua.`,opts,{skip:true,go:"Chuyển"});
+    G.dyingNow=null; renderPlayers();
+    if(t!=null) transfer(ds.find(i=>sides(i).includes(t)),t);
+  },p=>{
+    if(!dying.length || Math.random()>.25) return;
+    const ds=dying.map(d=>d.i), t=pick([...new Set(ds.flatMap(sides))].filter(i=>!ds.includes(i)&&i!==I(p)));
+    if(t!=null) transfer(ds.find(i=>sides(i).includes(t)),t);
+  });
+  await act("mage",p=>!p.used,async p=>{
+    if(!dying.length){log("🧙 Đêm nay không ai chết.","priv");return}
+    const ds=dying.map(d=>d.i);
+    log(`🧙 Đêm nay sẽ chết: ${ds.map(i=>nm(G.ps[i])).join(", ")}`,"priv");
+    G.dyingNow=ds; renderPlayers();
+    const from=await ask("🧙 Dùng phép chuyển cái chết?",`Đêm nay ${ds.map(i=>nm(G.ps[i])).join(", ")} sẽ chết 💀. Bạn chỉ dùng phép được một lần trong cả ván.`,ds.map(i=>[`Cứu ${nmi(i)}`,i]).concat([["Không dùng",-1]]));
+    if(from===-1){G.dyingNow=null; renderPlayers(); return}
+    const t=await choose("🧙 Ai sẽ chết thay?",`Người được cứu: ${nm(G.ps[from])}. Chọn bất kỳ ai còn sống để chết thay.`,A().filter(i=>!ds.includes(i)),{go:"Chuyển"});
+    G.dyingNow=null;
+    transfer(from,t); p.used=true;
+  },p=>{
+    if(!dying.length || Math.random()>.15) return;
+    const ds=dying.map(d=>d.i), t=pick(A().filter(i=>!ds.includes(i)&&i!==I(p)));
+    if(t!=null){transfer(pick(ds),t); p.used=true}
+  });
+  await act("insomniac",null,async p=>{
+    const s=sides(I(p));
+    log(`🦉 Đêm nay: ${s.map(i=>`${nm(G.ps[i])} ${G.awake.has(i)?"<b>đã thức</b>":"ngủ say"}`).join(" · ")}`,"priv");
+    await sleep(300);
+  },p=>{});
+  if(stop()) return;
+
+  // info computed from the night's deaths
+  G.lastKillers=new Set(dying.flatMap(d=>d.src));
+  if(G.watchBy===0 && G.watch!=null){
+    const d=dying.find(x=>x.i===G.watch);
+    if(d){
+      const real=pick(d.src.filter(i=>i!==0)), fake=pick(A().filter(i=>i!==0&&i!==real&&i!==G.watch));
+      const sus=shuffle([real,fake].filter(x=>x!=null));
+      log(sus.length?`👮 ${nm(G.ps[G.watch])} đã chết. Nghi phạm: ${sus.map(i=>nm(G.ps[i])).join(" và ")}.`:`👮 ${nm(G.ps[G.watch])} đã chết nhưng bạn không tìm ra nghi phạm.`,"priv");
+    } else log(`👮 ${nm(G.ps[G.watch])} vẫn bình an.`,"priv");
+  }
+  const wolfKilled=dying.some(d=>d.src.some(i=>G.ps[i].wolf));
+  const sq=findRole("sasquatch");
+  if(sq && !sq.wolf && !wolfKilled){sq.wolf=true; if(ctl(sq)){log("🦶 Đêm qua Sói không giết được ai… bạn đã hóa Sói và nhập bầy!","priv",sq); updMy()}}
+
+  // dawn
+  G.night=false; setPhase(false); if(G.gm) G.pubBuf=[];
+  log(`☀️ Trời sáng rồi, ngày ${G.day}.`); await sleep(600);
+  if(!dying.length) log("Đêm qua bình yên, không ai chết cả 🌸");
+  for(const d of dying){await kill(G.ps[d.i],"đã ra đi trong đêm"); await sleep(400); if(stop()) return}
+  let shown=false;
+  for(const t of G.expose){
+    const q=G.ps[t];
+    if(q.alive && !q.wolf && !G.revealed[t]){G.revealed[t]=true; shown=true; log(`🔦 Vai của ${nm(q)} bị phơi bày: <b>${baseTxt(q.role)}</b>`)}
+  }
+  if(G.hasExposer && !shown) log("🔦 Sáng nay không ai bị phơi bày.");
+  if(G.revive!=null && !G.ps[G.revive].alive){const q=G.ps[G.revive]; q.alive=true; q.dieAt=null; log(`✨ ${nm(q)} đã được hồi sinh và trở về làng!`); if(q===you()) log("✨ Bạn đã sống lại!","priv")}
+  if(G.newCharm.includes(0)) log("🪈 Đêm qua bạn nghe tiếng sáo… bạn đã bị mê hoặc.","priv");
+  if(G.newCharm.includes(-1)) log("📿 Bạn đã được kéo vào giáo phái. Hãy giúp giáo phái chiến thắng!","priv");
+  renderPlayers();
+  if(G.gm){
+    const news=G.pubBuf; G.pubBuf=null;
+    [...new Set(G.newCharm)].forEach(x=>{const i=x>=0?x:-1-x; (G.pending[i]=G.pending[i]||[]).push(x>=0?"🪈 Bạn đã bị mê hoặc bởi tiếng sáo.":"📿 Bạn đã được kéo vào giáo phái. Hãy giúp giáo phái chiến thắng!")});
+    say("Trời sáng rồi, cả làng mở mắt");
+    await ask("☀️ Trời sáng rồi, cả làng mở mắt",news.join("<br>"),[["Bắt đầu thảo luận",1]]);
+  }
+}
+
+function give(t,it){
+  if(t==null) return;
+  if(it==="shield"){G.ps[t].shield=(G.ps[t].shield||0)+1; G.forge.shield--}
+  else {G.ps[t].sword=true; G.forge.sword--}
+  if(t===0) log(`⚒️ Có người vừa trao cho bạn một ${it==="shield"?"chiếc khiên 🛡️ (tự đỡ một đòn ban đêm)":"thanh kiếm ⚔️ (dùng được vào ban ngày)"}.`,"priv");
+}
+
+async function kill(p, why, o={}){
+  if(!p.alive) return; p.alive=false; const i=I(p);
+  log(`${nm(p)} ${why}.`, G.night?"sys n":"sys");
+  renderPlayers();
+  if(p.role==="president") G.instant={t:"🏛️ Tổng thống đã ngã xuống!",d:"Phe Dân thua ngay lập tức.",m:new Set(G.ps.map((q,j)=>faction(q)==="w"?j:-1).filter(j=>j>=0))};
+  if(p.wolf) G.ps.forEach(q=>{if(q.alive&&q.role==="dreamWolf"&&q.lone){q.lone=false; if(ctl(q)) log("💤 Bạn đã tỉnh giấc và nhập bầy!","priv",q)}});
+  if(p.role==="wolfCub") G.rage=true;
+  if(p.role==="seer"){const ap=findRole("apprentice"); if(ap){ap.role="seer"; ap.from="apprentice"; if(ctl(ap)){log("🔭 Tiên tri đã mất. Bạn kế thừa năng lực soi!","priv",ap); updMy()}}}
+  if(p.role==="loudmouth" && p.mark!=null && !G.revealed[p.mark]){G.revealed[p.mark]=true; log(`📢 Tiếng loa vang lên: ${nm(G.ps[p.mark])} là <b>${baseTxt(G.ps[p.mark].role)}</b>!`)}
+  if(p.role==="cultLeader") G.ps.forEach(q=>q.cult=false);
+  for(const q of alive()){
+    if(q.role==="wildChild" && q.link===i && !q.wolf){q.wolf=true; if(ctl(q)){log("🧒 Thần tượng của bạn đã chết… bạn hóa Sói và nhập bầy!","priv",q); updMy()}}
+    if(q.role==="doppelganger" && q.link===i){q.role=p.role; q.from="doppelganger"; q.wolf=p.wolf; q.lone=p.lone; if(ctl(q)){log(`👯 Bạn đã nhân bản thành ${baseTxt(q.role)}.`,"priv",q); updMy()}}
+    if(q.role==="headhunter" && q.target===i && !o.hanged){q.role="villager"; q.from="headhunter"; if(ctl(q)){log("🎭 Mục tiêu của bạn chết mà không bị treo. Bạn trở thành dân làng.","priv",q); updMy()}}
+  }
+  renderPlayers();
+  if(p.love && G.lovers){const q=G.ps[G.lovers.find(j=>G.ps[j]!==p)]; if(q&&q.alive){await sleep(450); await kill(q,"cũng đã ra đi")}}
+  if(p.role==="hunter" && p.drag!=null){const t=G.ps[p.drag]; if(t.alive){await sleep(450); await kill(t,"cũng đã ra đi")}}
+  const dw=alive().find(q=>q.role==="direWolf"&&q.link===i); if(dw){await sleep(450); await kill(dw,"cũng đã ra đi")}
+  if(p.role==="juniorWolf"){
+    const o=alive().map(I);
+    const t = ctl(p) ? await choose(`🦴 ${G.gm?p.name+", bạn ":""}có muốn kéo theo một người?`,"Bạn là Sói trẻ, có thể kéo theo một người.",o,{skip:true,go:"Kéo theo"}) : pick(o.filter(j=>!G.ps[j].wolf));
+    if(t!=null && G.ps[t].alive){await sleep(450); await kill(G.ps[t],"cũng đã ra đi")}
+  }
+}
+
+const LINES = [
+  "Mình là dân thường thôi, đừng nhìn mình 🥺",
+  "Đêm qua mình ngủ say lắm, không biết gì hết.",
+  "{x} im lặng hơi lâu nha, nghi nghi…",
+  "Mình thấy {x} nói chuyện hơi lạ.",
+  "Bình tĩnh mọi người, đừng vote bừa nhé!",
+  "Mình tin {x}, bạn ấy hiền mà.",
+  "Ai là Tiên tri thì lên tiếng đi!",
+  "{x} ơi, đêm qua bạn làm gì đó?",
+  "Hôm nay mình vote {x} nha, cảm giác vậy đó."
+];
+
+function dayAbilities(p){
+  const r=[];
+  if(p.role==="gunner" && (p.bullets??2)>0) r.push(["gun",`🔫 Bắn (còn ${p.bullets??2} viên)`]);
+  if(p.role==="marksman" && p.mark!=null && G.ps[p.mark].alive) r.push(["mark",`🪃 Bắn ${p.mark===0?"Bạn":G.ps[p.mark].name}`]);
+  if(p.role==="graveDigger" && !p.used && G.ps.some((q,i)=>!q.alive&&!G.revealed[i])) r.push(["dig","⚰️ Đào mộ"]);
+  if(p.role==="troublemaker" && !p.used) r.push(["trouble","🌀 Bỏ phiếu hai lần hôm nay"]);
+  if(p.role==="pacifist" && !p.used) r.push(["peace","🕊️ Hủy bỏ phiếu hôm nay"]);
+  if(p.role==="wolfPacifist" && !p.used) r.push(["wpeace","☮️ Lộ vai một người và hủy bỏ phiếu"]);
+  if(p.role==="assassinWolf" && !p.used) r.push(["guess","🥷 Đoán vai một người"]);
+  if(p.role==="shadowWolf" && !p.used) r.push(["shadow","🌚 Phiếu Sói gấp đôi hôm nay"]);
+  if(p.sword) r.push(["sword","⚔️ Dùng kiếm"]);
+  return r;
+}
+async function doDay(p,k,human){
+  const pi=I(p), others=alive().map(I).filter(i=>i!==pi);
+  const pickT=async(title,list)=>human?await choose(title,"",list,{skip:true,go:"Chọn"}):pick(list);
+  if(k==="gun"){
+    const t=await pickT("🔫 Bắn ai?",others.filter(i=>!(inPack(p)&&inPack(G.ps[i])))); if(t==null) return;
+    p.bullets=(p.bullets??2)-1;
+    if(!G.revealed[pi]){G.revealed[pi]=true; log(`🔫 Đoàng! ${nm(p)} lộ diện là <b>Xạ thủ</b>.`)} else log(`🔫 ${nm(p)} lại nổ súng!`);
+    await kill(G.ps[t],"trúng đạn");
+  } else if(k==="mark"){
+    const t=p.mark; p.mark=null;
+    if(faction(G.ps[t])==="v"){log(`🪃 ${nm(p)} bắn ${nm(G.ps[t])} nhưng mũi tên quay ngược lại!`); await kill(p,"trúng mũi tên của chính mình")}
+    else {log(`🪃 ${nm(p)} bắn trúng ${nm(G.ps[t])}!`); await kill(G.ps[t],"trúng tên")}
+  } else if(k==="dig"){
+    const t=await pickT("⚰️ Đào mộ ai?",G.ps.map((q,i)=>!q.alive&&!G.revealed[i]?i:-1).filter(i=>i>=0)); if(t==null) return;
+    p.used=true; G.revealed[t]=true; log(`⚰️ Kẻ đào mộ khui lên lá bài của ${nm(G.ps[t])}: <b>${baseTxt(G.ps[t].role)}</b>`); renderPlayers();
+  } else if(k==="trouble"){
+    p.used=true; G.today.votes=2; log("🌀 Có kẻ phá rối! Hôm nay làng sẽ bỏ phiếu hai lần.");
+  } else if(k==="peace"){
+    p.used=true; G.today.cancel=true; G.revealed[pi]=true; log(`🕊️ ${nm(p)} lộ diện là <b>Người yêu hòa bình</b> và xin cả làng không treo ai hôm nay.`); renderPlayers();
+  } else if(k==="wpeace"){
+    const t=await pickT("☮️ Lộ vai ai?",others); if(t==null) return;
+    p.used=true; G.revealed[t]=true; G.today.cancel=true; log(`☮️ Vai của ${nm(G.ps[t])} bị lộ: <b>${baseTxt(G.ps[t].role)}</b>. Hôm nay làng không bỏ phiếu.`); renderPlayers();
+  } else if(k==="guess"){
+    const t=await pickT("🥷 Đoán vai ai?",others.filter(i=>!(inPack(p)&&inPack(G.ps[i])))); if(t==null) return;
+    const roles=[...new Set(G.ps.map(q=>q.role))].filter(r=>r!=="assassinWolf");
+    const g=human?await ask(`🥷 ${G.ps[t].name} là ai?`,"",roles.map(r=>[baseTxt(r),r])):pick(roles);
+    p.used=true;
+    if(G.ps[t].role===g){log(`🥷 Một bóng đen lướt qua…`); await kill(G.ps[t],"bị ám sát")}
+    else if(human) log("🥷 Bạn đoán sai rồi.","priv");
+  } else if(k==="shadow"){
+    p.used=true; G.today.shadow=true; if(human) log("🌚 Hôm nay phiếu của bầy Sói tính gấp đôi và mọi phiếu được giấu kín.","priv");
+  } else if(k==="sword"){
+    const t=await pickT("⚔️ Dùng kiếm với ai?",others); if(t==null) return;
+    p.sword=false; log("⚔️ Một nhát kiếm lóe lên!"); await kill(G.ps[t],"bị chém");
+  }
+}
+async function rescue(t){
+  if(G.gm){
+    const fc=alive().find(p=>p.role==="flowerChild"&&!p.used&&p.mutedDay!==G.day);
+    const gw=alive().find(p=>p.role==="guardianWolf"&&!p.used);
+    if(G.dealt.has("flowerChild")||G.dealt.has("guardianWolf")) log(`Làng chuẩn bị treo cổ ${nm(G.ps[t])}…`);
+    const q=`Làng sắp treo cổ ${nm(G.ps[t])}. Bạn có muốn cứu người này không?`;
+    if(await secretStep("flowerChild",fc,()=>ask("🌻 Cứu người này?",q,[["Không",false],["Cứu",true]]))){fc.used=true; log(`🌻 Một bông hoa nhỏ nở trên giàn treo… ${nm(G.ps[t])} được tha!`); return true}
+    if(await secretStep("guardianWolf",gw,()=>ask("🧱 Cứu người này?",q,[["Không",false],["Cứu",true]]))){gw.used=true; log(`🧱 Có thế lực bí ẩn che chở, ${nm(G.ps[t])} thoát khỏi giàn treo!`); return true}
+    return false;
+  }
+  const fc=alive().find(p=>p.role==="flowerChild"&&!p.used&&p.mutedDay!==G.day);
+  if(fc){
+    const yes = G.gm ? false : ctl(fc) ? await ask(`🌻 Cứu người này?`,`Làng sắp treo ${nm(G.ps[t])}.`,[["Cứu",true],["Không",false]]) : (t===I(fc) || Math.random()<.3);
+    if(yes){fc.used=true; log(`🌻 Một bông hoa nhỏ nở trên giàn treo… ${nm(G.ps[t])} được tha!`); return true}
+  }
+  const gw=alive().find(p=>p.role==="guardianWolf"&&!p.used);
+  if(gw){
+    const yes = G.gm ? false : ctl(gw) ? await ask(`🧱 Cứu người này?`,`Làng sắp treo ${nm(G.ps[t])}.`,[["Cứu",true],["Không",false]]) : G.ps[t].wolf;
+    if(yes){gw.used=true; log(`🧱 Có thế lực bí ẩn che chở, ${nm(G.ps[t])} thoát khỏi giàn treo!`); return true}
+  }
+  return false;
+}
+async function hang(p,n){
+  const i=I(p);
+  if(p.role==="prince" && !p.princeUsed){p.princeUsed=true; G.revealed[i]=true; log(`${nm(p)} lật bài 🤴 <b>Hoàng tử</b>! Làng tha cho hoàng tử.`); renderPlayers(); return}
+  if(p.role==="idiot" && !p.noVote){p.noVote=true; G.revealed[i]=true; log(`${nm(p)} bị đưa lên giàn nhưng lật bài 🤪 <b>Thằng Ngốc</b>! Được sống, nhưng từ nay mất quyền vote.`); renderPlayers(); return}
+  if(p.role==="judge"){
+    const o=alive().map(I).filter(j=>j!==i);
+    const t = ctl(p) ? await choose(`⚖️ ${G.gm?p.name+", bạn bị treo cổ. ":""}Chọn người chết thay`,"Bạn là Thẩm phán. Bỏ qua nếu bạn chấp nhận lên giàn.",o,{skip:true,go:"Chết thay"}) : pick(o.filter(j=>!(p.love&&G.ps[j].love)));
+    if(t!=null){G.revealed[i]=true; log(`⚖️ ${nm(p)} lật bài <b>Thẩm phán</b> và chỉ định ${nm(G.ps[t])} chết thay!`); await kill(G.ps[t],"bị treo cổ thay cho Thẩm phán"); return}
+  }
+  if(p.role==="tanner") G.instant={t:"😮‍💨 Kẻ Chán Đời chiến thắng!",d:"Bị treo cổ đúng như mong muốn.",m:new Set([i])};
+  const hh=G.ps.find(q=>q.role==="headhunter"&&q.alive&&q.target===i);
+  if(hh) G.instant={t:"🎭 Thợ săn người chiến thắng!",d:"Làng đã treo đúng mục tiêu được giao.",m:new Set([I(hh)])};
+  await kill(p,typeof n==="number"?`bị cả làng treo cổ với ${n} phiếu`:"bị cả làng treo cổ",{hanged:true});
+}
+async function voteRound(tok,r){
+  const me=you(), A=alive().map(I), votes={};
+  const canVote=p=>p.alive && !p.noVote && p.mutedDay!==G.day;
+  const wt=p=>(p.role==="mayor"?2:1)*(G.today.shadow&&p.wolf?2:1);
+  const title=`🗳️ Bỏ phiếu treo cổ${G.today.votes>1?` (lần ${r+1})`:""}`;
+  let myVote=null;
+  if(canVote(me)) myVote=await choose(title,"Chọn người bạn nghi là Sói, hoặc bỏ qua.",A.filter(i=>i!==0),{skip:true,go:"Vote"});
+  else {setPrompt(title, me.alive?"Hôm nay bạn không được bỏ phiếu.":"Bạn đã chết, nhưng vẫn được xem tiếp."); await sleep(800)}
+  if(tok!==G.token) return;
+  if(myVote!=null) votes[myVote]=wt(me);
+  for(const p of alive()){
+    if(p===me || !canVote(p) || Math.random()<.12) continue;
+    const pi=I(p);
+    const opts=A.filter(i=>i!==pi && G.ps[i].alive && !(inPack(p)&&inPack(G.ps[i])) && !(p.love&&G.ps[i].love) && !((p.cult||p.role==="cultLeader")&&(G.ps[i].cult||G.ps[i].role==="cultLeader")));
+    if(!opts.length) continue;
+    let t;
+    if(inPack(p)){const cl=opts.filter(i=>G.claims[i]); t=cl.length&&Math.random()<.6?cl[0]:(myVote!=null&&opts.includes(myVote)&&Math.random()<.4?myVote:pick(opts))}
+    else if(p.role==="seer"&&p.seen){const w=Object.keys(p.seen).map(Number).find(i=>p.seen[i]&&opts.includes(i)); t=w!=null?w:pick(opts)}
+    else if(G.accuse!=null && opts.includes(G.accuse) && Math.random()<.75) t=G.accuse;
+    else if(myVote!=null && opts.includes(myVote) && Math.random()<.35) t=myVote;
+    else t=pick(opts);
+    votes[t]=(votes[t]||0)+wt(p);
+  }
+  if(r===0 && G.crowT!=null && G.ps[G.crowT].alive){votes[G.crowT]=(votes[G.crowT]||0)+2; log(`🐦‍⬛ Có con quạ đậu trước nhà ${nm(G.ps[G.crowT])}…`)}
+  G.voteShow=G.today.shadow?null:votes; renderPlayers();
+  const sorted=Object.entries(votes).sort((a,b)=>b[1]-a[1]);
+  await sleep(1100);
+  if(!sorted.length || (sorted[1] && sorted[1][1]===sorted[0][1])) log("Phiếu bị hòa, không ai bị treo 🍃");
+  else {const t=+sorted[0][0]; if(!(await rescue(t))) await hang(G.ps[t],sorted[0][1])}
+  await sleep(600);
+}
+async function gmDay(tok){
+  const stop=()=>tok!==G.token;
+  G.today={votes:1,cancel:false,shadow:false};
+  const muted=alive().filter(p=>p.mutedDay===G.day);
+  if(muted.length) log(`🤐 Hôm nay ${muted.map(nm).join(", ")} không được nói và không được bỏ phiếu.`);
+  for(;;){
+    if(stop() || winner()) return;
+    const r=await ask("☀️ Cả làng thảo luận","Ai có chức năng ban ngày thì bấm nút bên cạnh. Thảo luận xong thì sang bỏ phiếu.",[["Sang bỏ phiếu",null],["🙋 Dùng chức năng ban ngày","use"]]);
+    if(!r) break;
+    const who=await choose("🙋 Bạn là ai?","Chạm vào tên của bạn.",alive().filter(p=>p.mutedDay!==G.day).map(I),{skip:true,go:"Đúng tôi"});
+    if(who==null) continue;
+    const p=G.ps[who], ab=dayAbilities(p);
+    G.cur=p; G.curRole=p.role;
+    if(!ab.length) await ask("🙋 Hôm nay bạn không có chức năng ban ngày","",[["Quay lại",1]]);
+    else {const k=await ask("🙋 Chọn chức năng","",[...ab.map(x=>[x[1],x[0]]),["Thôi",null]]); if(k) await doDay(p,k,true)}
+    G.cur=null; G.curRole=null;
+  }
+  for(let r=0;r<G.today.votes;r++){
+    if(stop() || winner()) return;
+    if(G.today.cancel){log("🕊️ Hôm nay làng không bỏ phiếu."); break}
+    const notes=[];
+    if(r===0 && G.crowT!=null && G.ps[G.crowT].alive) notes.push(`🐦‍⬛ ${G.ps[G.crowT].name} bị cộng sẵn 2 phiếu.`);
+    if(G.dealt.has("mayor")) notes.push("🎩 Trưởng làng (nếu còn sống) được tính 2 phiếu.");
+    const nv=alive().filter(p=>p.noVote||p.mutedDay===G.day); if(nv.length) notes.push(`🚫 Không được bỏ phiếu: ${nv.map(p=>p.name).join(", ")}.`);
+    const t=await choose(`🗳️ Bỏ phiếu treo cổ${G.today.votes>1?` (lần ${r+1})`:""}`,`Cả làng giơ tay bỏ phiếu, rồi chạm vào người có nhiều phiếu nhất. Hòa phiếu thì bấm Bỏ qua. ${notes.join(" ")}`,alive().map(I),{skip:true,go:"Treo cổ"});
+    if(stop()) return;
+    G.pubBuf=[];
+    if(t==null) log("Hôm nay không ai bị treo cổ 🍃");
+    else if(!(await rescue(t))) await hang(G.ps[t],"gm");
+    const news=G.pubBuf; G.pubBuf=null;
+    if(news.length) await ask("📢 Kết quả",news.join("<br>"),[["Tiếp",1]]);
+  }
+  if(stop()) return;
+  G.pubBuf=[];
+  for(const p of alive().filter(q=>q.dieAt===G.day)){await kill(p,"đã kiệt sức và ra đi"); if(stop()) return}
+  const news=G.pubBuf; G.pubBuf=null;
+  if(news.length) await ask("📢 Kết quả",news.join("<br>"),[["Tiếp",1]]);
+}
+async function day(tok){
+  if(G.gm) return gmDay(tok);
+  const stop=()=>tok!==G.token;
+  setPrompt("☀️ Cả làng thảo luận","Ai đáng nghi nhất?");
+  const bots=shuffle(alive().filter(p=>p!==you() && p.mutedDay!==G.day));
+  const seer=bots.find(p=>p.role==="seer");
+  if(seer && seer.seen){
+    const w=Object.keys(seer.seen).map(Number).find(i=>seer.seen[i]&&G.ps[i].alive);
+    if(w!=null && Math.random()<.7){chat(seer,`Mình là Tiên tri! Đêm qua soi ra <b>${w===0?"Bạn":G.ps[w].name}</b> là Sói 🐺`); G.claims[I(seer)]=true; G.accuse=w; await sleep(1000)}
+  }
+  for(const p of bots.slice(0,Math.min(3,bots.length))){
+    if(stop()) return;
+    const x=pick(alive().filter(q=>q!==p));
+    chat(p,pick(LINES).replace("{x}",x===you()?"Bạn":x.name)); await sleep(900);
+  }
+  // daytime abilities
+  G.today={votes:1,cancel:false,shadow:false};
+  const me=you();
+  if(me.alive && me.mutedDay!==G.day){
+    const r=dayAbilities(me);
+    if(r.length){const k=await ask("☀️ Dùng chức năng ban ngày?","",r.map(x=>[x[1],x[0]]).concat([["Không dùng",null]])); if(k) await doDay(me,k,true)}
+  }
+  for(const p of shuffle(alive().filter(q=>q!==me && q.mutedDay!==G.day))){
+    if(stop()) return;
+    const r=dayAbilities(p); if(!r.length || Math.random()>.18) continue;
+    const k=pick(r)[0];
+    if(k==="mark" && faction(G.ps[p.mark])==="v" && Math.random()<.6) continue;
+    await doDay(p,k,false); await sleep(400);
+  }
+  if(stop() || winner()) return;
+  for(let r=0;r<G.today.votes;r++){
+    if(G.today.cancel){log("🕊️ Hôm nay làng không bỏ phiếu."); break}
+    await voteRound(tok,r); if(stop() || winner()) return;
+  }
+  for(const p of alive().filter(q=>q.dieAt===G.day)){await kill(p,"đã kiệt sức và ra đi"); if(stop()) return}
+  G.accuse=null; await sleep(500);
+}
+
+function winner(){
+  if(G.instant) return G.instant;
+  const W=(t,d,m,cat)=>finish({t,d,m:new Set(m)},cat);
+  const idx=k=>G.ps.map((p,i)=>faction(p)===k?i:-1).filter(i=>i>=0);
+  const a=alive();
+  if(!a.length) return W("🌫️ Không ai thắng","Cả làng đều đã ra đi.",[],"o");
+  const piper=a.find(p=>p.role==="piper");
+  if(piper && a.every(p=>p===piper||p.charmed)) return W("🪈 Người thổi sáo chiến thắng!","Cả làng đã bị mê hoặc.",[I(piper)],"o");
+  const cl=a.find(p=>p.role==="cultLeader");
+  if(cl && a.every(p=>p===cl||p.cult)) return W("📿 Giáo phái chiến thắng!","Cả làng đã theo giáo phái.",G.ps.map((p,i)=>p.cult||p.role==="cultLeader"?i:-1).filter(i=>i>=0),"o");
+  const fs=a.map(faction).filter(f=>f!=="n"), keys=[...new Set(fs)], n=k=>fs.filter(x=>x===k).length;
+  const w=n("w"), c=n("c"), v=n("v"), killers=keys.filter(k=>k[0]==="k");
+  const CW=()=>W("💞 Phe Cupid chiến thắng!","Tình yêu đã vượt qua tất cả.",idx("c"),"o");
+  const WW=()=>W("🐺 Ma Sói chiến thắng!","Bầy Sói đã áp đảo dân làng.",idx("w"),"w");
+  const VW=()=>W("🏘️ Phe Dân chiến thắng!","Dân làng đã loại hết mối nguy.",idx("v"),"v");
+  let res=null;
+  if(!keys.length) res=W("🌫️ Không ai thắng","Không còn phe nào đủ người.",[],"o");
+  else if(c){
+    const others=keys.filter(k=>k!=="c");
+    if(!others.length) res=CW();
+    else if(others.length===1){
+      if(others[0]==="w"){ if(c>=w) res=CW(); else if(w>=a.length-w) res=WW(); }
+      else if(others[0]==="v"){ if(c>=v) res=CW(); }
+      else res=CW();
+    }
+  } else if(killers.length){
+    if(keys.length===1){const k=+killers[0].slice(1); res=W(`${baseTxt(G.ps[k].role)} chiến thắng!`,"Chỉ còn lại một mình giữa làng.",[k],"o")}
+  } else {
+    if(!w) res=VW(); else if(w>=a.length-w) res=WW();
+  }
+  if(!res && G.day>=30) res=W("🌫️ Hòa","Làng giằng co quá lâu rồi.",[],"none");
+  return res;
+}
+function finish(res,cat){
+  const aw=alive().filter(q=>faction(q)==="w").length;
+  G.ps.forEach((p,i)=>{
+    if(p.role==="hoodlum" && p.alive && p.targets && p.targets.every(t=>!G.ps[t].alive)) res.m.add(i);
+    if(p.role==="nostradamus" && p.alive && p.guess===cat) res.m.add(i);
+    if(p.role==="loneWolf" && res.m.has(i) && !(p.alive && aw===1)) res.m.delete(i);
+  });
+  return res;
+}
+async function run(tok){
+  while(tok===G.token){
+    await night(tok); if(tok!==G.token) return;
+    let w=winner(); if(w) return end(w);
+    await day(tok); if(tok!==G.token) return;
+    w=winner(); if(w) return end(w);
+    G.day++;
+  }
+}
+function end(w){
+  G.over=true; renderPlayers();
+  const won=w.m.has(0);
+  setPrompt(w.t,"");
+  const deal=$("#gDeal"); deal.hidden=false;
+  const winners=[...w.m].map(i=>G.ps[i].name);
+  deal.innerHTML=`<div class="endbox"><div style="font-size:3.4rem">${G.gm?"🏆":won?"🎉":"🥲"}</div>
+    <h2>${G.gm?(winners.length?"Người thắng: "+winners.join(", "):"Không ai thắng"):won?"Bạn thắng rồi!":"Thua mất rồi…"}</h2>
+    <p><b>${w.t}</b> ${w.d}</p>
+    <div class="reveal">${G.ps.map((p,i)=>`<div>${p.ava} ${i===0&&!G.gm?"Bạn":p.name}${G.lovers&&G.lovers.includes(i)?" 💞":""}${w.m.has(i)?" 🏆":""}<br>${realTxt(p)}${p.alive?"":" 👻"}</div>`).join("")}</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn primary" id="gAgain">Chơi lại bộ vai này</button><button class="btn" id="gPick">Chọn lại vai</button>${G.gm?'<button class="btn" id="gNames">Sửa chỗ ngồi</button>':""}</div></div>`;
+}
+
+/* ---------- role picker ---------- */
+let CFG=null;
+try{CFG=JSON.parse(localStorage.getItem("ms-cfg"))}catch(e){}
+if(!CFG || typeof CFG!=="object" || Array.isArray(CFG)) CFG={...SETS[8]};
+for(const k of Object.keys(CFG)) if(!GAME_ROLES.includes(k) || !(CFG[k]>0)) delete CFG[k];
+const cfgTotal=()=>Object.values(CFG).reduce((a,b)=>a+b,0);
+let NP=8; try{const v=+localStorage.getItem("ms-np"); if(v>=5&&v<=20) NP=v}catch(e){}
+let MODE="gm", NAMES=[];
+try{NAMES=JSON.parse(localStorage.getItem("ms-names"))||[]}catch(e){NAMES=[]}
+if(!Array.isArray(NAMES)) NAMES=[];
+const AVAS=["🐱","🐰","🐻","🦊","🐹","🐑","🐼","🐨","🐶","🦆","🐷","🐦","🐸","🐥","🐵","🐯","🦁","🐮","🦄","🐭"];
+const cfgWolves=()=>Object.entries(CFG).filter(([k])=>ROLES[k].f==="w").reduce((a,[,c])=>a+c,0);
+function cfgError(){const w=cfgWolves();return !w?"Bộ bài cần ít nhất 1 vai phe Sói.":w>=NP?`Có ${w} lá phe Sói mà chỉ có ${NP} người chơi. Lá Sói luôn được chia hết, nên cần thêm người hoặc bớt Sói.`:""}
+function setupInner(){
+  const tot=cfgTotal(), err=cfgError();
+  const wl=cfgWolves();
+  const note=err?"":(tot>NP?`Cả ${wl} lá phe Sói luôn được chia. Máy chọn ngẫu nhiên ${NP-wl} lá trong số ${tot-wl} lá còn lại. ${tot-NP} lá thừa không ai cầm${CFG.magician?", Nhà ảo thuật bốc các lá phe Dân trong xấp này":""}.`
+    :tot<NP?`Bộ bài thiếu ${NP-tot} lá, máy sẽ thêm Dân làng cho đủ.${CFG.magician?" Không có lá thừa nên Nhà ảo thuật sẽ không bốc được gì.":""}`
+    :CFG.magician?"Không có lá thừa nên Nhà ảo thuật sẽ không bốc được gì. Hãy thêm lá vào bộ bài.":"")+(wl*2>=NP&&!err?" Sói hơi đông, làng sẽ khó thắng đó!":"");
+  const grp=[["w","🐺 Phe Sói"],["v","🏡 Phe Dân"],["s","🎭 Phe riêng"],["x","🔄 Phe biến đổi"]];
+  if(MODE==="room") return setupRoles(tot,err,note);
+  if(MODE==="gm") return `<div class="npick"><b>${NP} người chơi</b><small>${NAMES.join(", ")}</small><button class="linkbtn" id="gNames">Sửa chỗ ngồi</button></div>`+setupRoles(tot,err,note);
+  return `<div class="npick"><b>Số người chơi</b><div class="ctr"><button data-np="-1" ${NP<=5?"disabled":""} aria-label="Bớt người">−</button><output>${NP}</output><button data-np="1" ${NP>=20?"disabled":""} aria-label="Thêm người">+</button></div><small>bạn và ${NP-1} bot</small></div>
+`+setupRoles(tot,err,note);
+}
+function setupRoles(tot,err,note){
+  const grp=[["w","🐺 Phe Sói"],["v","🏡 Phe Dân"],["s","🎭 Phe riêng"],["x","🔄 Phe biến đổi"]];
+  return `<div class="presets"><span>Gợi ý nhanh:</span>${Object.keys(SETS).map(n=>`<button data-preset="${n}">${n} người</button>`).join("")}<button data-preset="0">Xóa hết</button></div>
+  ${grp.map(([f,t])=>`<h4>${t}</h4>${GAME_ROLES.filter(k=>ROLES[k].f===f).map(k=>{
+    const c=CFG[k]||0, mx=MAXC[k]||1, r=ROLES[k];
+    return `<div class="rrow ${c?"on":""}"><span class="re">${r.e}</span><div class="rt"><b>${r.n}</b><small>${r.d}</small></div>
+      <div class="ctr"><button data-r="${k}" data-d="-1" ${c?"":"disabled"} aria-label="Bớt ${r.n}">−</button><output>${c}</output><button data-r="${k}" data-d="1" ${c>=mx?"disabled":""} aria-label="Thêm ${r.n}">+</button></div></div>`;
+  }).join("")}`).join("")}
+  <div class="sum"><div><b>${NP} người · bộ bài ${tot} lá</b>${err?`<span class="err">${err}</span>`:note?`<span class="warn">${note}</span>`:""}</div>
+  <button class="btn primary" id="gAgain" ${err?"disabled":""}>Phát bài</button></div>`;
+}
+function showMode(){
+  const deal=$("#gDeal"); deal.hidden=false;
+  deal.innerHTML=`<div class="endbox"><h2>Bạn muốn chơi thế nào?</h2>
+    <div class="modes">
+      <button class="mode" id="mGm"><span>🎲</span><b>Chơi cùng bạn bè</b><small>Mọi người ngồi thành vòng tròn, điện thoại đặt giữa bàn. Máy làm quản trò: gọi từng vai thức dậy và tự tính hết luật. Ai cũng được chơi.</small></button>
+      <button class="mode" id="mRoom"><span>📱</span><b>Tạo phòng: mỗi người một máy</b><small>Bạn làm quản trò và thấy hết thông tin. Mọi người quét QR để xem vai và bỏ phiếu trên điện thoại của mình.</small></button>
+      <button class="mode" id="mBot"><span>🤖</span><b>Chơi thử với bot</b><small>Một mình bạn chơi với các bot để làm quen luật.</small></button>
+    </div></div>`;
+}
+let SEATS=Math.min(20,Math.max(5,NAMES.length||8));
+function circleHTML(names){
+  const n=names.length;
+  return `<div class="circle" aria-hidden="true"><div class="table-top">🃏</div>${names.map((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/n; return `<span class="seatdot" style="left:${50+40*Math.cos(a)}%;top:${50+40*Math.sin(a)}%"><b>${i+1}</b>${(x||"").replace(/[<>&"]/g,"").slice(0,8)}</span>`}).join("")}</div>`;
+}
+function readSeats(){const out=[]; for(let i=0;i<SEATS;i++){const el=document.getElementById("seat"+i); out.push(el?el.value.replace(/[<>&"]/g,"").trim().slice(0,20):(NAMES[i]||""))} return out}
+function showNames(){
+  const deal=$("#gDeal"); deal.hidden=false;
+  const cur=Array.from({length:SEATS},(_,i)=>NAMES[i]||"");
+  deal.innerHTML=`<div class="endbox setupbox"><h2>Ai ngồi ở đâu?</h2>
+    <p>Mọi người ngồi thành vòng tròn. Nhập tên lần lượt theo chiều kim đồng hồ, bắt đầu từ bất kỳ ai. Người ghế cuối ngồi cạnh người ghế 1.</p>
+    <div class="npick"><b>Số người chơi</b><div class="ctr"><button data-seat="-1" ${SEATS<=5?"disabled":""} aria-label="Bớt người">−</button><output>${SEATS}</output><button data-seat="1" ${SEATS>=20?"disabled":""} aria-label="Thêm người">+</button></div></div>
+    <div class="seatwrap"><div id="gCircle">${circleHTML(cur.map((x,i)=>x||"Ghế "+(i+1)))}</div>
+    <ol class="seatlist">${cur.map((x,i)=>`<li><label for="seat${i}">Ghế ${i+1}</label><input id="seat${i}" maxlength="20" value="${x}" placeholder="Tên người ghế ${i+1}" autocomplete="off"></li>`).join("")}</ol></div>
+    <p class="err" id="gNameErr"></p>
+    <div style="display:flex;justify-content:center"><button class="btn primary" id="gNamesOk">Tiếp: chọn bộ bài</button></div></div>`;
+  deal.querySelectorAll(".seatlist input").forEach(el=>el.addEventListener("input",()=>{const v=readSeats(); $("#gCircle").innerHTML=circleHTML(v.map((x,i)=>x||"Ghế "+(i+1)))}));
+}
+function showSetup(){
+  const deal=$("#gDeal"); deal.hidden=false;
+  deal.innerHTML=`<div class="endbox setupbox"><h2>Chọn vai cho ván</h2>
+    <p>${MODE==="gm"?"Chọn những lá có trong bộ bài, bao nhiêu lá cũng được. Mọi lá phe Sói luôn được chia, các lá còn lại máy chọn ngẫu nhiên cho đủ người. Không ai biết trước vai của ai.":"Chọn số người chơi và những lá có trong bộ bài, bao nhiêu lá cũng được. Khi bấm Phát bài, máy chia ngẫu nhiên mỗi người một lá, nên chính bạn cũng không biết mình sẽ nhận vai nào."}</p>
+    <div id="setupBox">${setupInner()}</div></div>`;
+}
+$("#gDeal").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.id==="mGm"){MODE="gm"; showNames(); return}
+  if(b.id==="mRoom"){G.token++; $("#game").hidden=true; return roomStart()}
+  if(b.id==="mBot"){MODE="bot"; try{const v=+localStorage.getItem("ms-np"); NP=v>=5&&v<=20?v:8}catch(err){} showSetup(); return}
+  if(b.id==="gNames"){showNames(); return}
+  if(b.dataset.seat){NAMES=readSeats(); SEATS=Math.max(5,Math.min(20,SEATS+(+b.dataset.seat))); showNames(); return}
+  if(b.id==="gNamesOk"){
+    const list=readSeats().map((x,i)=>x||`Người ${i+1}`);
+    const dup=list.find((x,i)=>list.indexOf(x)!==i);
+    if(dup){$("#gNameErr").textContent=`Tên "${dup}" bị trùng, thêm chữ để phân biệt nhé.`; return}
+    NAMES=list; NP=list.length; try{localStorage.setItem("ms-names",JSON.stringify(NAMES))}catch(e2){}
+    showSetup(); return;
+  }
+  if(b.id==="gSee"||b.id==="gHide") return;
+  if(b.dataset.np){
+    NP=Math.max(5,Math.min(20,NP+(+b.dataset.np))); try{localStorage.setItem("ms-np",NP)}catch(err){}
+  } else if(b.dataset.r){
+    const k=b.dataset.r, c=Math.max(0,Math.min(MAXC[k]||1,(CFG[k]||0)+(+b.dataset.d)));
+    if(c) CFG[k]=c; else delete CFG[k];
+  } else if(b.dataset.preset){
+    CFG = b.dataset.preset==="0" ? {} : {...SETS[b.dataset.preset]};
+    if(b.dataset.preset!=="0" && MODE!=="gm"){NP=+b.dataset.preset; try{localStorage.setItem("ms-np",NP)}catch(err){}}
+  } else if(b.id==="gAgain"){ if(!cfgError()) newGame(); return; }
+  else if(b.id==="gPick"){ showSetup(); return; }
+  else return;
+  try{localStorage.setItem("ms-cfg",JSON.stringify(CFG))}catch(err){}
+  $("#setupBox").innerHTML=setupInner();
+});
+
+function newGame(){
+  G.token=(G.token||0)+1;
+  Object.assign(G,{ps:[],known:{},revealed:{},notes:{},day:1,over:false,magRevived:false,lastGuard:null,heal:true,poison:true,claims:{},voteShow:null,lovers:null,instant:null,accuse:null,choosing:null,night:true,
+    forge:{shield:2,sword:1},rage:false,sickUntil:null,bomb:null,bomber:null,crowT:null,lastKillers:new Set(),blocked:new Set(),awake:new Set(),newCharm:[]});
+  const all=Object.entries(CFG).flatMap(([k,c])=>Array(c).fill(k));
+  const wolfCards=all.filter(r=>ROLES[r].f==="w"), need=NP-wolfCards.length;
+  let others=shuffle(all.filter(r=>ROLES[r].f!=="w"));
+  if(others.length<need) others=others.concat(Array(need-others.length).fill("villager"));
+  const rest=others.slice(need), deck=shuffle(wolfCards.concat(others.slice(0,need)));
+  G.hasExposer=deck.some(k=>k==="exposer"||k==="exposerJr");
+  G.deckRoles=new Set(rest);
+  G.gm = MODE==="gm"; G.dealt=new Set(deck); G.pending={}; G.cur=null; G.privBuf=null; G.pubBuf=null;
+  $("#gFast").hidden=G.gm; $("#gVoice").hidden=!G.gm;
+  const bots=shuffle(BOTS.slice());
+  G.ps=deck.map((r,i)=>({name:G.gm?NAMES[i]:i?bots[i-1][0]:"Bạn",ava:G.gm?AVAS[i%AVAS.length]:i?bots[i-1][1]:"⭐",role:r,alive:true,wolf:startsWolf(r),lone:r==="sorceress"||r==="dreamWolf",love:false,fake:r==="drunk"?"villager":null}));
+  G.ps.forEach((p,i)=>{if(p.role==="headhunter") p.target=pick(G.ps.map((_,j)=>j).filter(j=>j!==i))});
+  $("#gLog").innerHTML="";
+  if(G.gm) return gmDeal();
+  const me=you(), r=ROLES[me.fake||me.role];
+  updMy(); setPhase(true); renderPlayers(); setPrompt("Đang chia bài…","");
+  log(`🃏 Bộ bài ván này (${cfgTotal()} lá, chia cho ${NP} người): ${Object.entries(CFG).map(([k,c])=>`${baseTxt(k)}${c>1?" ×"+c:""}`).join(", ")}`);
+  const pr=G.ps.findIndex(p=>p.role==="president");
+  if(pr>=0){G.revealed[pr]=true; log(`🏛️ ${nm(G.ps[pr])} là <b>Tổng thống</b> của làng!`)}
+  if(me.role==="sister"){const s=G.ps.filter(p=>p!==me&&p.role==="sister"); log(s.length?`👭 Chị em của bạn: ${s.map(nm).join(", ")}.`:"👭 Ván này chỉ có mình bạn là Chị Em.","priv")}
+  if(me.role==="butcher"){G.ps.forEach((q,i)=>{if(i) G.notes[i]=baseTxt(q.role)}); log("🪓 Bạn biết vai của tất cả mọi người. Hãy là người cuối cùng còn sống!","priv"); renderPlayers()}
+  if(me.role==="headhunter") log(`🎭 Mục tiêu của bạn là ${nm(G.ps[me.target])}. Hãy khiến làng treo cổ người này!`,"priv");
+  const tagBg={w:"#8c74d9",v:"#5fcfac",s:"#ffc94d",x:"#ff8fb5"}[r.f], tagFg={w:"#fff",v:"#16352c",s:"#3a2a00",x:"#3a1020"}[r.f];
+  const deal=$("#gDeal"); deal.hidden=false;
+  deal.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <div class="card3d" id="gCard" tabindex="0" role="button" aria-label="Lật bài">
+      <div class="inner"><div class="side back"><svg viewBox="0 0 100 100" width="110" height="110" aria-hidden="true"><use href="#wolfhead"/></svg>Chạm để lật bài</div>
+      <div class="side front"><div class="big">${r.e}</div><h3>${r.n}</h3><span class="tag" style="background:${tagBg};color:${tagFg}">${FACTION[r.f]}</span><p>${r.d}</p></div></div>
+    </div><button class="btn primary" id="gStart" hidden>Bắt đầu đêm đầu tiên</button></div>`;
+  const card=$("#gCard");
+  const flip=()=>{card.classList.add("flip");$("#gStart").hidden=false};
+  card.onclick=flip; card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};
+  $("#gStart").onclick=()=>{deal.hidden=true;run(G.token)};
+}
+function roleCard(p){
+  const r=ROLES[p.fake||p.role];
+  const tagBg={w:"#8c74d9",v:"#5fcfac",s:"#ffc94d",x:"#ff8fb5"}[r.f], tagFg={w:"#fff",v:"#16352c",s:"#3a2a00",x:"#3a1020"}[r.f];
+  const extra=[];
+  if(p.role==="sister"){const s=G.ps.filter(q=>q!==p&&q.role==="sister"); if(s.length) extra.push("👭 Chị em: "+s.map(q=>q.name).join(", "))}
+  if(p.role==="headhunter") extra.push("🎭 Mục tiêu của bạn: "+G.ps[p.target].name);
+  if(p.role==="butcher") extra.push("🪓 Vai mọi người: "+G.ps.filter(q=>q!==p).map(q=>q.name+" "+ROLES[q.role].e).join(", "));
+  return `<div class="card3d" id="gCard" tabindex="0" role="button" aria-label="Lật bài">
+      <div class="inner"><div class="side back"><svg viewBox="0 0 100 100" width="110" height="110" aria-hidden="true"><use href="#wolfhead"/></svg>Chạm để lật bài</div>
+      <div class="side front"><div class="big">${r.e}</div><h3>${r.n}</h3><span class="tag" style="background:${tagBg};color:${tagFg}">${FACTION[r.f]}</span><p>${r.d}</p>${extra.map(x=>`<p><b>${x}</b></p>`).join("")}</div></div>
+    </div>`;
+}
+function gmDeal(){
+  const deal=$("#gDeal"); deal.hidden=false;
+  renderPlayers(); setPrompt("🃏 Đang chia bài","Chuyền máy cho từng người xem vai.");
+  log(`🃏 Bộ bài (${cfgTotal()} lá, chia cho ${NP} người): ${Object.entries(CFG).map(([k,c])=>`${baseTxt(k)}${c>1?" ×"+c:""}`).join(", ")}`);
+  const step=i=>{
+    if(i>=G.ps.length){
+      deal.innerHTML=`<div class="endbox"><div style="font-size:3rem">🃏</div><h2>Đặt máy vào giữa bàn</h2><p>Mọi người đã xem vai. Nhớ vặn to âm lượng để nghe máy gọi. Ai được gọi thì mở mắt và cầm máy.</p><div style="display:flex;justify-content:center"><button class="btn primary" id="gGoNight">Bắt đầu đêm 1</button></div></div>`;
+      $("#gGoNight").onclick=()=>{
+        deal.hidden=true; renderPlayers();
+        const pr=G.ps.findIndex(p=>p.role==="president");
+        if(pr>=0){G.revealed[pr]=true; log(`🏛️ ${nm(G.ps[pr])} là <b>Tổng thống</b> của làng!`)}
+        run(G.token);
+      };
+      return;
+    }
+    const p=G.ps[i];
+    deal.innerHTML=`<div class="endbox"><div style="font-size:3rem">${p.ava}</div><h2>Đưa máy cho ${p.name.replace(/[<&]/g,"")}</h2><p>Người ${i+1}/${G.ps.length}. Những người khác đừng nhìn nhé!</p><div style="display:flex;justify-content:center"><button class="btn primary" id="gSee">Tôi là ${p.name.replace(/[<&]/g,"")}, xem vai</button></div></div>`;
+    $("#gSee").onclick=()=>{
+      deal.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;gap:16px">${roleCard(p)}<button class="btn primary" id="gHide" hidden>Đã nhớ vai, ẩn đi</button></div>`;
+      const card=$("#gCard"), flip=()=>{card.classList.add("flip");$("#gHide").hidden=false};
+      card.onclick=flip; card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};
+      $("#gHide").onclick=()=>step(i+1);
+    };
+  };
+  step(0);
+}
+function openGame(){
+  $("#game").hidden=false; document.body.style.overflow="hidden";
+  G.token=(G.token||0)+1; G.ps=[]; G.known={}; G.revealed={}; G.notes={}; $("#gLog").innerHTML=""; $("#gMy").textContent="";
+  G.gm=false; $("#gVoice").hidden=true; $("#gFast").hidden=false; renderPlayers(); setPrompt("Ma Sói","Chọn cách chơi để bắt đầu.");
+  showMode();
+}
+document.querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();openGame()}));
+$("#gClose").onclick=()=>{G.token++; try{speechSynthesis.cancel()}catch(e){}$("#game").hidden=true;document.body.style.overflow=""};
+const voiceLbl=()=>{$("#gVoice").textContent=VOICE?"🔊 Giọng đọc":"🔇 Tắt tiếng"; $("#gVoice").setAttribute("aria-pressed",VOICE)};
+voiceLbl();
+$("#gVoice").onclick=()=>{VOICE=!VOICE; try{localStorage.setItem("ms-voice",VOICE?"1":"0")}catch(e){} voiceLbl(); if(VOICE) say("Đã bật giọng đọc"); else try{speechSynthesis.cancel()}catch(e){}};
+$("#gFast").onclick=e=>{fast=!fast;e.currentTarget.classList.toggle("on",fast);e.currentTarget.setAttribute("aria-pressed",fast)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#game").hidden)$("#gClose").click()});
+
+/* ================= ROOM MODE: one phone per player, the GM's phone hosts ================= */
+const PEER_URLS=["https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js","https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"];
+const QR_URLS=["https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js","https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=(n,abc)=>{const r=crypto.getRandomValues(new Uint8Array(n));let s="";for(const x of r)s+=abc[x%abc.length];return s};
+const rid=()=>rnd(12,"abcdefghijkmnpqrstuvwxyz23456789");
+const rcode=()=>rnd(5,"ABCDEFGHJKLMNPQRSTUVWXYZ23456789");
+const cleanName=s=>String(s??"").replace(/[<>&"'`]/g,"").replace(/\s+/g," ").trim().slice(0,20);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+async function sha(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("masoi:"+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=0;for(const c of "masoi:"+t)h=(h*31+c.charCodeAt(0))|0;return "h"+h}}
+function loadScript(urls){return new Promise((res,rej)=>{let i=0;const next=()=>{if(i>=urls.length)return rej(new Error("load"));const s=document.createElement("script");s.src=urls[i++];s.onload=()=>res();s.onerror=()=>{s.remove();next()};document.head.appendChild(s)};next()})}
+async function roomLibs(){if(!window.Peer) await loadScript(PEER_URLS); if(!window.qrcode) await loadScript(QR_URLS)}
+const peerCfg=()=>Object.assign({debug:0},window.__peerCfg||{});
+const peerId=code=>"masoi-v1-"+code;
+const joinURL=(code,tk)=>location.origin+location.pathname+"#join="+code+(tk?"&tk="+tk:"");
+function qrSVG(text){try{const q=qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){return `<p class="hint">Không tạo được mã QR.</p>`}}
+const NIGHT_ORDER=[
+  ["robber",1],["cupid",1],["wolfHound",1],["investigator",1],["doppelganger",1],["wildChild",1],["direWolf",1],["hoodlum",1],["nostradamus",1],["beholder",1],["count",1],["sister",1],
+  ["nightmare"],["jailer"],["spellcaster"],["bodyguard"],["doctor"],["strongman"],["beastHunter"],["forger"],["redLady"],["hunter"],["loudmouth"],["marksman"],["crow"],
+  ["#wolves"],["littleGirl"],["whiteWolf"],["sorceress"],["wolfSeer"],["fortuneTeller"],["medium"],["seer"],["auraSeer"],["spiritSeer"],["psychologist"],["sheriff"],["exposer"],["exposerJr"],
+  ["butcher"],["serialKiller"],["vampire"],["chupacabra"],["cannibal"],["bomber"],["piper"],["cultLeader"],["huntress"],["magician"],["witch"],["fairy"],["mage"],["insomniac"]];
+
+const RM={conns:{}}; let GMS=null;
+function roomOpen(){ $("#game").hidden=true; $("#room").hidden=false; document.body.style.overflow="hidden"; }
+function roomClose(){ $("#room").hidden=true; document.body.style.overflow=""; }
+function roomBody(html){ $("#roomBody").innerHTML=html; $("#room").scrollTop=0; }
+function modal(html){ const m=$("#rModal"); if(!html){m.hidden=true; m.innerHTML=""; return} m.innerHTML=`<div class="rmbox">${html}</div>`; m.hidden=false; }
+const gmSave=()=>store.set("ms-room-gm",JSON.stringify(GMS));
+function gmLoad(){try{const s=JSON.parse(store.get("ms-room-gm")); return s&&s.code?s:null}catch(e){return null}}
+
+/* ---------- entry: create / reopen / join ---------- */
+function roomStart(){
+  roomOpen(); modal(null);
+  if(RM.role==="gm" && GMS && RM.peer && !RM.peer.destroyed){$("#rTitle").textContent="🎙️ Quản trò · phòng "+GMS.code; return gmRender()}
+  if(RM.role==="player" && PL.state){$("#rTitle").textContent="📱 Phòng "+PL.code; return plRender()}
+  $("#rTitle").textContent="📱 Phòng chơi";
+  const saved=gmLoad();
+  roomBody(`<div class="rcard">
+    <h2>Tạo phòng</h2>
+    <p>Bạn làm quản trò. Mọi người quét mã QR trên máy bạn để vào phòng, xem vai và bỏ phiếu trên điện thoại của họ.</p>
+    <label for="rPw">Mật khẩu quản trò</label>
+    <input id="rPw" type="password" maxlength="40" autocomplete="new-password" placeholder="Ít nhất 4 ký tự">
+    <p class="hint">Dùng để mở lại phòng trên máy này nếu lỡ tắt trang.</p>
+    <p class="err" id="rErr"></p>
+    <button class="btn primary" data-a="create">Tạo phòng mới</button>
+  </div>
+  ${saved?`<div class="rcard"><h3>Mở lại phòng ${esc(saved.code)}</h3><p>${saved.players.length} người · ${saved.dealt?"đang chơi":"chưa phát bài"}</p>
+    <label for="rPwOld">Mật khẩu quản trò</label><input id="rPwOld" type="password" maxlength="40" autocomplete="current-password">
+    <p class="err" id="rErr2"></p>
+    <div class="rbtns"><button class="btn primary" data-a="reopen">Mở lại phòng</button><button class="btn" data-a="forget">Xóa phòng này</button></div></div>`:""}
+  <div class="rcard"><h3>Bạn là người chơi?</h3><p>Quét mã QR trên máy quản trò bằng camera điện thoại. Hoặc nhập mã phòng:</p>
+    <label for="rCode" class="vh">Mã phòng</label><input id="rCode" maxlength="5" placeholder="VD: K7Q2M" autocapitalize="characters" autocomplete="off">
+    <p class="err" id="rErr3"></p>
+    <button class="btn" data-a="joincode">Vào phòng</button></div>
+  <p class="hint center">Phòng chơi cần mạng Internet ổn định. Máy quản trò phải để mở trang suốt ván.</p>`);
+}
+
+async function gmCreate(){
+  const pw=$("#rPw").value;
+  if(pw.length<4){$("#rErr").textContent="Mật khẩu cần ít nhất 4 ký tự."; return}
+  GMS={code:rcode(),pw:await sha(pw),players:[],dealt:false,vote:null,round:0,news:[],ended:false,leftover:[]};
+  gmSave(); gmHost();
+}
+async function gmReopen(){
+  const saved=gmLoad(); if(!saved) return;
+  if(await sha($("#rPwOld").value)!==saved.pw){$("#rErr2").textContent="Sai mật khẩu."; return}
+  GMS=saved; gmHost();
+}
+
+/* ---------- GM: hosting ---------- */
+async function gmHost(){
+  $("#rTitle").textContent="🎙️ Quản trò · phòng "+GMS.code;
+  roomBody(`<div class="rcard"><p>⏳ Đang mở phòng…</p></div>`);
+  try{await roomLibs()}catch(e){return roomBody(`<div class="rcard"><h3>Không tải được thư viện kết nối</h3><p>Kiểm tra mạng Internet rồi thử lại.</p><button class="btn" data-a="home">Quay lại</button></div>`)}
+  if(RM.peer) try{RM.peer.destroy()}catch(e){}
+  RM.conns={}; RM.online=false; RM.netErr=null;
+  const peer=new Peer(peerId(GMS.code),peerCfg()); RM.peer=peer; RM.role="gm";
+  peer.on("open",()=>{RM.online=true; RM.netErr=null; gmRender()});
+  peer.on("connection",conn=>{
+    conn.on("data",d=>gmOnData(conn,d));
+    const drop=()=>{for(const [id,c] of Object.entries(RM.conns)) if(c===conn) delete RM.conns[id]; gmRender()};
+    conn.on("close",drop); conn.on("error",drop);
+  });
+  peer.on("disconnected",()=>{RM.online=false; gmRender(); setTimeout(()=>{try{if(!peer.destroyed) peer.reconnect()}catch(e){}},2500)});
+  peer.on("error",err=>{
+    if(err.type==="unavailable-id"){RM.online=false; RM.netErr="Mã phòng này đang mở trên một máy khác. Đóng máy kia rồi bấm Thử lại."}
+    else if(err.type!=="peer-unavailable") RM.netErr="Không kết nối được máy chủ phòng. Kiểm tra mạng Internet rồi thử lại.";
+    gmRender();
+  });
+  gmRender();
+}
+function gmOnData(conn,d){
+  if(!d || typeof d!=="object" || RM.role!=="gm") return;
+  if(d.t==="hello"){
+    const tk=String(d.tk||"").replace(/[^a-z0-9]/g,"").slice(0,24), name=cleanName(d.name);
+    let p=GMS.players.find(x=>x.id===tk);
+    if(!p){
+      if(GMS.dealt) return conn.send({t:"err",msg:"Ván đã bắt đầu. Nhờ quản trò hiện mã QR vào lại cho bạn."});
+      if(!name) return conn.send({t:"need-name"});
+      if(GMS.players.length>=20) return conn.send({t:"err",msg:"Phòng đã đủ 20 người."});
+      if(GMS.players.some(x=>x.name.toLowerCase()===name.toLowerCase())) return conn.send({t:"need-name",msg:`Tên "${name}" đã có người dùng, chọn tên khác nhé.`});
+      p={id:tk||rid(),name,role:null,alive:true,noVote:false,msgs:[]}; GMS.players.push(p); gmSave();
+    }
+    if(RM.conns[p.id] && RM.conns[p.id]!==conn) try{RM.conns[p.id].close()}catch(e){}
+    RM.conns[p.id]=conn; conn._pid=p.id;
+    pushTo(p); gmRender(); return;
+  }
+  const p=GMS.players.find(x=>x.id===conn._pid); if(!p || RM.conns[p.id]!==conn) return;
+  if(d.t==="vote"){
+    const v=GMS.vote; if(!v || !v.open || !p.alive || p.noVote) return;
+    const t=d.target==null?null:String(d.target);
+    if(t!==null && !GMS.players.some(x=>x.id===t && x.alive)) return;
+    if(t===null) delete v.votes[p.id]; else v.votes[p.id]=t;
+    gmSave(); pushAll(); gmRender();
+  }
+}
+function tally(){
+  const v=GMS.vote, c={}; if(!v) return c;
+  for(const [voter,t] of Object.entries(v.votes)){const vp=GMS.players.find(x=>x.id===voter); if(!vp||!vp.alive||vp.noVote) continue; c[t]=(c[t]||0)+(vp.role==="mayor"?2:1)}
+  for(const [t,n] of Object.entries(v.extra||{})) if(n) c[t]=(c[t]||0)+n;
+  return c;
+}
+function pushTo(p){
+  const c=RM.conns[p.id]; if(!c || !c.open) return;
+  const v=GMS.vote, r=p.role?ROLES[p.role]:null;
+  try{c.send({t:"state",code:GMS.code,
+    me:{id:p.id,name:p.name,seat:GMS.players.indexOf(p)+1,alive:p.alive,noVote:p.noVote,role:r?{e:r.e,n:r.n,d:r.d,f:FACTION[r.f]}:null},
+    msgs:p.msgs.slice(-30),news:GMS.news.slice(-20),dealt:GMS.dealt,
+    players:GMS.players.map(x=>({id:x.id,name:x.name,alive:x.alive})),
+    vote:v?{open:v.open,round:v.round,counts:tally(),my:v.votes[p.id]??null,result:v.result||null}:null,
+    ended:GMS.ended?GMS.players.map(x=>({name:x.name,role:x.role?ROLES[x.role].e+" "+ROLES[x.role].n:""})):null})}catch(e){}
+}
+const pushAll=()=>GMS.players.forEach(pushTo);
+const tell=(p,txt)=>{p.msgs.push({txt,at:Date.now()}); gmSave(); pushTo(p)};
+const announce=txt=>{GMS.news.push({txt,at:Date.now()}); gmSave(); pushAll()};
+
+function holders(role){return GMS.players.filter(p=>p.role===role)}
+function gmRender(){
+  if(!GMS || RM.role!=="gm" || $("#room").hidden) return;
+  const url=joinURL(GMS.code), online=Object.keys(RM.conns).length, v=GMS.vote, cnt=tally();
+  const st=RM.online?"🟢 Phòng đang mở":"⏳ Đang kết nối…";
+  let night="";
+  if(GMS.dealt){
+    const rows=[];
+    for(const [role,first] of NIGHT_ORDER){
+      if(role==="#wolves"){
+        const ws=GMS.players.filter(p=>p.role && (ROLES[p.role].f==="w"||p.role==="whiteWolf"||p.wolf));
+        if(ws.length) rows.push(`<li><b>🐺 Bầy Sói</b>${ws.map(p=>`<span class="${p.alive?"":"gone"}">${esc(p.name)}</span>`).join("")}</li>`);
+        continue;
+      }
+      const hs=GMS.players.filter(p=>p.role===role||p.orig===role); if(!hs.length) continue;
+      rows.push(`<li><b>${ROLES[role].e} ${esc(ROLES[role].n)}</b>${first?`<em>đêm đầu</em>`:""}${hs.map(p=>`<span class="${p.alive&&p.role===role?"":"gone"}">${esc(p.name)}${p.role!==role?" (đã đổi vai)":""}</span>`).join("")}</li>`);
+    }
+    const mg=holders("magician").some(p=>p.alive);
+    night=`<div class="rcard"><h3>🌙 Thứ tự gọi ban đêm</h3><p class="hint">Gạch ngang là người đã chết hoặc đã đổi vai: vẫn gọi giả để không lộ.</p><ol class="rorder">${rows.join("")}</ol>
+      ${mg?`<button class="btn small" data-a="magic">🃏 Bốc lá cho Nhà ảo thuật</button><span class="hint" id="rMagic">${esc(RM.magic||"")}</span>`:""}</div>`;
+  }
+  let vote="";
+  if(GMS.dealt){
+    const alive=GMS.players.filter(p=>p.alive);
+    if(!v || (!v.open && v.result)) vote=`<div class="rcard"><h3>🗳️ Bỏ phiếu</h3>${v&&v.result?`<p>Lần trước: ${esc(v.result)}</p>`:""}<button class="btn primary" data-a="vopen">Mở bỏ phiếu</button></div>`;
+    else {
+      const voters=alive.filter(p=>!p.noVote), done=voters.filter(p=>v.votes[p.id]).length;
+      const list=[...alive].sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0)).map(p=>{
+        const by=GMS.players.filter(x=>v.votes[x.id]===p.id).map(x=>esc(x.name)+(x.role==="mayor"?" ×2":""));
+        return `<li><span class="rn">${esc(p.name)}</span><b class="rcnt">${cnt[p.id]||0}</b><span class="rby">${by.join(", ")}${v.extra&&v.extra[p.id]?` ${v.extra[p.id]>0?"+":""}${v.extra[p.id]} thêm`:""}</span>
+          <span class="ra"><button data-a="xminus" data-p="${p.id}" aria-label="Bớt 1 phiếu">−</button><button data-a="xplus" data-p="${p.id}" aria-label="Thêm 1 phiếu">+</button>${!v.open?`<button data-a="hang" data-p="${p.id}">Treo cổ</button>`:""}</span></li>`}).join("");
+      vote=`<div class="rcard"><h3>🗳️ Bỏ phiếu lần ${v.round} ${v.open?"· đang mở":"· đã đóng"}</h3>
+        <p>${done}/${voters.length} người đã bỏ phiếu. Người chơi chỉ thấy số phiếu, không thấy ai bầu ai. Trưởng làng tự tính 2 phiếu. Dùng + / − cho Con quạ hoặc luật riêng.</p>
+        <ol class="rvote">${list}</ol>
+        <div class="rbtns">${v.open?`<button class="btn primary" data-a="vclose">Đóng phiếu</button>`:`<button class="btn" data-a="nohang">Không treo ai</button><button class="btn" data-a="vreopen">Mở lại phiếu</button>`}</div></div>`;
+    }
+  }
+  roomBody(`<div class="rhead"><div><span class="eyebrow">Mã phòng</span><div class="rcode">${GMS.code}</div></div><div class="rstat">${st}<br><small>${online}/${GMS.players.length} máy đang kết nối</small></div></div>
+    ${RM.netErr?`<div class="rcard warnc"><p>${esc(RM.netErr)}</p><button class="btn small" data-a="retry">Thử lại</button></div>`:""}
+    ${!GMS.dealt?`<div class="rcard rqr"><div class="qrbox">${qrSVG(url)}</div><div><b>Quét mã để vào phòng</b><p>Hoặc mở link:</p><p class="sel">${esc(url)}</p><button class="btn small" data-a="copy">Chép link</button></div></div>`:""}
+    <div class="rcard"><div class="rh"><h3>Người chơi (${GMS.players.length})</h3>
+      ${GMS.dealt?`<button class="btn small" data-a="annc">📢 Thông báo</button>`:`<button class="btn primary small" data-a="deck" ${GMS.players.length<5?"disabled":""}>Chọn bộ bài</button>`}</div>
+      ${!GMS.dealt?`<p class="hint">Thứ tự trong danh sách là thứ tự ngồi quanh bàn. Dùng ▲▼ để sắp lại. Cần ít nhất 5 người.</p>`:""}
+      <ol class="rplayers">${GMS.players.map((p,i)=>`<li class="${p.alive?"":"dead"}"><span class="dot ${RM.conns[p.id]?"on":""}" title="${RM.conns[p.id]?"Đang kết nối":"Mất kết nối"}"></span>
+        <span class="rn">${i+1}. ${esc(p.name)}</span><span class="rr">${p.role?esc(ROLES[p.role].e+" "+ROLES[p.role].n):""}${p.alive?"":" 👻"}${p.noVote?" 🚫":""}</span>
+        <span class="ra">${!GMS.dealt?`<button data-a="up" data-p="${p.id}" aria-label="Lên">▲</button><button data-a="down" data-p="${p.id}" aria-label="Xuống">▼</button><button data-a="kick" data-p="${p.id}" aria-label="Xóa ${esc(p.name)}">✕</button>`:`<button data-a="open" data-p="${p.id}">Thao tác</button>`}</span></li>`).join("")||`<li class="hint">Chưa có ai vào phòng.</li>`}</ol></div>
+    ${night}${vote}
+    <div class="rcard rbtns">${GMS.dealt?`${GMS.ended?"":`<button class="btn" data-a="end">Kết thúc ván, lật bài</button>`}<button class="btn" data-a="newgame">Ván mới cùng người chơi</button>`:""}<button class="btn" data-a="leave">Đóng phòng</button></div>`);
+}
+function roomDeal(){
+  const all=Object.entries(CFG).flatMap(([k,c])=>Array(c).fill(k));
+  const wolfCards=all.filter(r=>ROLES[r].f==="w"), need=GMS.players.length-wolfCards.length;
+  let others=shuffle(all.filter(r=>ROLES[r].f!=="w"));
+  if(others.length<need) others=others.concat(Array(need-others.length).fill("villager"));
+  const deck=shuffle(wolfCards.concat(others.slice(0,need)));
+  GMS.leftover=others.slice(need);
+  GMS.players.forEach((p,i)=>{p.role=deck[i]; p.orig=deck[i]; p.alive=true; p.noVote=false; p.msgs=[{txt:`🃏 Bạn nhận vai ${ROLES[deck[i]].e} ${ROLES[deck[i]].n}.`,at:Date.now()}]});
+  GMS.dealt=true; GMS.vote=null; GMS.round=0; GMS.news=[{txt:"🃏 Quản trò đã phát bài. Mở vai của bạn ra xem, đừng để ai nhìn thấy nhé!",at:Date.now()}]; GMS.ended=false; RM.magic="";
+  gmSave(); pushAll(); modal(null); gmRender();
+}
+function gmPlayerPanel(id){
+  const p=GMS.players.find(x=>x.id===id); if(!p) return;
+  const opts=[["w","Phe Sói"],["v","Phe Dân"],["s","Phe riêng"],["x","Phe biến đổi"]].map(([f,t])=>`<optgroup label="${t}">${GAME_ROLES.filter(k=>ROLES[k].f===f).map(k=>`<option value="${k}" ${k===p.role?"selected":""}>${ROLES[k].e} ${esc(ROLES[k].n)}</option>`).join("")}</optgroup>`).join("");
+  modal(`<h3>${esc(p.name)} <small>· ghế ${GMS.players.indexOf(p)+1}</small></h3>
+    <p>Vai hiện tại: <b>${esc(ROLES[p.role].e+" "+ROLES[p.role].n)}</b>${p.orig!==p.role?` (ban đầu: ${esc(ROLES[p.orig].n)})`:""}</p>
+    <label for="rRole">Đổi vai</label><div class="rinline"><select id="rRole">${opts}</select><button class="btn small" data-a="setrole" data-p="${p.id}">Đổi</button></div>
+    <p class="hint">Người chơi sẽ thấy vai mới ngay trên máy họ.</p>
+    <div class="rbtns"><button class="btn small" data-a="alive" data-p="${p.id}">${p.alive?"💀 Đánh dấu đã chết":"💚 Cho sống lại"}</button>
+      <button class="btn small" data-a="novote" data-p="${p.id}">${p.noVote?"✅ Cho bỏ phiếu lại":"🚫 Không cho bỏ phiếu"}</button></div>
+    <label for="rMsg">Gửi tin riêng cho ${esc(p.name)}</label>
+    <div class="rchips">${["🐺 Người đó là Sói","🙂 Người đó không phải Sói","🐺 Bạn đã hóa Sói","🧑‍🌾 Bạn đã thành Dân làng","😴 Đêm nay bạn bị khóa chức năng"].map(t=>`<button data-a="preset">${t}</button>`).join("")}</div>
+    <textarea id="rMsg" rows="3" maxlength="300" placeholder="VD: Lan là 🐺 Ma Sói"></textarea>
+    <div class="rbtns"><button class="btn primary small" data-a="sendmsg" data-p="${p.id}">Gửi tin</button></div>
+    <details><summary>📱 Mã QR vào lại cho ${esc(p.name)}</summary><div class="qrbox">${qrSVG(joinURL(GMS.code,p.id))}</div><p class="hint">Chỉ cho đúng người này quét. Mã này giúp họ vào lại phòng với đúng vai của mình.</p></details>
+    <div class="rbtns"><button class="btn" data-a="mclose">Đóng</button></div>`);
+}
+
+/* ---------- player ---------- */
+const PL={};
+function plStart(code,tk){
+  roomOpen(); modal(null); RM.role="player";
+  PL.code=code.toUpperCase(); PL.state=null;
+  const key="ms-room-tk-"+PL.code;
+  if(tk){PL.tk=tk; store.set(key,tk); PL.known=true}
+  else {PL.tk=store.get(key)||rid(); PL.known=!!store.get(key); store.set(key,PL.tk)}
+  PL.name=store.get("ms-room-name")||"";
+  $("#rTitle").textContent="📱 Phòng "+PL.code;
+  if(PL.known && (tk || PL.name)) plConnect(); else plNameScreen();
+}
+function plNameScreen(msg){
+  roomBody(`<div class="rcard"><h2>Vào phòng ${esc(PL.code)}</h2>
+    <label for="rName">Tên của bạn</label><input id="rName" maxlength="20" value="${esc(PL.name)}" placeholder="Tên mọi người hay gọi bạn" autocomplete="nickname">
+    <p class="err" id="rErrN">${esc(msg||"")}</p>
+    <button class="btn primary" data-a="pjoin">Vào phòng</button></div>`);
+}
+async function plConnect(){
+  roomBody(`<div class="rcard"><p>⏳ Đang vào phòng ${esc(PL.code)}…</p></div>`);
+  try{await roomLibs()}catch(e){return roomBody(`<div class="rcard"><h3>Không tải được thư viện kết nối</h3><p>Kiểm tra mạng Internet rồi tải lại trang.</p></div>`)}
+  if(!PL.peer || PL.peer.destroyed){
+    PL.peer=new Peer(undefined,peerCfg());
+    PL.peer.on("error",err=>{
+      if(err.type==="peer-unavailable") plStatus("Chưa tìm thấy phòng. Quản trò cần để mở trang. Đang thử lại…");
+      else plStatus("Mạng chập chờn, đang thử lại…");
+      plRetry();
+    });
+    PL.peer.on("disconnected",()=>setTimeout(()=>{try{if(!PL.peer.destroyed) PL.peer.reconnect()}catch(e){}},2000));
+    PL.peer.on("open",()=>plDial());
+  } else if(PL.peer.open) plDial();
+}
+function plDial(){
+  if(RM.role!=="player") return;
+  if(PL.conn) try{PL.conn.close()}catch(e){}
+  const conn=PL.peer.connect(peerId(PL.code),{reliable:true}); PL.conn=conn;
+  conn.on("open",()=>{PL.tries=0; conn.send({t:"hello",tk:PL.tk,name:PL.name})});
+  conn.on("data",d=>plOnData(d));
+  conn.on("close",()=>{if(PL.conn===conn){plStatus("Mất kết nối với quản trò, đang thử lại…"); plRetry()}});
+}
+function plRetry(){
+  clearTimeout(PL.timer);
+  PL.timer=setTimeout(()=>{if(RM.role==="player" && !$("#room").hidden){ if(PL.peer && PL.peer.open) plDial(); else plConnect(); }},3000);
+}
+function plStatus(t){const el=$("#rPlStat"); if(el) el.textContent=t; else roomBody(`<div class="rcard"><p id="rPlStat">${esc(t)}</p></div>`)}
+function plOnData(d){
+  if(!d || typeof d!=="object") return;
+  if(d.t==="need-name"){PL.known=false; return plNameScreen(d.msg)}
+  if(d.t==="err") return roomBody(`<div class="rcard"><h3>Chưa vào được phòng</h3><p>${esc(d.msg)}</p></div>`);
+  if(d.t==="state"){
+    const old=PL.state; PL.state=d; PL.known=true; PL.name=d.me.name; store.set("ms-room-name",d.me.name);
+    if(old && d.msgs.length>old.msgs.length) try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}
+    plRender();
+  }
+}
+function plRender(){
+  const s=PL.state; if(!s) return;
+  const me=s.me, v=s.vote, cnt=v?v.counts:{};
+  const canVote=v && v.open && me.alive && !me.noVote;
+  const nameOf=id=>{const x=s.players.find(p=>p.id===id); return x?x.name:"?"};
+  roomBody(`<div class="rhead"><div><span class="eyebrow">Bạn là</span><div class="rme">${esc(me.name)} <small>· ghế ${me.seat}</small></div></div><div class="rstat" id="rPlStat">🟢 Đã kết nối</div></div>
+    ${s.ended?`<div class="rcard"><h3>🏁 Ván đã kết thúc</h3><ol class="rplayers">${s.ended.map(x=>`<li><span class="rn">${esc(x.name)}</span><span class="rr">${esc(x.role)}</span></li>`).join("")}</ol></div>`:""}
+    <div class="rcard rrole">${me.role?`<button class="rolebtn ${PL.show?"open":""}" data-a="flip" aria-pressed="${!!PL.show}">
+        ${PL.show?`<span class="big">${esc(me.role.e)}</span><b>${esc(me.role.n)}</b><span class="tag">${esc(me.role.f)}</span><small>${esc(me.role.d)}</small><em>Chạm để úp bài</em>`:`<span class="big">🂠</span><b>Chạm để xem vai</b><em>Nhớ che màn hình nhé</em>`}</button>`
+      :`<p>⏳ Chờ quản trò phát bài…</p><p class="hint">Đã có ${s.players.length} người trong phòng.</p>`}
+      ${!me.alive?`<p class="deadnote">👻 Bạn đã chết. Hãy im lặng theo dõi ván nhé.</p>`:""}</div>
+    ${v?`<div class="rcard"><h3>🗳️ Bỏ phiếu lần ${v.round} ${v.open?"":"· đã đóng"}</h3>
+      ${canVote?`<p class="hint">Chạm vào người bạn muốn treo cổ. Bạn có thể đổi phiếu tới khi quản trò đóng phiếu.</p>`:v.open?`<p class="hint">${me.alive?"Bạn không được bỏ phiếu lần này.":"Người chết không bỏ phiếu."}</p>`:""}
+      <ol class="rvote plv">${s.players.filter(p=>p.alive).map(p=>`<li><button class="vbtn ${v.my===p.id?"mine":""}" data-a="pvote" data-p="${p.id}" ${canVote&&p.id!==me.id?"":"disabled"}><span class="rn">${esc(p.name)}${p.id===me.id?" (bạn)":""}</span><b class="rcnt">${cnt[p.id]||0}</b></button></li>`).join("")}</ol>
+      ${canVote&&v.my?`<div class="rbtns"><button class="btn small" data-a="pvote" data-p="">Rút phiếu</button></div>`:""}
+      ${v.result?`<p><b>${esc(v.result)}</b></p>`:""}</div>`:""}
+    ${s.msgs.length?`<div class="rcard"><h3>🔒 Tin riêng từ quản trò</h3><ul class="rmsgs">${[...s.msgs].reverse().map(m=>`<li>${esc(m.txt)}</li>`).join("")}</ul></div>`:""}
+    ${s.news.length?`<div class="rcard"><h3>📢 Thông báo</h3><ul class="rmsgs">${[...s.news].reverse().map(m=>`<li>${esc(m.txt)}</li>`).join("")}</ul></div>`:""}
+    <div class="rcard"><h3>Người trong phòng</h3><ol class="rplayers">${s.players.map((p,i)=>`<li class="${p.alive?"":"dead"}"><span class="rn">${i+1}. ${esc(p.name)}</span><span class="rr">${p.alive?"":"👻"}</span></li>`).join("")}</ol></div>
+    <div class="rcard rbtns"><button class="btn" data-a="pleave">Rời phòng</button></div>`);
+}
+
+/* ---------- clicks ---------- */
+$("#room").addEventListener("click",async e=>{
+  const b=e.target.closest("button"); if(!b || b.disabled) return;
+  const a=b.dataset.a, pid=b.dataset.p, p=GMS&&pid?GMS.players.find(x=>x.id===pid):null;
+  if(b.id==="rClose"){ if(RM.role==="gm" && GMS) gmRender(); return roomExit(); }
+  // deck picker inside the room
+  if(b.dataset.r || b.dataset.preset){
+    if(b.dataset.r){const k=b.dataset.r, c=Math.max(0,Math.min(MAXC[k]||1,(CFG[k]||0)+(+b.dataset.d))); if(c) CFG[k]=c; else delete CFG[k]}
+    else CFG = b.dataset.preset==="0" ? {} : {...SETS[b.dataset.preset]};
+    store.set("ms-cfg",JSON.stringify(CFG)); $("#rDeck").innerHTML=setupInner(); return;
+  }
+  if(b.id==="gAgain"){ if(!cfgError()) roomDeal(); return; }
+  switch(a){
+    case "home": return roomStart();
+    case "create": return gmCreate();
+    case "reopen": return gmReopen();
+    case "forget": store.del("ms-room-gm"); return roomStart();
+    case "joincode": {const c=$("#rCode").value.toUpperCase().replace(/[^A-Z0-9]/g,""); if(c.length!==5){$("#rErr3").textContent="Mã phòng gồm 5 ký tự."; return} location.hash="join="+c; return plStart(c,null)}
+    case "retry": return gmHost();
+    case "copy": try{await navigator.clipboard.writeText(joinURL(GMS.code)); b.textContent="Đã chép!"}catch(err){b.textContent="Hãy chép link ở trên"} return;
+    case "up": case "down": {const i=GMS.players.indexOf(p), j=a==="up"?i-1:i+1; if(i<0||j<0||j>=GMS.players.length) return; [GMS.players[i],GMS.players[j]]=[GMS.players[j],GMS.players[i]]; gmSave(); pushAll(); return gmRender()}
+    case "kick": GMS.players=GMS.players.filter(x=>x!==p); if(RM.conns[pid]){try{RM.conns[pid].send({t:"err",msg:"Quản trò đã xóa bạn khỏi phòng."});}catch(err){} delete RM.conns[pid]} gmSave(); pushAll(); return gmRender();
+    case "deck": MODE="room"; NP=GMS.players.length; return modal(`<h3>Chọn bộ bài cho ${NP} người</h3><p class="hint">Mọi lá phe Sói luôn được chia, các lá còn lại máy chọn ngẫu nhiên. Lá thừa để Nhà ảo thuật bốc.</p><div id="rDeck" class="setupbox">${setupInner()}</div><div class="rbtns"><button class="btn" data-a="mclose">Đóng</button></div>`);
+    case "mclose": return modal(null);
+    case "open": return gmPlayerPanel(pid);
+    case "setrole": {const r=$("#rRole").value; if(!ROLES[r]||r===p.role) return; p.role=r; tell(p,`🔄 Vai của bạn đã đổi thành ${ROLES[r].e} ${ROLES[r].n}.`); gmRender(); return gmPlayerPanel(pid)}
+    case "alive": p.alive=!p.alive; gmSave(); pushAll(); gmRender(); return gmPlayerPanel(pid);
+    case "novote": p.noVote=!p.noVote; gmSave(); pushAll(); gmRender(); return gmPlayerPanel(pid);
+    case "preset": {const t=$("#rMsg"); t.value=b.textContent; t.focus(); return}
+    case "sendmsg": {const t=$("#rMsg").value.trim().slice(0,300); if(!t) return; tell(p,t); $("#rMsg").value=""; b.textContent="Đã gửi ✓"; setTimeout(()=>{b.textContent="Gửi tin"},1500); return}
+    case "annc": return modal(`<h3>📢 Thông báo cho cả làng</h3><div class="rchips">${["☀️ Trời sáng rồi, đêm qua không ai chết.","☀️ Trời sáng rồi, đêm qua có người đã chết.","🌙 Trời tối rồi, cả làng nhắm mắt."].map(t=>`<button data-a="apreset">${t}</button>`).join("")}</div><label for="rAnn" class="vh">Nội dung</label><textarea id="rAnn" rows="3" maxlength="300" placeholder="VD: Đêm qua Lan đã chết."></textarea><div class="rbtns"><button class="btn primary" data-a="sendann">Gửi cho mọi người</button><button class="btn" data-a="mclose">Đóng</button></div>`);
+    case "apreset": $("#rAnn").value=b.textContent; return;
+    case "sendann": {const t=$("#rAnn").value.trim().slice(0,300); if(!t) return; announce(t); return modal(null)}
+    case "magic": {
+      const pool=[...new Set((GMS.leftover||[]).filter(r=>ROLES[r].f==="v"&&r!=="magician"))];
+      if(!pool.length) RM.magic="Không còn lá phe Dân thừa để bốc.";
+      else {const r=pick(pool); RM.magic=`Đêm nay bốc được: ${ROLES[r].e} ${ROLES[r].n}`; holders("magician").filter(x=>x.alive).forEach(x=>tell(x,`🃏 Đêm nay bạn bốc được lá ${ROLES[r].e} ${ROLES[r].n}.`))}
+      return gmRender();
+    }
+    case "vopen": GMS.vote={open:true,round:++GMS.round,votes:{},extra:{}}; gmSave(); pushAll(); return gmRender();
+    case "vclose": GMS.vote.open=false; gmSave(); pushAll(); return gmRender();
+    case "vreopen": GMS.vote.open=true; gmSave(); pushAll(); return gmRender();
+    case "xplus": case "xminus": GMS.vote.extra[pid]=(GMS.vote.extra[pid]||0)+(a==="xplus"?1:-1); gmSave(); pushAll(); return gmRender();
+    case "hang": {const n=tally()[pid]||0; p.alive=false; GMS.vote.result=`${p.name} bị treo cổ với ${n} phiếu.`; announce("⚖️ "+GMS.vote.result); return gmRender()}
+    case "nohang": GMS.vote.result="Không ai bị treo cổ."; announce("🍃 Hôm nay không ai bị treo cổ."); return gmRender();
+    case "end": GMS.ended=true; GMS.vote&&(GMS.vote.open=false); announce("🏁 Ván đã kết thúc. Lật bài!"); return gmRender();
+    case "newgame": GMS.players.forEach(x=>{x.role=null; x.orig=null; x.alive=true; x.noVote=false; x.msgs=[]}); GMS.dealt=false; GMS.vote=null; GMS.news=[]; GMS.ended=false; gmSave(); pushAll(); return gmRender();
+    case "leave": return roomExit(true);
+    case "pjoin": {const n=cleanName($("#rName").value); if(!n){$("#rErrN").textContent="Nhập tên của bạn nhé."; return} PL.name=n; store.set("ms-room-name",n); return plConnect()}
+    case "flip": PL.show=!PL.show; return plRender();
+    case "pvote": {if(PL.conn&&PL.conn.open) PL.conn.send({t:"vote",target:pid||null}); return}
+    case "pleave": return roomExit(true);
+  }
+});
+function roomExit(hard){
+  if(hard){
+    try{RM.peer&&RM.peer.destroy()}catch(e){} try{PL.peer&&PL.peer.destroy()}catch(e){}
+    RM.peer=null; PL.peer=null; RM.conns={}; RM.role=null; clearTimeout(PL.timer);
+    if(/join=/.test(location.hash)) history.replaceState(null,"",location.pathname);
+  }
+  roomClose();
+}
+/* a player arriving from the QR code */
+(function(){const m=location.hash.match(/join=([A-Za-z0-9]{5})(?:&tk=([a-z0-9]{6,24}))?/); if(m) plStart(m[1],m[2]||null)})();
+window.addEventListener("hashchange",()=>{const m=location.hash.match(/join=([A-Za-z0-9]{5})(?:&tk=([a-z0-9]{6,24}))?/); if(m && RM.role!=="player") plStart(m[1],m[2]||null)});
+</script>
+
+</html>

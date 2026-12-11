@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Game Của Sóc">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a0d18"/>
+      <stop offset="100%" stop-color="#110b0f"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff6b78"/>
+      <stop offset="100%" stop-color="#d62839"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="none" stroke="#472734" stroke-width="3"/>
+  <circle cx="66" cy="58" r="34" fill="url(#moon)"/>
+  <circle cx="80" cy="48" r="26" fill="#1b0c13"/>
+  <path d="M24 96 L42 74 L52 84 L64 66 L76 84 L90 72 L106 96 Z" fill="#f3e9de" opacity="0.92"/>
+  <circle cx="57" cy="84" r="3" fill="#e0313f"/>
+  <circle cx="71" cy="84" r="3" fill="#e0313f"/>
+</svg>

@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đêm Đấu Tố | Game Của Sóc</title>
+<meta name="theme-color" content="#110b0f">
+<meta name="description" content="Trò chơi suy luận xã hội 5–20 người kết hợp Ma Sói và Kịch Bản Sát: chơi chung một điện thoại hoặc quét mã QR, 4 bối cảnh cổ trang, hiện đại, kinh dị và trường nội trú.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Đêm Đấu Tố | Game Của Sóc">
+<meta property="og:description" content="Ma Sói gặp Kịch Bản Sát cho 5–20 người với 4 bối cảnh, bảng lời khai và biểu quyết xử.">
+<meta property="og:image" content="/og-image.svg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a night party game, hushed and tense, readable in dim light
+   IDEA a police case file passed hand to hand: dossier cards, red ink stamps, a statement ledger
+   PICTURE a moonlit scene for each setting (village shrine, palace, yacht in a storm, school) heading the setup
+   COLOUR one fixed night palette: plum-black ground, bone text, blood red for Ác, sea teal for Thiện
+   TYPE Playfair Display 900 for names and verdicts + Be Vietnam Pro for everything else
+   LAYOUT one column of play at most 860px; setup puts picture under title then controls; phone stacks the same */
+:root{color-scheme:dark;--bg:#110b0f;--sf:#1c1418;--sf2:#261a20;--ln:#3d2b33;--ink:#f3e9de;--mu:#bfae9f;--red:#e0313f;--red2:#7a1520;--tl:#4fb8a8;--tl2:#163d38}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.dsp{font-family:"Playfair Display",Georgia,serif;font-weight:900;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,6vw,52px);text-wrap:balance}
+h2{font-size:clamp(26px,4.4vw,36px);text-wrap:balance}
+h3{font-size:21px}
+h4{margin:16px 0 6px;font-size:15px}
+p{margin:.4em 0}
+.wrap{max-width:860px;margin:0 auto;padding:18px max(16px,4vw) 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(16px,4vw);border-bottom:1px solid var(--ln);background:#0b0709}
+.top b{font-family:"Playfair Display",serif;font-size:20px}
+.top span{color:var(--mu);font-size:14px}
+.top .btn{white-space:nowrap;flex:none;min-height:44px;padding:8px 14px}
+.hero{position:relative;height:clamp(200px,38vw,330px);border-radius:14px;overflow:hidden;margin:14px 0 18px;border:1px solid var(--ln)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .cap{position:absolute;left:16px;bottom:14px;right:16px;text-shadow:0 2px 10px #000}
+.hero .cap b{font-family:"Playfair Display",serif;font-size:clamp(22px,4vw,32px);display:block}
+.flk{animation:flk 2.6s infinite alternate}
+@keyframes flk{0%{opacity:.75}40%{opacity:1}70%{opacity:.82}100%{opacity:.95}}
+@media(prefers-reduced-motion:reduce){.flk{animation:none}}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:18px;margin:14px 0}
+.mu{color:var(--mu)}
+.sm{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{justify-content:space-between}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.btn{font:inherit;font-weight:700;min-height:48px;padding:10px 20px;border-radius:10px;border:1px solid var(--ln);background:var(--sf2);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--mu)}
+.btn:focus-visible,.pick:focus-visible,textarea:focus-visible,select:focus-visible,.sc:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:#c22533}
+.btn.big{width:100%;font-size:18px;min-height:56px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.scs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sc{font:inherit;text-align:left;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:0;cursor:pointer;overflow:hidden}
+.sc svg{display:block;width:100%;height:74px}
+.sc div{padding:8px 10px 10px}
+.sc b{display:block;font-size:15px}
+.sc small{color:var(--mu);font-size:13px}
+.sc[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+label.f{display:block;font-weight:700;margin:14px 0 6px}
+textarea,select{font:inherit;font-size:16px;width:100%;background:#0c080a;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:10px 12px}
+textarea{min-height:190px;resize:vertical}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.err{color:#ff8a8a;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:999px;background:var(--sf2);border:1px solid var(--ln);font-size:14px;white-space:nowrap}
+.chip.e{border-color:var(--red);color:#ffc9cd}
+.chip.g{border-color:var(--tl);color:#c4f3ea}
+.chip.dead{text-decoration:line-through;opacity:.55}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.pick{font:inherit;min-height:52px;padding:8px 10px;text-align:left;border-radius:10px;border:1px solid var(--ln);background:var(--sf2);color:var(--ink);cursor:pointer}
+.pick small{display:block;color:var(--mu);font-size:13px}
+.pick[aria-pressed=true]{background:var(--red2);border-color:var(--red)}
+.file{background:#efe4d3;color:#1d1416;border-radius:6px 14px 14px 14px;padding:20px;position:relative;margin:14px 0;box-shadow:0 10px 0 -4px #b9a68b}
+.file h2{color:#1d1416}
+.file .tag{font-size:14px;color:#5a4a44}
+.file p{margin:.5em 0}
+.stamp{display:inline-block;border:3px solid currentColor;padding:4px 12px;border-radius:6px;font-family:"Playfair Display",serif;font-weight:900;font-size:22px;transform:rotate(-3deg);margin:8px 0}
+.stamp.e{color:#b3121f}
+.stamp.g{color:#0f6b5f}
+.stamp.t{color:#6b2fa3}
+.chip.t{border-color:#b07cff;color:#e3d0ff}
+.mem{border-left:3px solid #8a7466;padding:2px 0 2px 12px;margin:10px 0}
+.mem b{display:block;font-size:14px;color:#5a4a44;font-weight:500}
+.secret{background:#1d1416;color:#f3e9de;border-radius:8px;padding:10px 12px;margin-top:10px}
+.cover{text-align:center;padding:36px 18px}
+.cover .who{font-family:"Playfair Display",serif;font-size:clamp(36px,8vw,60px);font-weight:900;margin:10px 0}
+.timer{margin:18px 0}
+.timer b{display:block;font-family:"Playfair Display",serif;font-size:clamp(56px,14vw,96px);line-height:1;font-variant-numeric:tabular-nums}
+.timer i{display:block;height:8px;border-radius:9px;background:var(--sf2);overflow:hidden;margin-top:10px}
+.timer i span{display:block;height:100%;background:var(--tl);transition:width .25s linear}
+.timer.low b{color:var(--red)}
+.timer.low i span{background:var(--red)}
+.speaker{font-family:"Playfair Display",serif;font-size:clamp(34px,7vw,52px);font-weight:900;line-height:1.05}
+.prompt{font-size:19px;border-left:4px solid var(--red);padding:6px 0 6px 12px;margin:12px 0}
+.clue{border:1px dashed var(--red);border-radius:12px;padding:12px 14px;margin:8px 0;background:#2a0f15}
+.clue em{display:block;font-style:normal;font-weight:700;color:#ffb3b9;margin-top:4px}
+.clue.old{border-color:var(--ln);background:transparent}
+.clue.old em{color:var(--ink)}
+.vote{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}
+.vote .n{font-size:26px;font-weight:700;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.vote .btn{min-height:44px;min-width:48px;padding:6px}
+.led{display:grid;gap:0}
+.lr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}
+.lr.dead{opacity:.55}
+.lr .who b{display:block}
+.lr .who span{font-size:13px;color:var(--mu)}
+.lr select{padding:8px;font-size:16px}
+.lr select.hit{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.lr select.no{color:var(--mu);text-decoration:line-through}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{color:var(--mu);font-weight:500}
+ol.rules{padding-left:1.2em;margin:6px 0}
+ol.rules li{margin:5px 0}
+.win{text-align:center;padding:28px 14px}
+.win .dsp{font-size:clamp(40px,9vw,68px)}
+@media(max-width:600px){.card,.file{padding:14px}.lr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lr .who{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<main class="wrap" id="app"><p>Đang mở hồ sơ…</p></main>
+<script>
+/* QR Code Generator for JavaScript. Copyright (c) 2009 Kazuhiko Arase. MIT license. */
+var qrcode=function(){var t=function(t,r){var e=t,n=c[r],o=null,i=0,a=null,u=[],f={},g=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=y(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),g=i-1;g>0;g-=2)for(6==g&&(g-=1);;){for(var c=0;c<2;c+=1)if(null==o[n][g-c]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,g-c)&&(l=!l),o[n][g-c]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},y=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,g=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,g),i[u]=new Array(f);for(var c=0;c<i[u].length;c+=1)i[u][c]=255&t.getBuffer()[c+e];e+=f;var l=B.getErrorCorrectPolynomial(g),h=C(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),c=0;c<a[u].length;c+=1){var s=c+h.getLength()-a[u].length;a[u][c]=s>=0?h.getAt(s):0}}var v=0;for(c=0;c<r.length;c+=1)v+=r[c].totalCount;var d=new Array(v),w=0;for(c=0;c<n;c+=1)for(u=0;u<r.length;u+=1)c<i[u].length&&(d[w]=i[u][c],w+=1);for(c=0;c<o;c+=1)for(u=0;u<r.length;u+=1)c<a[u].length&&(d[w]=a[u][c],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var c=0;for(i=0;i<r.length;i++)c+=r[i].dataCount;if(o.getLengthInBits()<=8*c)break}e=t}g(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){g(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,g,c=f.getModuleCount()*t+2*r,l="";for(g="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+c+'px" height="'+c+'px"',l+=' viewBox="0 0 '+c+" "+c+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+p([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+p(n.id)+'">'+p(n.text)+"</title>":"",l+=e.text?'<description id="'+p(e.id)+'">'+p(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+g);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=p(e),o+='"'),o+="/>"};var p=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,g=a-t,c={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<g&&u<=r&&r<g&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<g&&u<=r+1&&r+1<g&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=g?l[i]:c[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,g=a-r,c=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<g&&u<=e&&e<g&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?c:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,g=8,c={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,y=6,p=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case y:return function(t,r){return(t*r%2+t*r%3)%2==0};case p:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=C([1],0),e=0;e<t;e+=1)r=r.multiply(C([1,k.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case g:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case g:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case g:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var g=0;t.isDark(n,o)&&(g+=1),t.isDark(n+1,o)&&(g+=1),t.isDark(n,o+1)&&(g+=1),t.isDark(n+1,o+1)&&(g+=1),0!=g&&4!=g||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var c=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(c+=1);return e+=Math.abs(100*c/r/r-50)/5*10},o),k=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function C(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=k.gexp(k.glog(n.getAt(e))+k.glog(t.getAt(o)));return C(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=k.glog(n.getAt(0))-k.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=k.gexp(k.glog(t.getAt(o))+r);return C(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case c.L:return t[4*(r-1)+0];case c.M:return t[4*(r-1)+1];case c.Q:return t[4*(r-1)+2];case c.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],g=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(g,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=g,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,g,c,l=D(),h=(f=l,g=0,c=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;g+r>=8;)f.writeByte(255&(t<<g|c)),r-=8-g,t>>>=8-g,c=0,g=0;c|=t<<g,g+=r},flush:function(){g>0&&f.writeByte(c)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),g=0;g<f.length;g+=1)u.writeByte(f[g]);return u.flush(),"data:image/gif;base64,"+u};return t}();
+</script>
+<script>
+{
+/* Mỗi bối cảnh: nơi xảy ra án mạng KHÔNG nằm trong danh sách địa điểm, nên ai cũng có một nơi để ở "trước giờ án mạng".
+   Hung thủ rời địa điểm của mình đi gây án; manh mối là dấu vết hắn để lại trên đường đi và tại hiện trường. */
+const SC=[
+{id:'phu',name:'Huyết yến Phủ Thượng thư',genre:'Cổ trang',scene:'phu',
+hour:'canh ba, ngay trước khi Thượng thư bị hạ độc',hs:'trong canh ba',
+intro:'Mừng thọ sáu mươi của Thượng thư Tần Hoài, phủ đệ mở yến suốt đêm. Gần canh tư, thị nữ mang trà vào thư phòng thì thấy Thượng thư gục trên bàn, chén rượu còn vương mùi hạnh nhân đắng. Cổng phủ đóng then từ canh hai, không ai ra vào được. Kẻ hạ độc vẫn đang ngồi giữa các vị khách.',
+R:{killer:'Thích Khách',acc:'Nội Gián',det:'Mật Thám Hình Bộ',guard:'Ám Vệ',med:'Người Có Tai Mắt',civ:'Người Vô Can'},T:{evil:'Phe Thích Khách',good:'Phe Triều Đình'},
+F:{killer:'Bạn là thích khách được cài vào phủ từ lâu. Chính tay bạn đã bỏ độc vào chén rượu của Thượng thư.',acc:'Bạn là nội gián, đã dọn đường cho thích khách vào thư phòng và đứng canh lúc ra tay.',det:'Hình bộ bí mật cài bạn vào phủ để điều tra Thượng thư từ trước. Giờ bạn phải tìm ra kẻ giết ông.',guard:'Bạn là ám vệ triều đình phái đến bảo vệ khách quý, thân thủ hơn người, không ai biết.',med:'Gia nhân trong phủ đều nợ bạn ân tình. Đêm qua ai thật sự ở đâu, chỉ cần hỏi là họ kể.',civ:'Ngoài thân phận ai cũng biết, bạn không giấu thêm thân phận nào. Nhưng cái chết của Thượng thư có thể kéo cả bạn xuống.'},
+loc:['Sảnh yến tiệc','Hậu hoa viên','Nhà bếp','Lầu Vọng Nguyệt','Hành lang Tây'],
+locClue:'Thị vệ tuần đêm khai: gần canh tư, có một bóng người từ {L} lẻn ra, đi về hướng thư phòng.',
+item:[['Quạt giấy','Dưới gầm bàn thư phòng có một nan quạt giấy gãy, vết gãy còn mới.'],['Trâm ngọc','Trên nền gạch thư phòng có một hạt ngọc bích nhỏ, rơi ra từ đầu một cây trâm.'],['Bầu rượu','Mùi rượu Nữ Nhi Hồng loang trên bậu cửa, như ai đó làm sánh ra từ bầu rượu đeo bên hông.'],['Lệnh bài','Trên vệt sáp nến nhỏ xuống bàn còn in hằn hoa văn của một tấm lệnh bài.'],['Hộp phấn son','Tay áo Thượng thư dính chút phấn hồng, loại phấn chỉ có trong hộp son của các tiểu thư.']],
+death:'Bình minh, gia nhân thét lên: {v} nằm chết ở {L}, một mũi châm bạc cắm sau gáy.',
+saved:'Đêm qua có bóng đen lướt trên mái ngói, rồi một bóng người khác chặn lại. Tiếng binh khí vang lên rồi im bặt. Không ai chết.',
+motive:['Thích khách được một vị vương gia thuê để diệt khẩu: Thượng thư đang giữ danh sách những kẻ mưu phản.','Mười năm trước, Thượng thư vu oan khiến cả nhà hung thủ bị chém đầu. Đây là món nợ máu.','Hung thủ cần lấy tấm binh phù Thượng thư cất trong thư phòng, và ông đã bắt gặp.'],
+ch:[
+['Tần Uyển Nhi','Tiểu thư phủ Thượng thư','Con gái út, được cha cưng nhất, sắp bị gả cho con trai Tể tướng.','Bạn đã hẹn bỏ trốn với một thư sinh nghèo ngay đêm nay. Tay nải vẫn giấu dưới gầm giường.'],
+['Tần Tử Kỳ','Trưởng tử','Con trai cả, nổi tiếng ăn chơi, tháng trước bị cha mắng trước mặt bá quan.','Bạn nợ sòng bạc Kim Long ba nghìn lạng. Cha chết thì bạn mới có phần gia sản để trả.'],
+['Mạnh phu nhân','Chính thất','Vợ cả của Thượng thư, người quán xuyến mọi việc trong phủ.','Bạn biết Thượng thư vừa viết lại di chúc, để phần lớn gia sản cho con của thiếp.'],
+['Hà Ngọc Tú','Thiếp thứ ba','Người thiếp trẻ nhất, đang mang thai ba tháng.','Đứa con trong bụng bạn không phải của Thượng thư, và hình như ông đã bắt đầu nghi ngờ.'],
+['Lục Trường Phong','Phó tướng cấm quân','Thuộc hạ cũ của Thượng thư, nhờ ông tiến cử mới có chức hôm nay.','Thượng thư nắm bằng chứng bạn từng bán tin quân cơ cho giặc phương Bắc.'],
+['Phùng Văn Lễ','Tri huyện sở tại','Quan huyện đến mừng thọ, mang lễ vật nặng nhất yến tiệc.','Thượng thư đã viết sớ hạch tội tham ô của bạn. Ba ngày nữa tờ sớ sẽ đến tay Hoàng thượng.'],
+['Viên thái y','Ngự y trong cung','Mỗi tuần đến bắt mạch cho Thượng thư một lần.','Bạn biết Thượng thư mắc bệnh nan y, sống không quá ba tháng, nhưng ông bắt bạn thề giữ kín.'],
+['Trương quản gia','Quản gia phủ','Hầu hạ nhà họ Tần đã hơn hai mươi năm.','Bạn bớt xén bạc kho suốt năm năm. Hôm qua Thượng thư vừa sai người kiểm lại sổ.'],
+['Lam Hương','Thị nữ thân cận','Người hầu trà cho Thượng thư mỗi tối.','Chiều nay bạn lén lấy một phong thư trong thư phòng, định bán cho một người lạ trả mười lạng bạc.'],
+['Hồng Liên','Ca kỹ lầu Túy Hoa','Được mời đến đàn hát góp vui trong yến tiệc.','Bạn là tai mắt của Tĩnh vương, được giao nghe ngóng mọi chuyện trong phủ.'],
+['Diệp Thanh','Thư sinh ứng thí','Học trò nghèo được Thượng thư nhận làm môn khách.','Bạn chính là người tiểu thư Uyển Nhi định cùng bỏ trốn. Bạn còn mua đề thi Hội từ người trong phủ.'],
+['Âu Dương Liệt','Thương nhân muối','Phú hộ Giang Nam, đang xin giấy phép buôn muối.','Bạn mang năm trăm lạng vàng đến biếu, bị Thượng thư ném trả ngay trước mặt khách.'],
+['Đoạn Vân','Kiếm khách giang hồ','Được Trưởng tử dẫn vào phủ, nói là bạn cũ.','Có người trả tiền để bạn vào phủ đêm nay, nhưng lệnh cụ thể vẫn chưa tới.'],
+['Tô Mặc','Hoạ sư','Được mời vẽ bức Bách Thọ Đồ mừng thọ.','Tuần trước bạn vẽ sơ đồ phủ cho một người bịt mặt, đổi lấy hai mươi lạng bạc.'],
+['Ngụy lão','Đầu bếp','Nấu bếp cho nhà họ Tần từ thời Thượng thư còn là tri phủ.','Chiều nay có người dúi cho bạn gói bột trắng, bảo bỏ vào canh. Bạn đã đổ đi nhưng không dám nói với ai.'],
+['Tiểu Hoàn','Tỳ nữ nhà bếp','Cô bé mười lăm tuổi, nhanh nhảu, hay hóng chuyện.','Bạn nghe Phu nhân cãi nhau với một người đàn ông sau hòn non bộ, nhưng không nhìn rõ mặt người đó.'],
+['Đường Tam Nương','Chủ tửu lâu Hồng Phúc','Lo rượu cho yến tiệc đêm nay.','Trong xe chở rượu của bạn đang giấu một kẻ bị truy nã.'],
+['Lý đạo sĩ','Đạo sĩ xem tướng','Được mời đến xem ngày và trừ tà cho phủ.','Hôm trước bạn "phán" phủ sẽ có tang trong ba ngày, vì có người trả tiền bảo bạn nói thế.'],
+['Mộ Dung Hiên','Công tử phương Bắc','Khách quý mang thư giới thiệu của một vị Hầu gia.','Thư giới thiệu là giả. Cha bạn là vị quan bị Thượng thư hạch tội đến chết.'],
+['Cố Thiết','Thị vệ gác cổng sau','Canh cổng sau của phủ.','Lúc chạng vạng, bạn nhận tiền và mở cổng cho một người đội nón lá vào phủ mà không hỏi tên.']]},
+{id:'tau',name:'Du thuyền Bạch Dương',genre:'Hiện đại',scene:'tau',
+hour:'khoảng 23:00 đến 23:40, ngay trước khi chủ tịch bị giết',hs:'trong khoảng 23:00–23:40',
+intro:'Tiệc ra mắt bộ sưu tập mới của tập đoàn Bạch Dương diễn ra trên du thuyền giữa vịnh. Gần nửa đêm, bão ập đến, sóng điện thoại mất hẳn. Lúc 23:50, cô thư ký phát hiện chủ tịch Lâm Gia Bảo chết trong cabin VIP, két sắt mở toang. Bão chưa tan thì tàu chưa thể cập bến, và kẻ giết người vẫn đang ở trên tàu.',
+R:{killer:'Sát Nhân',acc:'Kẻ Đồng Loã',det:'Cảnh Sát Chìm',guard:'Vệ Sĩ Ngầm',med:'Người Giữ Camera',civ:'Người Vô Can'},T:{evil:'Phe Sát Nhân',good:'Phe Khách Mời'},
+F:{killer:'Bạn lên tàu chỉ vì một mục đích, và bạn đã hoàn thành nó trong cabin VIP.',acc:'Bạn giúp sát nhân lên tầng VIP bằng một thẻ nhân viên lấy trộm, rồi đứng canh hành lang.',det:'Bạn là cảnh sát chìm đang điều tra tập đoàn Bạch Dương. Không ai trên tàu biết thân phận thật của bạn.',guard:'Ban tổ chức bí mật thuê bạn bảo vệ người trên tàu. Mỗi đêm bạn chỉ canh được một cửa cabin.',med:'Bạn lén sao chép được bản lưu camera các tầng dưới trước khi hệ thống bị tắt.',civ:'Ngoài thân phận ai cũng biết, bạn không giấu thêm thân phận nào. Giờ bạn đang kẹt giữa biển cùng một kẻ giết người.'},
+loc:['Sảnh tiệc','Quầy bar','Boong mũi tàu','Phòng máy','Bể bơi'],
+locClue:'Nhật ký thẻ từ ghi lại: lúc 23:38, một thẻ nhân viên bị đánh cắp được quẹt ở cửa thang máy cạnh {L} để lên tầng VIP.',
+item:[['Ly vang đỏ','Trên bàn cabin VIP có một vòng nước còn ướt, in đúng đế của loại ly vang phục vụ tối nay.'],['Găng tay da','Tay nắm cửa két sạch bong không một dấu vân tay, chỉ có vệt xước của đường may găng da.'],['Máy ảnh','Thuỷ thủ trên boong thấy đèn flash loé lên hai lần trong cabin VIP lúc 23:41.'],['Bật lửa Zippo','Trong gạt tàn cabin có một đầu thuốc còn ấm, phảng phất mùi xăng của bật lửa Zippo.'],['Ô dù đen','Thảm hành lang dẫn vào cabin có một vệt nước dài, nhỏ giọt như từ đầu một chiếc ô.']],
+death:'Sáng nay thuỷ thủ phát hiện {v} bất động ở {L}, chiếc điện thoại vỡ nát bên cạnh.',
+saved:'Đêm qua có người đứng rất lâu trước cửa một cabin, rồi bỏ đi khi nghe tiếng bước chân. Không ai chết.',
+motive:['Hung thủ từng bị chủ tịch dồn đến phá sản, và lên tàu chỉ để trả thù.','Trong két là bản di chúc mới. Hung thủ cần nó biến mất trước khi tàu cập bến.','Chủ tịch vừa phát hiện đường dây rửa tiền trong tập đoàn, và hung thủ là người đứng sau.'],
+ch:[
+['Lâm Ngọc Hân','Con gái chủ tịch','Phó tổng giám đốc, người được kỳ vọng sẽ kế nghiệp.','Bố bạn doạ cắt quyền thừa kế nếu bạn không chia tay người yêu, anh tài xế riêng của gia đình.'],
+['Lâm Gia Phúc','Con trai út','Vừa du học về, chưa giữ chức vụ gì trong tập đoàn.','Bạn lỗ hai mươi tỷ tiền coin, toàn là tiền mượn danh nghĩa công ty.'],
+['Lưu Diễm','Vợ cũ chủ tịch','Ly hôn đã năm năm, bất ngờ có mặt trên tàu.','Bạn nhận được tấm thiệp mời không ký tên, kèm dòng chữ: "Đến mà lấy lại những gì của chị".'],
+['Trịnh Quốc Việt','Giám đốc tài chính','Cánh tay phải của chủ tịch suốt mười năm.','Bạn làm giả báo cáo tài chính quý trước. Chủ tịch hẹn gặp riêng bạn vào sáng mai.'],
+['Hà Phương Thảo','Thư ký riêng','Người duy nhất được vào cabin VIP không cần gõ cửa.','Bạn biết mật mã két sắt, và bạn đang mang thai con của chủ tịch.'],
+['Tống Bảo Long','Đối tác Singapore','Đến để chốt thương vụ sáp nhập.','Bạn đã hứa với cổ đông rằng thương vụ sẽ xong trong tuần này, bằng mọi giá.'],
+['Robert Trần','Luật sư gia đình','Giữ mọi giấy tờ quan trọng của nhà họ Lâm.','Chiều nay chủ tịch ký di chúc mới. Bạn chưa kịp công chứng và đang giữ nó trong cặp.'],
+['Đặng Minh Khang','Thuyền trưởng','Lái tàu cho chủ tịch đã tám năm.','Dưới khoang có ba thùng hàng lậu bạn nhận chở giùm người khác.'],
+['Mai Anh','Kỹ sư phòng máy','Phụ trách điện, camera và hệ thống thẻ từ của tàu.','Lúc 23 giờ, có người nhắn tin trả 50 triệu để bạn tắt camera tầng VIP 20 phút. Bạn đã làm.'],
+['Quách Khải','Vệ sĩ riêng của chủ tịch','Cựu đặc công, lúc nào cũng kè kè bên chủ tịch.','Đêm nay bạn bỏ vị trí gần một tiếng vì có hẹn riêng với một vị khách.'],
+['Phan Tuấn','Bartender','Pha chế cho cả bữa tiệc.','Một vị khách đeo khẩu trang nhờ bạn đổ một lọ nhỏ vào ly whisky của chủ tịch. Bạn từ chối nhưng vẫn giữ cái lọ.'],
+['Kelly Nguyễn','KOL nổi tiếng','Được mời để quảng bá buổi ra mắt.','Bạn lén livestream cho một trang tin lá cải, có cả đoạn chủ tịch to tiếng với ai đó.'],
+['Võ Thanh Tâm','Nhà báo kinh tế','Được mời lên tàu để phỏng vấn chủ tịch.','Thật ra bạn đang điều tra đường dây rửa tiền của tập đoàn, và chủ tịch đã biết.'],
+['Chu Mỹ Linh','Ca sĩ','Biểu diễn trong buổi tiệc.','Có người trả gấp ba cát-xê để bạn giữ chân chủ tịch ở sảnh đến nửa đêm, nhưng ông bỏ về sớm.'],
+['Lê Đức Trí','Nhà sáng lập startup','Công ty của anh vừa bị Bạch Dương thâu tóm.','Chủ tịch gài điều khoản trong hợp đồng khiến bạn mất trắng công ty mình gây dựng.'],
+['Hoàng Yến','Bác sĩ riêng','Theo dõi sức khoẻ cho chủ tịch.','Bạn kê thuốc ngủ liều cao cho chủ tịch dù biết ông có bệnh tim.'],
+['Thái Hồng Nhung','Nhà thiết kế','Tác giả bộ sưu tập ra mắt tối nay.','Một nửa bộ sưu tập là bạn sao chép của học trò cũ, và chủ tịch biết chuyện.'],
+['Tạ Quang','Bạn cố tri','Bạn học cũ, cùng chủ tịch lập nghiệp từ hai bàn tay trắng.','Ba mươi năm trước, bạn và chủ tịch gây tai nạn chết người rồi bỏ trốn.'],
+['Bùi Thu','Nhân viên buồng phòng','Dọn dẹp các cabin trên tàu.','Tối nay bạn lấy trộm một chiếc đồng hồ trong cabin khách, giờ không dám trả lại.'],
+['Sơn Bảo','Chuyên gia IT','Được thuê bảo trì hệ thống mạng của tàu.','Bạn cài phần mềm nghe lén vào điện thoại chủ tịch theo đơn đặt hàng của một người chưa từng gặp mặt.']]},
+{id:'lang',name:'Làng Hoài Âm',genre:'Kinh dị dân gian',scene:'lang',
+hour:'lúc lễ cúng cô hồn, ngay trước nửa đêm',hs:'ngay trước nửa đêm',
+intro:'Đêm rằm tháng Bảy, cả làng Hoài Âm tụ về đình cúng cô hồn. Gần nửa đêm, ông Từ giữ đình bỗng biến mất. Sáng ra, người ta vớt được ông dưới giếng cổ sau đình, cổ hằn vết bóp tím bầm, mắt vẫn mở trừng trừng. Các cụ bảo thứ theo lễ cúng vào làng đang mượn thân xác một người trong số các người, và nó sẽ chưa dừng lại.',
+R:{killer:'Kẻ Bị Quỷ Nhập',acc:'Kẻ Mở Đường',det:'Người Có Âm Dương Nhãn',guard:'Người Giữ Bùa',med:'Người Đọc Dấu Chân',civ:'Người Làng'},T:{evil:'Phe Quỷ',good:'Phe Người'},
+F:{killer:'Thứ theo lễ cúng vào làng đang trú trong thân xác bạn. Chính đôi tay bạn đã dìm ông Từ xuống giếng.',acc:'Bạn cố ý làm sai lễ cúng để mở đường cho nó vào làng. Đêm qua bạn đứng canh ở gần giếng cổ.',det:'Từ nhỏ bạn đã nhìn thấy những thứ người khác không thấy. Trên người bị quỷ ám luôn có một luồng khí đen.',guard:'Bà nội để lại cho bạn một xấp bùa trấn trạch. Mỗi đêm bạn chỉ kịp dán cho một nhà.',med:'Bạn lớn lên trong rừng, nhìn dấu chân trên bùn là biết người ta đã đi đâu.',civ:'Bạn không có phép thuật hay bùa chú gì, chỉ muốn sống sót qua những đêm này.'},
+loc:['Sân đình','Bến đò','Rừng tre','Bãi tha ma','Quán nước đầu làng'],
+locClue:'Thằng bé chăn trâu kể: ngay trước nửa đêm, nó thấy một bóng người từ {L} lặng lẽ đi về phía giếng cổ.',
+item:[['Nén nhang','Trên miệng giếng có tàn nhang mới rơi, dù lễ cúng ở sân đình cách đó cả trăm bước.'],['Dao rựa','Thành giếng có một vết chém mới, sâu và gọn như lưỡi rựa.'],['Lá bùa vàng','Dưới đáy gầu nước có một mẩu bùa vàng cháy dở.'],['Đèn lồng giấy','Bên giếng vương mấy mảnh giấy đỏ cháy sém, rách ra từ một chiếc đèn lồng.'],['Chuỗi tràng hạt','Trong kẽ đá thành giếng kẹt một hạt tràng hạt bằng gỗ, dây đã đứt.']],
+death:'Gà gáy canh năm, người ta thấy {v} nằm bất động ở {L}, quanh người rải đầy vàng mã.',
+saved:'Suốt canh ba có tiếng gõ cửa từng nhà, nhưng lá bùa dán trên cửa đã giữ chân nó. Đêm qua không ai chết.',
+motive:['Hai mươi năm trước, chính ông Từ đã ôm một đứa trẻ sơ sinh thả xuống giếng cổ. Oan hồn ấy về đòi nợ, mượn tay người sống.','Lễ cúng bị làm sai từ đầu: kẻ mở đường muốn trả thù cả làng, và ông Từ là người đầu tiên phát hiện.','Ác linh chọn thân xác này để trả một lời thề độc năm xưa mà ông Từ là người chứng giám.'],
+ch:[
+['Lý Thị Mận','Bà bán nước đầu đình','Biết mọi chuyện trong làng, miệng không giữ nổi bí mật.','Bạn cho vay nặng lãi khắp làng. Ông Từ doạ sẽ trình chuyện này lên lý trưởng.'],
+['Trần Văn Khoái','Lý trưởng','Người đứng đầu làng, chủ trì lễ cúng đêm qua.','Bạn ăn bớt tiền tu sửa đình, và ông Từ đang giữ cuốn sổ chi tiêu thật.'],
+['Đào Thị Liễu','Cô đồng','Người hầu đồng trong lễ cúng.','Bạn chưa bao giờ thật sự lên đồng. Nhưng đêm qua, giữa buổi hầu, bạn thấy một gương mặt lạ hiện trong gương.'],
+['Phạm Văn Cửu','Phu đào huyệt','Sống một mình trong túp lều cạnh bãi tha ma.','Tuần trước bạn đào trộm mộ một nhà giàu để lấy vòng bạc, và ông Từ đã nhìn thấy.'],
+['Ngô Thị Hến','Người lái đò','Chở khách qua sông đã ba mươi năm.','Chiều qua bạn chở một người trùm khăn kín mặt vào làng, được trả tiền để không kể với ai.'],
+['Bùi Văn Thìn','Thợ rèn','Lực lưỡng, ít nói, rèn dao cho cả làng.','Tuần trước, lúc say, bạn buột miệng doạ giết ông Từ vì tranh chấp mảnh vườn giáp ranh.'],
+['Hoàng Thị Nụ','Con dâu nhà phú hộ','Mới về làm dâu được một năm.','Bạn đang tư tình với một người đàn ông trong làng, và ông Từ từng bắt gặp hai người sau đình.'],
+['Đỗ Văn Lành','Thầy đồ','Dạy chữ cho trẻ con trong làng.','Bạn đã viết đơn nặc danh tố ông Từ chiếm ruộng đình, gửi lên huyện.'],
+['Vũ Thị Gấm','Bà mụ','Đỡ đẻ cho nửa làng này.','Hai mươi năm trước, bạn thấy ông Từ ôm một đứa trẻ sơ sinh đi về phía giếng cổ. Bạn đã im lặng từ đó.'],
+['Mạc Văn Tũn','Mõ làng','Đi rao tin khắp làng.','Tối hôm kia bạn nghe ông Từ nói với ai đó: "Nó về rồi". Bạn không thấy mặt người kia.'],
+['Lương Thị Sen','Con gái ông Từ','Đứa con duy nhất của ông Từ.','Cha ép bạn lấy con phú hộ. Trong lúc cãi nhau, bạn đã hét lên: "Thà ông chết đi cho rồi".'],
+['Kiều Văn Báo','Thợ săn','Thông thuộc rừng núi quanh làng.','Bạn săn trộm trong rừng cấm. Tuần này bạn thấy những dấu chân người in ngược ở bìa rừng.'],
+['Tạ Thị Rơm','Người làm thuê','Mồ côi, làm thuê cho nhà phú hộ.','Bạn lấy trộm xôi gà trên mâm cúng mang về cho em, và ông Từ đã bắt quả tang.'],
+['Đinh Văn Phúc','Phú hộ','Giàu nhất làng, muốn mua khu đất đình.','Bạn đưa tiền để ông Từ ký giấy nhượng đất, nhưng ông trả lại và còn doạ tố bạn.'],
+['Âu Thị Lụa','Thợ dệt','Khéo tay nhất làng.','Có người đặt bạn may một bộ áo trắng dài chấm gót, trả gấp đôi và dặn không được hỏi.'],
+['Cao Văn Sấm','Tuần đinh','Lo canh đêm cho làng.','Đêm qua bạn uống rượu với tốp tuần rồi ngủ quên, bỏ trống điếm canh.'],
+['Mai Thị Trà','Người hái thuốc','Biết mọi loại cây cỏ trong rừng.','Tuần trước bạn bán một gói lá ngón cho người nói là mua về "trị chuột".'],
+['Hà Văn Đậu','Chú tiểu','Tu ở chùa làng, theo sư thầy tụng kinh trong lễ.','Bạn hay trốn chùa đi chơi đêm, và từng nghe tiếng trẻ con khóc dưới giếng cổ.'],
+['Nghiêm Thị Duyên','Goá phụ','Chồng mất đã ba năm.','Chồng bạn chết đuối ở giếng cổ. Người làng bảo là tai nạn, nhưng bạn chưa bao giờ tin.'],
+['Lò Văn Pao','Người lạ từ mạn ngược','Đến làng ba hôm trước, xin ngủ nhờ ở đình.','Bạn đến để tìm kẻ đã hại cha mình hai mươi năm trước. Trước khi mất, cha bạn từng nhắc tên ông Từ.']]},
+{id:'truong',name:'Trường nội trú Thanh Tâm',genre:'Kinh dị học đường',scene:'truong',
+hour:'khoảng 23:00 đến 23:45, ngay trước khi thầy Quách ngã',hs:'trong khoảng 23:00–23:45',
+intro:'Đêm bão, trường nội trú Thanh Tâm mất điện toàn bộ. Lúc 23:50, bác bảo vệ tìm thấy thầy giám thị Quách Minh nằm bất động dưới chân cầu thang sân thượng, chiếc đồng hồ đeo tay vỡ, kim dừng ở 23:47. Cổng trường khoá chặt, cây đổ chắn đường. Học sinh xì xào về lời nguyền "cô gái tầng bốn", nhưng vết bầm trên vai thầy là do bàn tay người.',
+R:{killer:'Kẻ Mang Mặt Nạ',acc:'Kẻ Che Giấu',det:'Người Nhận Tin Nặc Danh',guard:'Người Giữ Chìa Khoá',med:'Người Giữ Sổ Trực',civ:'Người Vô Can'},T:{evil:'Phe Mặt Nạ',good:'Phe Học Đường'},
+F:{killer:'Chính bạn đã đẩy thầy Quách từ đầu cầu thang. Bạn sẽ không để ai lôi mình ra ánh sáng.',acc:'Bạn biết ai đã ra tay. Đêm đó bạn đứng canh ở đầu hành lang, và bạn sẽ che giấu đến cùng.',det:'Mỗi đêm, có người lặng lẽ nhét một mẩu giấy dưới cửa phòng bạn, nói về một người trong trường.',guard:'Bạn giữ chùm chìa khoá dự phòng. Mỗi đêm bạn có thể khoá chặt cửa phòng của một người.',med:'Bạn giữ cuốn sổ trực đêm, ghi lại ai đã thật sự ở đâu tối hôm đó.',civ:'Bạn chỉ muốn thoát khỏi ngôi trường này mà còn sống.'},
+loc:['Thư viện','Phòng thí nghiệm','Ký túc xá','Phòng nhạc','Nhà ăn'],
+locClue:'Bác bảo vệ kể: khoảng 23:40, bác thấy một bóng người từ {L} đi ra, men theo hành lang về phía cầu thang sân thượng.',
+item:[['Đèn pin','Từ cổng, bác bảo vệ thấy một vệt đèn pin lia trên sân thượng lúc 23:45.'],['Chùm chìa khoá','Cửa sân thượng vốn khoá, nhưng đã được mở bằng chìa chứ không bị phá.'],['Máy ảnh phim','Dưới chân cầu thang có một vỏ cuộn phim còn mới.'],['Bật lửa','Thùng rác đầu cầu thang còn mùi khét, ai đó vừa đốt một xấp giấy.'],['Áo mưa','Dọc cầu thang có vệt nước nhỏ giọt, như từ một chiếc áo mưa còn ướt.']],
+death:'Sáng nay {v} được tìm thấy ở {L} và không bao giờ tỉnh lại. Trên bảng đen gần đó có dòng chữ: "CÒN NỮA".',
+saved:'Đêm qua có người lay cửa một phòng ký túc rất lâu, nhưng ổ khoá đã giữ chặt. Không ai chết.',
+motive:['Thầy Quách biết ai đã đẩy "cô gái tầng bốn" xuống năm năm trước. Kẻ đó vẫn ở trong trường.','Hung thủ bị thầy Quách nắm thóp suốt một năm và không chịu đựng nổi nữa.','Cuốn sổ đen của thầy Quách ghi đủ tên những người có tội. Hung thủ cần nó biến mất.'],
+ch:[
+['Nguyễn Hạ Vy','Lớp trưởng 12A','Học giỏi, gương mẫu, được thầy cô tin tưởng.','Bạn đã mua đề thi học kỳ. Thầy Quách phát hiện và cho bạn hạn đến thứ Hai để tự thú.'],
+['Trần Khôi','Đội trưởng bóng rổ','Ngôi sao thể thao của trường, sắp đi thi đấu toàn quốc.','Thầy Quách bắt quả tang bạn dùng thuốc tăng lực bị cấm và đang giữ bằng chứng.'],
+['Lê Bảo Ngân','Học sinh mới chuyển đến','Vào trường mới hai tuần, rất ít nói.','Chị gái bạn chết ở trường này năm năm trước. Bạn chuyển đến để tìm sự thật.'],
+['Phạm Gia Minh','Chủ nhiệm CLB Nhiếp ảnh','Lúc nào cũng đeo máy ảnh bên người.','Tuần trước bạn chụp được ảnh thầy Quách nhận phong bì của phụ huynh, và đã dùng nó để đòi tiền thầy.'],
+['Đoàn Thu','Giáo viên Hoá','Cô giáo trẻ, được học sinh quý mến.','Chìa khoá tủ hoá chất của bạn mất từ chiều, và bạn chưa dám báo với ai.'],
+['Vũ Hưng','Giáo viên Thể dục','Thầy giáo cao to, nóng tính.','Thầy Quách phát hiện bạn lấy quỹ thể thao đi đánh bạc. Hai người cãi nhau to ngay trong phòng giáo viên.'],
+['Hồ Tuệ Lâm','Học sinh chuyên Văn','Viết truyện kinh dị đăng trên mạng.','Trong sổ của bạn có một truyện tên "Kế hoạch giết thầy giám thị". Đó chỉ là truyện, nhưng ai sẽ tin?'],
+['Đỗ An','Học sinh lớp 10','Nhút nhát, hay bị bắt nạt.','Bạn tin chắc đã nhìn thấy "cô gái tầng bốn" đứng trên sân thượng cách đây một tuần.'],
+['Lý Gia Hân','Hot girl của trường','Có hàng chục nghìn người theo dõi trên mạng.','Có người dùng ảnh riêng tư để tống tiền bạn, và bạn nghi đó là thầy Quách.'],
+['Mạc Tùng','Học sinh cá biệt','Đã bị kỷ luật ba lần trong năm nay.','Thầy Quách vừa lập biên bản đuổi học bạn. Quyết định sẽ được ký vào sáng mai.'],
+['Cô Phương','Quản lý ký túc xá','Nghiêm khắc, giữ chìa khoá mọi phòng.','Năm năm trước, chính bạn đã khoá cửa sân thượng vào cái đêm "cô gái tầng bốn" mất tích.'],
+['Tạ Nhật Nam','Bí thư đoàn trường','Giữ quỹ đoàn của cả trường.','Quỹ đoàn thiếu hai mươi triệu. Bạn đã lấy để trả nợ cho gia đình.'],
+['Hoàng Mai','Học sinh CLB Âm nhạc','Chơi piano giỏi nhất trường.','Bạn là cháu ruột thầy Quách nhưng giấu cả trường. Tuần trước thầy doạ không đóng học phí cho bạn nữa.'],
+['Vương Kiệt','Cựu học sinh','Bị đuổi học năm ngoái, nay quay lại làm phụ hồ sửa ký túc xá.','Bạn bị đuổi học vì một vụ trộm mà thầy Quách đổ oan cho bạn.'],
+['Chu Linh','Cô thủ thư','Hiền lành, sống ngay trong khu tập thể của trường.','Thầy Quách gửi bạn giữ một cuốn sổ đen, dặn: "Nếu tôi có chuyện gì, đưa nó cho công an".'],
+['Bùi Đạt','Trưởng ban kỷ luật','Học sinh, cánh tay phải của thầy Quách.','Bạn từng làm giả biên bản để thầy Quách đuổi học một người bạn ghét.'],
+['Đặng Thảo','Học sinh chuyên Sinh','Mê giải phẫu, muốn làm bác sĩ pháp y.','Bạn lấy trộm formol trong phòng thí nghiệm để ngâm tiêu bản ở ký túc xá.'],
+['Kha Duy','Học sinh giỏi Tin','Được cả lớp gọi là "hacker".','Bạn sửa điểm cho nửa lớp trên hệ thống, và thầy Quách vừa phát hiện.'],
+['Ông Lực','Lao công','Làm ở trường hơn hai mươi năm.','Bạn biết một lối đi bí mật lên sân thượng. Năm năm trước, bạn từng thấy một người dùng nó.'],
+['Mẫn Nhi','Học sinh trầm lặng','Ngồi cuối lớp, ít bạn bè.','Bạn là người cuối cùng nói chuyện với thầy Quách tối nay. Thầy dặn bạn: "Đừng tin ai cả".']]}
+];
+const XR={
+phu:{T3:'Phe Giang Hồ',silencer:'Kẻ Hạ Mê Dược',traitor:'Kẻ Phản Trắc',scout:'Kẻ Dò Thám',blocker:'Kẻ Phá Đám',poisoner:'Kẻ Hạ Độc',hunter:'Hiệp Khách',spy:'Tai Mắt',msg:'Người Đưa Tin',medium:'Ngỗ Tác',seer:'Thầy Tướng Số',med:'Người Giữ Sổ Tuần Canh',healer:'Thần Y',judge:'Khâm Sai',mayor:'Bậc Trưởng Thượng',tracker:'Kẻ Bám Đuôi',twinA:'Huynh Kết Nghĩa',twinB:'Đệ Kết Nghĩa',tLead:'Minh Chủ Hắc Đạo',tCharm:'Kẻ Chiêu Mộ',tShield:'Kẻ Thế Thân',tConv:'Người Bị Chiêu Mộ'},
+tau:{T3:'Băng Trộm Két',silencer:'Kẻ Tống Tiền',traitor:'Kẻ Hai Mặt',scout:'Hacker Đen',blocker:'Kẻ Gây Nhiễu',poisoner:'Kẻ Đầu Độc',hunter:'Kẻ Liều Mạng',spy:'Paparazzi',msg:'Người Gửi Mật Thư',medium:'Pháp Y',seer:'Chuyên Gia Đọc Vị',healer:'Bác Sĩ Cấp Cứu',judge:'Luật Sư Quyền Lực',mayor:'Cổ Đông Lớn',tracker:'Thám Tử Tư',twinA:'Bạn Thân (A)',twinB:'Bạn Thân (B)',tLead:'Trùm Băng Trộm',tCharm:'Kẻ Dụ Dỗ',tShield:'Kẻ Đóng Thế',tConv:'Người Bị Mua Chuộc'},
+lang:{T3:'Hội Thờ Tà',silencer:'Kẻ Yểm Bùa Câm',traitor:'Kẻ Bị Ám',scout:'Kẻ Rình Mò',blocker:'Kẻ Làm Phép Ếm',poisoner:'Kẻ Bỏ Bùa Ngải',hunter:'Người Mang Dao Trừ Tà',spy:'Người Rình Vách',msg:'Người Đưa Thư Đêm',medium:'Người Gọi Hồn',seer:'Thầy Bói',healer:'Thầy Lang',judge:'Cụ Tiên Chỉ',mayor:'Bô Lão',tracker:'Kẻ Theo Dấu',twinA:'Anh Kết Nghĩa',twinB:'Em Kết Nghĩa',tLead:'Thầy Tà',tCharm:'Kẻ Dụ Hồn',tShield:'Kẻ Có Bùa Hộ Mệnh',tConv:'Người Bị Dụ Hồn'},
+truong:{T3:'Hội Kín',silencer:'Kẻ Doạ Nạt',traitor:'Kẻ Phản Bội',scout:'Kẻ Lục Lọi',blocker:'Kẻ Phá Đám',poisoner:'Kẻ Pha Thuốc',hunter:'Kẻ Liều Lĩnh',spy:'Kẻ Nghe Lén',msg:'Người Chuyền Giấy',medium:'Người Gọi Hồn',seer:'Kẻ Đọc Vị',healer:'Cô Y Tá',judge:'Hội Đồng Kỷ Luật',mayor:'Người Được Tín Nhiệm',tracker:'Kẻ Bám Đuôi',twinA:'Bạn Cùng Phòng (A)',twinB:'Bạn Cùng Phòng (B)',tLead:'Chủ Tịch Hội Kín',tCharm:'Kẻ Chiêu Mộ',tShield:'Kẻ Thế Thân',tConv:'Thành Viên Mới'}};
+SC.forEach(x=>{const r={...XR[x.id]};x.T.third=r.T3;delete r.T3;Object.assign(x.R,r)});
+SC[0].F.med='Bạn nắm được sổ tuần canh của thị vệ, trong đó ghi rõ đêm qua ai thật sự ở đâu.';
+const T3W={phu:'Một băng giang hồ đã trà trộn vào yến tiệc để cướp tấm binh phù. Chúng không quan tâm ai giết Thượng thư, chỉ muốn người trong phủ chết dần để dễ bề ra tay.',tau:'Một băng trộm đã lên tàu để vét sạch két sắt và đồ quý. Cái chết của chủ tịch là cơ hội trời cho để chúng ra tay.',lang:'Một hội thờ tà muốn dâng người sống cho thứ đang về làng, để đổi lấy sức mạnh của nó.',truong:'Một hội kín trong trường muốn nhân lúc hỗn loạn mà loại bỏ những kẻ chống đối mình.'};
+const F2={silencer:'Bạn có cách khiến một người phải câm lặng suốt một ngày.',traitor:'Bạn đã bí mật đứng về phía kẻ ác, nhưng chưa ai trong số họ biết mặt bạn.',scout:'Bạn có cách lục lọi đồ đạc của người khác mà không để lại dấu vết.',blocker:'Bạn giỏi gây rối, khiến kế hoạch của người khác đổ bể.',poisoner:'Bạn giấu một liều độc, chỉ đủ cho đúng một người.',hunter:'Nếu bạn phải chết, bạn sẽ không chết một mình.',spy:'Bạn giỏi nghe ngóng. Ai có điều mờ ám, bạn đều đánh hơi được.',msg:'Bạn có cách gửi tin bí mật đến bất kỳ ai mà không bị phát hiện.',medium:'Người chết không biết nói dối, và bạn có cách đọc được sự thật từ họ.',seer:'Nhìn hai gương mặt, bạn biết họ chung đường hay ngược lối.',healer:'Bạn có một phương thuốc cải tử hoàn sinh, nhưng chỉ đủ dùng một lần.',judge:'Bạn nắm trong tay quyền ân xá, nhưng chỉ dùng được một lần.',mayor:'Lời bạn nói có sức nặng hơn người thường.',tracker:'Bạn giỏi đi theo người khác mà không bị phát hiện.',twinA:'Có một người bạn tin tuyệt đối, và người đó cũng tin bạn.',twinB:'Có một người bạn tin tuyệt đối, và người đó cũng tin bạn.',tLead:'Bạn cầm đầu một thế lực thứ ba, không đứng về phe nào.',tCharm:'Bạn có tài ăn nói, đủ để kéo một người cả tin về phe mình.',tShield:'Bạn từng thoát chết một lần, và vẫn còn một lá bùa cho lần sau.',tConv:'Bạn đã bị thuyết phục đi theo một thế lực khác.'};
+const EVIL={killer:1,acc:1,silencer:1,traitor:1,scout:1,blocker:1,poisoner:1},CREW={killer:1,acc:1,silencer:1},KNOW={killer:1,acc:1,silencer:1,scout:1,blocker:1,poisoner:1},THIRD={tLead:1,tCharm:1,tShield:1,tConv:1};
+const BLK={det:1,guard:1,med:1,spy:1,msg:1,medium:1,seer:1,healer:1,tracker:1,tLead:1,tCharm:1};
+const NOPOW={civ:1,traitor:1,tConv:1};
+const SH={killer:'Mỗi đêm chọn một người để giết.',acc:'Biết đồng bọn, giá hoạ người vô tội, bị soi vẫn hiện Thiện.',silencer:'Mỗi đêm khiến một người câm lặng suốt ngày hôm sau.',scout:'Mỗi đêm biết chính xác vai của một người.',traitor:'Thuộc phe Ác nhưng không ai biết mặt, kể cả đồng bọn.',blocker:'Mỗi đêm vô hiệu năng lực của một người vào đêm kế tiếp.',poisoner:'Một lần trong ván, giết thêm một người.',det:'Mỗi đêm soi một người thuộc phe nào.',guard:'Mỗi đêm bảo vệ một người khỏi bị giết.',med:'Mỗi đêm biết một người thật sự ở đâu trước giờ án mạng.',hunter:'Khi chết được kéo theo một người.',seer:'Mỗi đêm chọn hai người, biết họ cùng phe hay khác phe.',msg:'Mỗi đêm gửi mật thư, giúp một người biết chắc mình là phe Thiện.',spy:'Mỗi đêm biết một người có năng lực hay chỉ là thường dân.',healer:'Một lần trong ván, hồi sinh một người đã chết.',judge:'Một lần trong ván, ân xá cho người vừa bị xử.',mayor:'Lộ diện để phiếu của mình tính là 2.',tracker:'Mỗi đêm bám theo một người, biết họ đã chọn ai.',medium:'Mỗi đêm biết vai thật của một người đã chết.',twin:'Hai người biết chắc nhau là phe Thiện từ đầu ván.',civ:'Không có năng lực, chỉ có lý lẽ.',tLead:'Mỗi đêm phe thứ ba giết một người.',tCharm:'Một lần trong ván, kéo một Người Vô Can về phe mình.',tShield:'Sống sót qua lần bị giết đầu tiên.'};
+const EOPT=['acc','silencer','scout','traitor','blocker','poisoner'],GOPT=['guard','med','hunter','seer','msg','spy','healer','judge','tracker','medium','mayor','twin'],TOPT=['tCharm','tShield'];
+const RD={killer:'Mỗi đêm chọn một người để giết. Bị soi sẽ hiện ÁC. Nếu bạn chết, một đồng bọn có mặt đêm án mạng sẽ thay bạn ra tay.',
+acc:'Bạn biết mặt đồng bọn. Mỗi đêm chọn một người để giá hoạ: đêm kế tiếp, nếu bị soi, người đó hiện ÁC. Bản thân bạn bị soi vẫn hiện THIỆN.',
+silencer:'Mỗi đêm chọn một người: cả ngày hôm sau người đó không được nói (chỉ được gật, lắc, chỉ tay), mất lượt phát biểu và không được bào chữa. Bị soi hiện ÁC.',
+scout:'Mỗi đêm chọn một người để biết chính xác vai của họ, giúp phe bạn biết nên giết ai trước. Bạn không có mặt đêm án mạng nên manh mối không nói về bạn.',
+traitor:'Bạn thuộc phe Ác nhưng không biết đồng bọn, và họ cũng không biết bạn, nên họ có thể giết nhầm bạn. Manh mối không bao giờ nói về bạn. Bị soi hiện THIỆN. Hãy âm thầm dắt cả nhóm xử nhầm người.',
+blocker:'Mỗi đêm chọn một người: suốt đêm kế tiếp, năng lực của họ mất tác dụng. Bạn không có mặt đêm án mạng nên manh mối không nói về bạn.',
+poisoner:'Một lần duy nhất trong ván, bạn được đầu độc thêm một người, ngoài người mà phe bạn giết đêm đó. Những đêm khác bạn chỉ ghi tên người mình nghi.',
+det:'Mỗi đêm soi một người để biết họ thuộc phe nào. Coi chừng: người vô tội có thể bị giá hoạ, còn kẻ đồng loã và kẻ phản bội vẫn hiện THIỆN.',
+guard:'Mỗi đêm bảo vệ một người (được chọn chính mình) khỏi mọi đòn giết trong đêm. Không được bảo vệ cùng một người hai đêm liền.',
+med:'Mỗi đêm chọn một người để biết họ thật sự ở đâu trước giờ án mạng. Kẻ khai gian sẽ lộ.',
+hunter:'Không có năng lực đêm. Khi bạn chết, dù bị giết hay bị xử, bạn lộ thân phận và được kéo theo một người còn sống.',
+seer:'Mỗi đêm chọn hai người để biết họ cùng phe hay khác phe.',
+msg:'Mỗi đêm gửi một mật thư cho một người. Sáng ra họ sẽ biết chắc bạn là người phe Thiện, và bạn có thêm một đồng minh tin được.',
+spy:'Mỗi đêm chọn một người để biết họ có năng lực đặc biệt hay không. Bạn không biết họ thuộc phe nào.',
+healer:'Một lần duy nhất trong ván, chọn một người đã chết để họ sống lại vào sáng hôm sau. Những đêm khác bạn chỉ ghi tên người mình nghi.',
+judge:'Không có năng lực đêm. Một lần duy nhất, ngay sau khi có người bị xử, bạn được lộ thân phận để ân xá cho họ. Máy sẽ xác minh bạn trước cả nhóm.',
+mayor:'Không có năng lực đêm. Ở phần biểu quyết, bạn có thể lộ thân phận; máy xác minh xong, phiếu của bạn tính là 2 cho đến hết ván.',
+tracker:'Mỗi đêm bám theo một người. Sáng hôm sau bạn nhận được mật thư cho biết đêm đó họ đã chọn ai.',
+medium:'Mỗi đêm chọn một người đã chết để biết vai thật của họ. Khi chưa ai chết, bạn ghi tên người mình nghi.',
+twinA:'Không có năng lực đêm. Bạn và tri kỷ biết chắc nhau là phe Thiện từ đầu ván. Hãy dùng niềm tin đó để dẫn dắt cả nhóm.',
+twinB:'Không có năng lực đêm. Bạn và tri kỷ biết chắc nhau là phe Thiện từ đầu ván. Hãy dùng niềm tin đó để dẫn dắt cả nhóm.',
+tLead:'Mỗi đêm chọn một người để phe bạn giết. Bị soi sẽ hiện phe thứ ba. Nếu bạn chết, một đồng bọn sẽ thay bạn ra tay.',
+tCharm:'Một lần duy nhất trong ván, chọn một người để kéo về phe mình. Chỉ thành công nếu người đó là Người Vô Can.',
+tShield:'Lần đầu tiên bị giết vào ban đêm, bạn thoát chết. Bị xử ban ngày thì vẫn chết.',
+tConv:'Bạn vừa bị kéo sang phe thứ ba. Giờ bạn thắng cùng phe này. Mỗi đêm bạn ghi tên người mình nghi.',
+civ:'Không có năng lực đêm. Mỗi đêm ghi tên người bạn nghi nhất; sáng ra cả nhóm sẽ biết ai bị nghi nhiều nhất. Vũ khí của bạn là lý lẽ.'};
+const PRS=['Chỉ đích danh người bạn nghi nhất và nói rõ lý do.','Đặt một câu hỏi cho bất kỳ ai. Người đó phải trả lời ngay.','Bênh vực một người bạn tin là trong sạch. Vì sao?','Chỉ ra một chỗ mâu thuẫn giữa lời khai của hai người.','Hé lộ một phần bí mật nhân vật của bạn, thật hoặc bịa.','Đối chiếu manh mối với bảng lời khai: ai đang bị nghi oan, ai đang bị bỏ sót?','Kể lại người bạn đã nhìn thấy đêm đó, rồi hỏi họ có xác nhận không.'];
+const KEY='demdauto_v3';
+const app=document.getElementById('app'),topEl=document.getElementById('top');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const DEF={phase:'setup',scen:'phu',names:'Ngọc\nHuy\nTrang\nKhoa\nLinh\nPhát\nMy\nTuấn\nVy\nĐạt',speak:60,free:180,reveal:false};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+const boot=d=>{if(d&&d.phase)S=d;if(!S)S={...DEF};render()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sync()};
+window.claude?.hot?.snapshot?.(()=>S);
+const sc=()=>SC.find(x=>x.id===(S.sid||S.scen))||SC[0];
+const P=i=>S.pl[i];
+const ch=p=>{const c=sc().ch[p.ch];if(!S.pl||!S.pl.some(q=>q.own))return c;return [p.own?`..${p.nm}..`:c[0],c[1],tx(c[2]),tx(c[3])]};
+const isE=p=>!!EVIL[p.role];
+const alive=()=>S.pl.map((p,i)=>i).filter(i=>S.pl[i].alive);
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const on=r=>!(S.off||[]).includes(r);
+const tcOf=n=>S.third!==false&&n>=12?Math.min(n>=17?3:2,1+TOPT.filter(on).length):0;
+const evMax=n=>Math.max(1,Math.min(Math.floor((n-tcOf(n)-1)/2),1+EOPT.filter(on).length)),evDef=n=>Math.min(evMax(n),Math.max(1,Math.floor(n/3)-(tcOf(n)?1:0)));
+const evN=n=>{const v=+S.evil;return v>=1&&v<=evMax(n)?v:evDef(n)};
+const fac=p=>EVIL[p.role]?'evil':THIRD[p.role]?'third':'good';
+const comp=n=>{const tc=tcOf(n),e=evN(n),g=n-e-tc;
+  const ev=['killer',...EOPT.filter(on)].slice(0,e),th=['tLead',...TOPT.filter(on)].slice(0,tc);
+  const civ=Math.max(1,Math.floor(g*.25)),sp=g-civ,gr=['det'];
+  GOPT.filter(on).forEach(x=>{if(x==='twin'){if(gr.length+2<=sp)gr.push('twinA','twinB')}else if(gr.length<sp)gr.push(x)});
+  while(gr.length<g)gr.push('civ');return ev.concat(th,gr)};
+const compTxt=(n,s)=>{const c={};comp(n).forEach(r=>c[r]=(c[r]||0)+1);return Object.entries(c).map(([r,k])=>`${k>1?k+' ':''}${s.R[r]}`).join(' · ')};
+const names=()=>S.names.split('\n').map(x=>x.trim()).filter(Boolean);
+
+function roof(cx,y,w,h){return `<path d="M${cx-w/2} ${y} Q${cx} ${y-h*.55} ${cx+w/2} ${y} L${cx+w/2-w*.09} ${y-h*.35} Q${cx} ${y-h*1.05} ${cx-w/2+w*.09} ${y-h*.35}Z" fill="#07040a"/>`}
+function scene(id,small){
+  const sky={lang:['#2a0f22','#6b1d2c'],phu:['#160f2a','#5a1a3a'],tau:['#0b1428','#2c3f5e'],truong:['#10121c','#3a2640']}[id]||['#111','#333'];
+  const gid=`k${id}${small?1:0}`;
+  let s=`<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#ff5a3c" stop-opacity=".85"/><stop offset="1" stop-color="#ff5a3c" stop-opacity="0"/></radialGradient><radialGradient id="mg"><stop offset=".55" stop-color="#f6e6cf" stop-opacity=".35"/><stop offset="1" stop-color="#f6e6cf" stop-opacity="0"/></radialGradient></defs>
+  <rect width="800" height="360" fill="url(#${gid})"/><circle cx="640" cy="80" r="80" fill="url(#mg)"/><circle cx="640" cy="80" r="38" fill="#f3e3c8"/><circle cx="626" cy="70" r="7" fill="#e2cfae"/><circle cx="652" cy="94" r="5" fill="#e2cfae"/>
+  <path d="M0 270 Q120 220 240 250 T480 240 T800 235 V360 H0Z" fill="#000" opacity=".28"/>`;
+  const lan=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*3.2}" fill="url(#gl)" class="flk"/><rect x="${x-r*.7}" y="${y-r}" width="${r*1.4}" height="${r*2}" rx="${r*.6}" fill="#e2402c"/>`;
+  if(id==='lang'){
+    s+=`<path d="M150 300 C150 240 140 220 160 190 L178 190 C190 230 182 260 190 300Z" fill="#07040a"/>`;
+    [[130,170,70],[200,150,62],[160,120,55],[230,195,48],[95,205,44]].forEach(([x,y,r])=>s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#07040a"/>`);
+    for(let i=0;i<6;i++)s+=`<rect x="${40+i*34}" y="${300-(i%3)*6}" width="16" height="${22+(i%3)*6}" rx="7" fill="#0c070d"/>`;
+    s+=`<rect x="440" y="250" width="230" height="60" fill="#0a060c"/>${roof(555,255,290,70)}${roof(555,212,170,48)}<rect x="535" y="262" width="40" height="48" fill="#2a0c10"/>`;
+    s+=lan(470,280,9)+lan(640,280,9)+lan(555,236,7);
+  }else if(id==='phu'){
+    s+=`<rect x="0" y="282" width="800" height="30" fill="#0a060c"/>${roof(400,287,860,26)}`;
+    s+=`<rect x="330" y="215" width="140" height="70" fill="#0a060c"/>${roof(400,220,230,56)}<rect x="350" y="165" width="100" height="50" fill="#0a060c"/>${roof(400,170,170,46)}<rect x="368" y="122" width="64" height="44" fill="#0a060c"/>${roof(400,126,120,40)}`;
+    s+=`<rect x="120" y="235" width="110" height="50" fill="#0a060c"/>${roof(175,240,170,44)}<rect x="570" y="235" width="110" height="50" fill="#0a060c"/>${roof(625,240,170,44)}`;
+    [260,300,500,540,170,630].forEach((x,i)=>s+=lan(x,i<4?262:268,8));s+=`<rect x="384" y="240" width="32" height="45" fill="#3a0d14"/>`;
+  }else if(id==='tau'){
+    s+=`<path d="M560 40 L530 120 L556 118 L520 200" stroke="#cfe3ff" stroke-width="4" fill="none" opacity=".8"/>`;
+    for(let i=0;i<40;i++)s+=`<line x1="${(i*53)%800}" y1="${(i*37)%260}" x2="${(i*53)%800-8}" y2="${(i*37)%260+22}" stroke="#9fb6d6" stroke-opacity=".35" stroke-width="1.5"/>`;
+    s+=`<path d="M150 255 L690 255 L640 300 L210 300Z" fill="#07060c"/><path d="M250 255 L270 215 L560 215 L600 255Z" fill="#0c0b14"/><path d="M320 215 L340 185 L500 185 L520 215Z" fill="#0c0b14"/><rect x="415" y="120" width="5" height="66" fill="#0c0b14"/>`;
+    for(let i=0;i<9;i++)s+=`<rect x="${285+i*32}" y="228" width="18" height="10" rx="2" fill="${i===6?'#ff5a3c':'#f3d79a'}" opacity="${i===6?1:.55}"/>`;
+    s+=lan(461,233,5)+`<rect x="0" y="292" width="800" height="70" fill="#081022"/>`;
+    for(let i=0;i<9;i++)s+=`<path d="M${i*100-20} 310 q25 -12 50 0 t50 0" stroke="#2c4568" stroke-width="3" fill="none"/>`;
+  }else{
+    s+=`<rect x="250" y="150" width="320" height="160" fill="#09070d"/><rect x="380" y="95" width="60" height="60" fill="#09070d"/><path d="M372 98 L410 62 L448 98Z" fill="#09070d"/><circle cx="410" cy="122" r="16" fill="#1f1a26"/><path d="M410 122 L410 110 M410 122 L419 127" stroke="#bfae9f" stroke-width="2"/>`;
+    for(let r=0;r<4;r++)for(let c=0;c<8;c++){const red=r===0&&c===5;s+=`<rect x="${268+c*37}" y="${168+r*33}" width="20" height="18" fill="${red?'#ff5a3c':'#1a1622'}" ${red?'class="flk"':''}/>`}
+    s+=`<circle cx="388" cy="177" r="40" fill="url(#gl)" class="flk"/>`;
+    for(let i=0;i<26;i++)s+=`<rect x="${i*32}" y="290" width="4" height="34" fill="#050407"/>`;s+=`<rect x="0" y="296" width="800" height="3" fill="#050407"/>`;
+    s+=`<path d="M690 320 C690 270 684 250 700 230 L712 230 C718 260 712 290 720 320Z" fill="#050407"/><circle cx="700" cy="205" r="42" fill="#050407"/><circle cx="735" cy="225" r="30" fill="#050407"/>`;
+  }
+  s+=`<rect x="0" y="308" width="800" height="60" fill="#050307"/><rect x="0" y="280" width="800" height="40" fill="#cdbfd6" opacity=".06"/></svg>`;
+  return s;
+}
+
+/* --- đồng hồ --- */
+let TM={left:0,total:1,run:false};
+const startT=sec=>{TM={left:sec,total:sec,run:true}};
+setInterval(()=>{if(!TM.run)return;TM.left=Math.max(0,TM.left-.25);if(TM.left<=0){TM.run=false;try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}paintT()},250);
+const fmt=t=>{t=Math.ceil(t);return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
+function paintT(){const b=document.getElementById('tmv');if(!b)return;b.textContent=fmt(TM.left);const w=document.getElementById('tmb');if(w)w.style.width=(100*TM.left/TM.total)+'%';b.parentElement.classList.toggle('low',TM.left<=10);const t=document.getElementById('tmt');if(t)t.textContent=TM.run?'Tạm dừng':(TM.left<=0?'Hết giờ':'Tiếp tục')}
+const timerV=()=>`<div class="timer${TM.left<=10?' low':''}"><b id="tmv">${fmt(TM.left)}</b><i><span id="tmb" style="width:${100*TM.left/TM.total}%"></span></i></div><div class="row"><button class="btn" data-a="tmT" id="tmt">${TM.run?'Tạm dừng':'Tiếp tục'}</button><button class="btn" data-a="tmA">+15 giây</button></div>`;
+
+/* --- luật chơi --- */
+function start(){
+  const nm=names();if(nm.length<5||nm.length>20){S.err=`Cần từ 5 đến 20 người (đang có ${nm.length}).`;return}
+  if(new Set(nm.map(x=>x.toLowerCase())).size!==nm.length){S.err='Có tên bị trùng. Hãy đặt mỗi người một tên khác nhau.';return}
+  S.err='';S.gid=rid(6);S.qr=null;S.roles=false;S.sid=S.scen==='random'?SC[rnd(SC.length)].id:S.scen;
+  const s=sc(),n=nm.length,roles=shuf(comp(n)),chars=shuf([...s.ch.keys()]).slice(0,n),k=n<=7?3:n<=13?4:5;
+  S.vals={loc:shuf(s.loc).slice(0,k),item:shuf(s.item.map(x=>x[0])).slice(0,k)};
+  const dl=shuf(Array.from({length:n},(_,i)=>S.vals.loc[i%k])),di=shuf(Array.from({length:n},(_,i)=>S.vals.item[i%k]));
+  S.pl=nm.map((x,i)=>({nm:x,ch:chars[i],role:roles[i],alive:true,loc:dl[i],item:di[i],out:null,tk:rid(10),own:S.nmode==='own',nlog:[]}));
+  /* Ký ức thật: thấy một người cùng chỗ, và để ý vật một người khác mang theo trong buổi tiệc */
+  S.pl.forEach((p,i)=>{const same=S.pl.map((q,j)=>j).filter(j=>j!==i&&S.pl[j].loc===p.loc);p.seeLoc=same.length?same[rnd(same.length)]:null;const oth=S.pl.map((q,j)=>j).filter(j=>j!==i&&j!==p.seeLoc);p.seeItem=oth[rnd(oth.length)]});
+  Object.assign(S,{phase:S.nmode==='pick'?'names':'reveal',rv:{i:0,on:false},day:1,clues:[],known:{},cl:{},mail:{},mute:null,hq:null,husel:null,hlog:null,used:{},block:null,mayor:null,claim:null,clog:null,lastP:null,frame:null,motive:rnd(s.motive.length),win:null,pk:null});
+}
+function win(){const a=S.pl.filter(p=>p.alive),e=a.filter(p=>fac(p)==='evil').length,t=a.filter(p=>fac(p)==='third').length,g=a.length-e-t;if(!a.length)return'draw';if(e+t===0)return'good';const ew=e>0&&e>=g+t,tw=t>0&&t>=g+e;if(ew&&tw)return'draw';if(ew)return'evil';if(tw)return'third';return null}
+const trace=v=>(sc().item.find(x=>x[0]===v)||[v,''])[1];
+function clue(){
+  const s=sc(),ev=S.pl.map((p,i)=>i).filter(i=>CREW[P(i).role]),c=[];
+  ev.filter(i=>P(i).alive).forEach(i=>['loc','item'].forEach(a=>{if(!(S.known[i]||[]).includes(a))c.push([i,a])}));
+  let t,e,ty,v;
+  if(c.length){const [i,a]=c[rnd(c.length)];(S.known[i]=S.known[i]||[]).push(a);v=P(i)[a];ty=a;
+    const dup=S.clues.filter(x=>x.ty===a&&x.v===v).length,who=dup?`Ít nhất ${dup+1} kẻ gây án`:'Một kẻ gây án';
+    if(a==='loc'){t=dup?`Có thêm người khai đã thấy một bóng người thứ hai rời ${v} cùng lúc đó.`:s.locClue.replace('{L}',v);e=`${who} đã ở ${v} ${s.hs}.`}
+    else{t=dup?`Lại tìm thấy thêm một dấu vết giống hệt: ${trace(v).charAt(0).toLowerCase()+trace(v).slice(1)}`:trace(v);e=`${who} mang theo ${v.toLowerCase()}.`}}
+  else{const opts=[];
+    S.vals.loc.filter(x=>!ev.some(i=>P(i).loc===x)).forEach(x=>opts.push(['nloc',x,`Đối chiếu lời khai và nhân chứng: không ai từ ${x} rời đi ${s.hs}.`,`Không kẻ gây án nào ở ${x}.`]));
+    S.vals.item.filter(x=>!ev.some(i=>P(i).item===x)).forEach(x=>opts.push(['nitem',x,`${x} đã được đối chiếu với hiện trường và không khớp với dấu vết nào.`,`Không kẻ gây án nào mang ${x.toLowerCase()}.`]));
+    const fresh=opts.filter(o=>!S.clues.some(c=>c.ty===o[0]&&c.v===o[1]));
+    if(fresh.length){[ty,v,t,e]=fresh[rnd(fresh.length)]}else{ty='n';v='';t='Cuộc điều tra hôm nay không tìm thêm được gì.';e=`Nhóm gây án vẫn còn ${S.pl.filter(p=>p.alive&&CREW[p.role]).length} người sống.`}}
+  S.clues.unshift({d:S.day,t,e,ty,v});
+}
+function toDay(news){S.phase='day';S.sub='news';S.news=news;clue();save()}
+function speakStart(){const al=alive().filter(i=>i!==S.mute),o=al.map((_,j)=>al[(j+S.day-1)%al.length]),s=sc();S.sp={o,k:0,pr:o.map(()=>S.day===1?`Giới thiệu nhân vật của bạn. Rồi khai: ${s.hs} bạn ở đâu, mang theo gì, và đã nhìn thấy ai.`:PRS[rnd(PRS.length)])};S.sub='speak';startT(S.speak)}
+function kill(i,how){const p=P(i);p.alive=false;p.out={d:S.day,how};if(p.role==='hunter'&&!p.shot)S.hq=i;if(!S.pl.some(q=>q.alive&&q.role==='killer')){const a=S.pl.find(q=>q.alive&&(q.role==='acc'||q.role==='silencer'));if(a){a.was=a.role;a.role='killer';a.promo=1}}if(!S.pl.some(q=>q.alive&&q.role==='tLead')){const a=S.pl.find(q=>q.alive&&THIRD[q.role]);if(a){a.was=a.role;a.role='tLead';a.promo=1}}}
+const ORD=['acc','silencer','scout','blocker','poisoner','killer','tLead','tCharm','guard','det','med','spy','msg','seer','medium','healer','tracker'];
+const GM=()=>S.dev==='gm';
+function nightStart(){S.phase='night';S.mute=null;S.nt={o:GM()?alive().filter(i=>ORD.includes(P(i).role)&&eff(i)!=='civ').sort((a,b)=>ORD.indexOf(P(a).role)-ORD.indexOf(P(b).role)):alive(),k:-1,on:false,sel:null,done:false,res:'',kp:null,tk:null,pz:null,hl:null,cm:null,bl:null,pr:null,fr:null,mu:null,mail:[],tr:[],cho:{},sus:{}}}
+function resolveNight(){
+  const n=S.nt,s=sc(),deaths=[];S.mail=S.mail||{};S.used=S.used||{};
+  const mail=(to,t)=>(S.mail[to]=S.mail[to]||[]).push(`Đêm ${S.day}: ${t}`);
+  [...new Set([n.kp,n.tk,n.pz].filter(x=>x!=null))].forEach(j=>{const p=P(j);if(!p.alive||j===n.pr)return;if(p.role==='tShield'&&!S.used.shield){S.used.shield=1;mail(j,'có kẻ ra tay với bạn, nhưng bạn đã thoát chết. Lần sau sẽ không may mắn như vậy nữa.');return}deaths.push(j)});
+  deaths.forEach(j=>kill(j,'night'));
+  let rev=null;if(n.hl!=null&&!P(n.hl).alive){const p=P(n.hl);p.alive=true;p.out=null;rev=n.hl}
+  if(n.cm!=null){const t=P(n.cm);if(t.alive&&t.role==='civ'){t.role='tConv';mail(n.cm,`bạn đã bị kéo về ${s.T.third}. Từ giờ bạn thắng cùng phe này; xem danh sách đồng bọn ngay trong hồ sơ.`)}}
+  n.mail.forEach(([to,fr])=>mail(to,`${lb(P(fr))} là ${s.R.msg}, chắc chắn thuộc phe Thiện. Bạn có thể tin người này.`));
+  n.tr.forEach(([tr,j])=>{const c=n.cho[j];mail(tr,`bạn bám theo ${P(j).nm} và thấy họ tìm đến ${c==null?'không ai cả':Array.isArray(c)?c.map(x=>P(x).nm).join(' và '):P(c).nm}.`)});
+  S.lastP=n.pr;S.frame=n.fr;S.block=n.bl;S.mute=n.mu!=null&&P(n.mu).alive?n.mu:null;
+  const ent=Object.entries(n.sus).sort((a,b)=>b[1]-a[1]);let sus=null;
+  if(ent.length&&ent[0][1]>=2&&!(ent[1]&&ent[1][1]===ent[0][1]))sus={i:+ent[0][0],c:ent[0][1]};
+  S.day++;const w=S.hq==null?win():null;if(w){S.win=w;S.phase='end';save();return}
+  toDay({kind:'night',deaths,locs:deaths.map(()=>s.loc[rnd(s.loc.length)]),sus,rev});
+}
+
+/* --- giao diện --- */
+function cardB(i,brief){
+  const p=P(i),c=ch(p),s=sc(),f=fac(p),mail=(S.mail||{})[i]||[],t3=S.pl.some(q=>THIRD[q.role]);
+  const mates=KNOW[p.role]?S.pl.map((q,j)=>j).filter(j=>j!==i&&KNOW[P(j).role]):THIRD[p.role]?S.pl.map((q,j)=>j).filter(j=>j!==i&&THIRD[P(j).role]):[];
+  const tw=p.role==='twinA'?S.pl.findIndex(q=>q.role==='twinB'):p.role==='twinB'?S.pl.findIndex(q=>q.role==='twinA'):-1;
+  const sl=p.seeLoc!=null?`Bạn ở ${p.loc}, và nhớ rõ đã thấy ${lb(P(p.seeLoc))} cũng ở đó.`:`Bạn ở ${p.loc} một mình, không ai làm chứng cho bạn.`;
+  const si=P(p.seeItem),fl=s.F[p.promo?p.was:p.role]||F2[p.promo?p.was:p.role]||'';
+  const team=f==='evil'?s.T.evil+' (ÁC)':f==='third'?s.T.third+' (PHE THỨ BA)':s.T.good+' (THIỆN)';
+  const wt=f==='evil'?'Phe Ác thắng khi số người Ác còn sống bằng hoặc nhiều hơn tất cả những người còn lại.':f==='third'?`${s.T.third} thắng khi số người phe bạn còn sống bằng hoặc nhiều hơn tất cả những người còn lại.`:`Phe Thiện thắng khi loại hết phe Ác${t3?' và cả '+s.T.third:''}.`;
+  const B=[['tag',`Hồ sơ mật · ${s.name} · chỉ ${p.nm} được xem`],['h',c[0]],['tag',`${c[1]}. ${c[2]}`],['stamp',s.R[p.role],f==='evil'?'e':f==='third'?'t':'g'],['tag',team]];
+  if(p.own)B.push(['tag',`Bạn chơi bằng tên riêng. Trong mọi hồ sơ, tên nhân vật ${sc().ch[p.ch][0]} được thay bằng ..${p.nm}..`]);
+  if(p.promo)B.push(['b',`${THIRD[p.role]?'Thủ lĩnh phe bạn':'Đồng bọn ra tay'} đã chết. Từ đêm nay bạn thay họ ra tay.`]);
+  if(!brief){if(f==='third')B.push(['i',T3W[s.id]]);B.push(['i',fl],['p',RD[p.role]],['tag',wt])}
+  B.push(['mem',cap(s.hs),sl],['mem','Vật bạn mang theo',p.item],['mem','Bạn còn để ý',`${lb(si)} mang theo ${si.item.toLowerCase()}.`]);
+  if(mates.length)B.push(['kv','Đồng bọn',mates.map(j=>{const q=P(j);return `${lb(q)}, ${s.R[q.role]}${q.alive?'':', đã chết'}: ở ${q.loc}, mang ${q.item.toLowerCase()}`}).join('; ')+'.']);
+  if(tw>=0)B.push(['kv','Tri kỷ của bạn',`${lb(P(tw))}, chắc chắn thuộc phe Thiện${P(tw).alive?'':', đã chết'}.`]);
+  if(p.role==='traitor')B.push(['b','Bạn không biết ai là đồng bọn.']);
+  if(mail.length)B.push(['mem','Mật thư bạn nhận được',mail]);
+  if((p.nlog||[]).length)B.push(['mem','Kết quả năng lực ban đêm',p.nlog]);
+  if(!brief)B.push(['secret',c[3]]);
+  if(CREW[p.role]&&!brief)B.push(['tag','Mọi điều trong hồ sơ là sự thật. Manh mối sẽ dần lộ ra nơi bạn ở và vật bạn mang, nên hãy chuẩn bị một lời khai gian thật khéo.']);
+  return B;
+}
+function fileH(B){return `<div class="file">${(B||[]).map(b=>{const k=b[0],t=x=>esc(x==null?'':x);
+  if(k==='tag')return `<div class="tag">${t(b[1])}</div>`;if(k==='h')return `<h2>${t(b[1])}</h2>`;
+  if(k==='stamp')return `<div class="stamp ${['e','g','t'].includes(b[2])?b[2]:'g'}">${t(b[1])}</div>`;
+  if(k==='i')return b[1]?`<p><i>${t(b[1])}</i></p>`:'';if(k==='b')return `<p><b>${t(b[1])}</b></p>`;
+  if(k==='kv')return `<p><b>${t(b[1])}:</b> ${t(b[2])}</p>`;
+  if(k==='mem')return `<div class="mem"><b>${t(b[1])}</b>${Array.isArray(b[2])?b[2].map(t).join('<br>'):t(b[2])}</div>`;
+  if(k==='secret')return `<div class="secret"><b>Bí mật:</b> ${t(b[1])}<br><span class="sm" style="color:#bfae9f">Bí mật này khiến bạn trông đáng ngờ. Giấu hay khai là quyền của bạn.</span></div>`;
+  return `<p>${t(b[1])}</p>`}).join('')}</div>`}
+const card=(i,brief)=>fileH(cardB(i,brief));
+const cover=(nm,act)=>`<div class="card cover"><p class="mu">Chuyền máy cho</p><div class="who">${esc(nm)}</div><p class="mu">Những người khác quay mặt đi.</p><button class="btn red big" data-a="${act}">Tôi là ${esc(nm)}, mở hồ sơ</button></div>`;
+function ledger(){
+  const pos={loc:[],item:[]},neg={loc:[],item:[]};
+  S.clues.forEach(c=>{if(c.ty==='loc'||c.ty==='item')pos[c.ty].push(c.v);if(c.ty==='nloc')neg.loc.push(c.v);if(c.ty==='nitem')neg.item.push(c.v)});
+  const cl=S.cl||{};
+  const sel=(i,a)=>{const v=(cl[i]||{})[a]||'';const k=pos[a].includes(v)?'hit':neg[a].includes(v)?'no':'';return `<select data-cl="${i}" data-k="${a}" class="${k}" aria-label="${a==='loc'?'Khai ở':'Khai mang'} của ${esc(P(i).nm)}"><option value="">${a==='loc'?'Khai ở…':'Khai mang…'}</option>${S.vals[a].map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`};
+  return `<h4>Bảng lời khai</h4><p class="sm mu">Ghi lại lời mỗi người tự khai. Ô viền đỏ khớp với manh mối, ô gạch ngang đã bị manh mối loại trừ.</p><div class="led">${S.pl.map((p,i)=>`<div class="lr${p.alive?'':' dead'}"><div class="who"><b>${esc(p.nm)}${p.alive?'':' (đã chết)'}</b><span>${esc(ch(p)[0])} · ${esc(ch(p)[1])}</span></div>${sel(i,'loc')}${sel(i,'item')}</div>`).join('')}</div>`;
+}
+function dossier(){
+  const s=sc(),dead=S.pl.map((p,i)=>i).filter(i=>!P(i).alive);
+  return `<section class="card"><div class="row sp"><h3>Hồ sơ vụ án</h3><button class="btn" data-a="pk">Xem lại hồ sơ mật</button></div>
+  <p class="sm mu">Thành phần ván: ${esc(compTxt(S.pl.length,s))}. Mỗi người ở một trong: ${S.vals.loc.map(esc).join(', ')}. Vật mang theo là một trong: ${S.vals.item.map(esc).join(', ')}.</p>
+  <h4>Manh mối</h4>${S.clues.map((c,j)=>`<div class="clue${j?' old':''}"><span class="sm mu">Ngày ${c.d}</span><br>${esc(c.t)}<em>→ ${esc(c.e)}</em></div>`).join('')}
+  ${dead.length?`<h4>Khám nghiệm người đã chết</h4><div class="tbl"><table><tr><th>Người</th><th>Trên người có</th>${S.reveal?'<th>Vai</th>':''}</tr>${dead.map(i=>{const p=P(i);return `<tr><td>${esc(p.nm)}<br><span class="mu">${esc(ch(p)[0])}</span></td><td>${esc(p.item)}</td>${S.reveal?`<td>${esc(s.R[p.role])}</td>`:''}</tr>`}).join('')}</table></div>`:''}
+  ${ledger()}</section>`;
+}
+function vSetup(){
+  const s=SC.find(x=>x.id===S.scen)||SC[0],n=names().length,sid=S.scen==='random'?'truong':s.id,rs_=S.scen==='random'?SC[0]:s;
+  return `<h1>Đêm đấu tố</h1><p class="mu">Ma sói gặp kịch bản sát: 5–20 người, ai cũng phải lên tiếng.</p><div class="row" style="margin-bottom:12px">${ONCL?'':'<a class="btn" href="../">← Chọn game khác</a>'}<button class="btn" data-a="roles">Danh sách vai và chức năng</button></div>
+  <div class="hero">${scene(sid)}<div class="cap"><b>${S.scen==='random'?'Bối cảnh bí ẩn':esc(s.name)}</b>${S.scen==='random'?'Máy sẽ bốc ngẫu nhiên khi bắt đầu.':esc(s.genre)}</div></div>
+  <div class="scs">${SC.map(x=>`<button class="sc" data-a="scen" data-v="${x.id}" aria-pressed="${S.scen===x.id}">${scene(x.scene,1)}<div><b>${esc(x.name)}</b><small>${esc(x.genre)}</small></div></button>`).join('')}<button class="sc" data-a="scen" data-v="random" aria-pressed="${S.scen==='random'}"><svg viewBox="0 0 160 74"><rect width="160" height="74" fill="#1c1418"/><text x="80" y="48" text-anchor="middle" font-size="34" fill="#e0313f" font-family="Playfair Display,serif" font-weight="900">?</text></svg><div><b>Ngẫu nhiên</b><small>Bốc thăm bối cảnh</small></div></button></div>
+  ${S.scen==='random'?'':`<div class="card"><p class="mu sm">Vụ án</p><p>${esc(tx(s.intro))}</p></div>`}
+  <div class="card"><label class="f" for="nm" id="nml">Người chơi, mỗi dòng một tên (đang có ${n})</label><textarea id="nm">${esc(S.names)}</textarea><p class="sm mu">Tên mẫu, hãy sửa thành tên nhóm bạn. Thứ tự tên là thứ tự ngồi vòng tròn.</p>
+  ${n>=5&&n<=20?`<p><b>Vai trong ván ${n} người:</b> ${esc(compTxt(n,S.scen==='random'?SC[0]:s))}${S.scen==='random'?' (tên vai đổi theo bối cảnh)':''}</p>`:''}
+  ${n>=5&&n<=20&&tcOf(n)?`<p>Phe thứ ba: <b>${tcOf(n)} người</b>.</p>`:''}${n>=5&&n<=20?`<label class="f" for="ev">Số người phe Ác</label><select id="ev">${Array.from({length:evMax(n)},(_,i)=>i+1).map(v=>`<option value="${v}"${evN(n)===v?' selected':''}>${v} người${v===evDef(n)?' (khuyên dùng)':''}</option>`).join('')}</select><p class="sm mu">Mỗi đêm phe Ác chỉ giết được một người, dù đông hay ít. Phe càng đông thì càng dễ che chắn cho nhau.</p>`:''}
+  <div class="g2"><div><label class="f" for="spk">Thời gian phát biểu mỗi người</label><select id="spk">${[30,45,60,90,120].map(v=>`<option value="${v}"${S.speak==v?' selected':''}>${v} giây</option>`).join('')}</select></div>
+  <div><label class="f" for="fr">Tranh luận tự do mỗi ngày</label><select id="fr">${[120,180,300,420].map(v=>`<option value="${v}"${S.free==v?' selected':''}>${v/60} phút</option>`).join('')}</select></div></div>
+  <h4>Vai trong game</h4><p class="sm mu">Mỗi vai chỉ có tối đa một người, riêng Người Vô Can có thể nhiều. Bấm để bật hoặc tắt; nếu không đủ người, vai đứng sau sẽ không xuất hiện.</p>
+  ${[['Phe Ác','evil',['killer',...EOPT]],['Phe Thiện','good',['det','civ',...GOPT]],[`Phe thứ ba: ${rs_.T.third} (từ 12 người)`,'third',['tLead',...TOPT]]].map(([lb,k,rl])=>`<p style="margin:14px 0 6px;font-weight:700;color:${k==='evil'?'#ff8a95':k==='third'?'#c9a6ff':'#7fe0cf'}">${esc(lb)}</p>${k==='third'?`<button class="btn" data-a="t3" style="margin-bottom:8px">${S.third===false?'Đang tắt phe thứ ba. Bấm để bật':'Đang bật phe thứ ba. Bấm để tắt'}</button>`:''}<div class="picks">${rl.map(r=>{const fixed=['killer','det','civ','tLead'].includes(r),nm=r==='twin'?rs_.R.twinA.replace(/ \(A\)$/,'')+' (2 người)':rs_.R[r];return fixed?`<div class="pick" aria-pressed="true" style="cursor:default">${esc(nm)}<small>${esc(SH[r])} Luôn có.</small></div>`:`<button class="pick" data-a="rt" data-v="${r}" aria-pressed="${on(r)}">${esc(nm)}<small>${esc(SH[r])}</small></button>`}).join('')}</div>`).join('')}
+  <div class="g2"><div>${devSel()}</div><div><label class="f" for="nmd">Chế độ tên</label><select id="nmd"><option value="char"${!S.nmode||S.nmode==='char'?' selected':''}>Ai cũng dùng tên nhân vật</option><option value="own"${S.nmode==='own'?' selected':''}>Ai cũng dùng tên riêng của mình</option><option value="pick"${S.nmode==='pick'?' selected':''}>Mỗi người tự chọn với quản trò</option></select><p class="sm mu">Chọn tên riêng thì tên nhân vật được thay bằng ..tên riêng.. trong mọi hồ sơ, kể cả hồ sơ và ký ức của người khác. Chức danh giữ nguyên.</p></div></div>
+  <label class="f"><input type="checkbox" id="rv" ${S.reveal?'checked':''} style="width:20px;height:20px;vertical-align:-4px"> Lộ vai của người chết (dễ hơn)</label>
+  ${S.err?`<p class="err">${esc(S.err)}</p>`:''}<button class="btn red big" data-a="start" style="margin-top:12px">Chia vai và bắt đầu</button></div>
+  <div class="card"><h3>Cách chơi</h3><ol class="rules">
+  <li><b>Hồ sơ mật.</b> Chuyền máy để mỗi người xem nhân vật, phe, năng lực, bí mật, và ký ức thật về đêm án mạng: mình ở đâu, mang gì, đã nhìn thấy ai.</li>
+  <li><b>Manh mối.</b> Mỗi sáng có một dấu vết mới: kẻ ác đã đi từ đâu tới hiện trường, hoặc để lại vật gì. Phe Ác buộc phải khai gian để né.</li>
+  <li><b>Phát biểu bắt buộc.</b> Lần lượt từng người lên tiếng theo đồng hồ, mỗi lượt một đề bài phải trả lời. Không ai được im.</li>
+  <li><b>Đấu tố.</b> Tranh luận tự do, rồi tố tối đa 3 người. Người tố trình bày, người bị tố bào chữa, cả nhóm giơ tay biểu quyết.</li>
+  <li><b>Ban đêm.</b> Chuyền máy lần lượt, ai cũng phải chọn một người, để không ai đoán được ai có năng lực.</li>
+  <li><b>Bắt lỗi.</b> Ký ức của người khác là thật. Nếu ai đó khai ở Nhà bếp mà người nhớ đã thấy họ ở Hậu hoa viên, một trong hai đang nói dối.</li></ol></div>`;
+}
+function vReveal(){const r=S.rv,p=P(r.i);if(!r.on)return `<h2>Phát hồ sơ mật</h2><p class="mu">Người ${r.i+1} / ${S.pl.length}</p>`+cover(p.nm,'rvOn');return card(r.i)+`<button class="btn red big" data-a="rvNext">Đã nhớ. Ẩn hồ sơ và chuyền máy</button>`}
+function vIntro(){const s=sc();return `<h2>${esc(s.name)}</h2><div class="hero">${scene(s.scene)}</div><div class="card"><p class="mu">Một người đọc to cho cả nhóm:</p><p style="font-size:18px">${esc(tx(s.intro))}</p><p>Trong số các bạn có <b>${S.pl.filter(isE).length} người thuộc ${esc(s.T.evil)}</b>. Phải tìm ra họ trước khi quá muộn.</p>${S.pl.some(q=>THIRD[q.role])?`<p>${esc(T3W[s.id])} Có <b>${S.pl.filter(q=>THIRD[q.role]).length} người thuộc ${esc(s.T.third)}</b>.</p>`:''}</div><button class="btn red big" data-a="day1">Sang ngày thứ nhất</button>`}
+const autopsy=p=>`Trên người ${esc(p.nm)} có ${esc(p.item.toLowerCase())}.${S.reveal?` Vai: ${esc(sc().R[p.promo?p.was:p.role])}.`:''}`;
+function vDay(){
+  const s=sc(),sub=S.sub;let h=`<h2>Ngày ${S.day}</h2>`;
+  if(S.hq!=null){const p=P(S.hq);return h+`<div class="card"><div class="speaker">${esc(p.nm)}</div><p>${esc(ch(p)[0])} đã chết và lộ thân phận <b>${esc(s.R.hunter)}</b>. Trước khi gục xuống, ${esc(p.nm)} được kéo theo một người còn sống. ${esc(p.nm)} hãy nói to tên người đó.</p><div class="picks">${alive().map(j=>`<button class="pick" data-a="huSel" data-v="${j}" aria-pressed="${S.husel===j}">${esc(P(j).nm)}<small>${esc(sb(P(j)))}</small></button>`).join('')}</div></div><button class="btn red big" data-a="huOk" ${S.husel==null?'disabled':''}>Kéo theo người này</button>`}
+  if(S.hlog&&S.hlog.d===S.day&&(sub==='news'||sub==='res')){const a=P(S.hlog.by),b=P(S.hlog.t);h+=`<div class="card"><p style="font-size:18px"><b>${esc(a.nm)}</b> (${esc(s.R.hunter)}) đã kéo theo <b>${esc(lb(b))}</b>.</p><p class="mu">Khám nghiệm: ${autopsy(b)}</p></div>`}
+  if(S.claim){const c=S.claim;return h+`<div class="card"><h3>Ai nhận là ${esc(s.R[c.r])}?</h3><p>Người đó tự đứng ra. Chọn tên họ, máy sẽ xác minh công khai. Nhận bừa sẽ bị lộ là nói dối.</p><div class="picks">${alive().filter(j=>j!==S.res||c.r!=='judge').map(j=>`<button class="pick" data-a="clSel" data-v="${j}" aria-pressed="${c.sel===j}">${esc(P(j).nm)}<small>${esc(sb(P(j)))}</small></button>`).join('')}</div></div><div class="row"><button class="btn red" data-a="clOk" ${c.sel==null?'disabled':''}>Xác minh</button><button class="btn" data-a="clX">Huỷ</button></div>`}
+  if(S.clog&&S.clog.d===S.day)h+=`<div class="card"><p style="font-size:18px">⚖️ ${esc(S.clog.t)}</p></div>`;
+  if(S.mute!=null&&P(S.mute).alive&&sub!=='res')h+=`<div class="card"><p>🤐 <b>${esc(P(S.mute).nm)}</b> tỉnh dậy không thể cất lời. Cả ngày hôm nay ${esc(P(S.mute).nm)} không được nói, chỉ được gật, lắc hoặc chỉ tay, và mất lượt phát biểu.</p></div>`;
+  if(sub==='news'){
+    const n=S.news;
+    if(n.kind==='intro')h+=`<div class="card"><p style="font-size:18px">${esc(tx(s.intro))}</p></div>`;
+    else if(n.deaths.length)n.deaths.forEach((d,k)=>{const p=P(d);h+=`<div class="card"><p style="font-size:19px">${esc(s.death.replace('{v}',lb(p)).replace('{L}',n.locs[k]))}</p><p class="mu">Khám nghiệm: ${autopsy(p)}</p></div>`});
+    else h+=`<div class="card"><p style="font-size:19px">${esc(s.saved)}</p></div>`;
+    if(n.rev!=null)h+=`<div class="card"><p style="font-size:19px">Chuyện không thể tin nổi: <b>${esc(lb(P(n.rev)))}</b> đã sống lại!</p></div>`;
+    if(n.sus)h+=`<div class="card"><p>Đêm qua, <b>${esc(P(n.sus.i).nm)}</b> bị ghi tên nghi ngờ nhiều nhất (${n.sus.c} người).</p></div>`;
+    const c=S.clues[0];h+=`<div class="clue"><span class="sm mu">Manh mối mới</span><br>${esc(c.t)}<em>→ ${esc(c.e)}</em></div><button class="btn red big" data-a="speak" style="margin-top:12px">Bắt đầu vòng phát biểu bắt buộc</button>`;
+  }else if(sub==='speak'){
+    const sp=S.sp,i=sp.o[sp.k];
+    h+=`<div class="card"><p class="mu">Lượt ${sp.k+1} / ${sp.o.length}</p><div class="speaker">${esc(P(i).nm)}</div><p class="mu">${esc(ch(P(i))[0])} · ${esc(ch(P(i))[1])}</p><div class="prompt">${esc(sp.pr[sp.k])}</div>${timerV()}</div>
+    <button class="btn red big" data-a="spNext">${sp.k+1<sp.o.length?`Xong. Mời ${esc(P(sp.o[sp.k+1]).nm)}`:'Xong. Sang tranh luận tự do'}</button>`;
+  }else if(sub==='free'){
+    h+=`<div class="card"><h3>Tranh luận tự do</h3><p>Chất vấn, đối chiếu lời khai với manh mối và ký ức của nhau, lập phe. Ai im lặng quá lâu sẽ bị nghi.</p>${timerV()}</div><button class="btn red big" data-a="toNom">Sang đấu tố</button>`;
+  }else if(sub==='nom'){
+    const sel=S.nom||[];
+    h+=`<div class="card"><h3>Ai bị đưa ra đấu tố?</h3><p class="mu">Chọn tối đa 3 người, mỗi người phải có ít nhất hai người đứng ra tố.</p><div class="picks">${alive().map(i=>`<button class="pick" data-a="nomT" data-v="${i}" aria-pressed="${sel.includes(i)}">${esc(P(i).nm)}<small>${esc(ch(P(i))[0])}</small></button>`).join('')}</div></div>
+    <div class="row"><button class="btn red" data-a="duel" ${sel.length?'':'disabled'}>Đối chất (${sel.length})</button><button class="btn" data-a="skipDay">Không ai bị tố, sang đêm</button></div>`;
+  }else if(sub==='duel'){
+    const d=S.du,i=d.l[d.k];
+    h+=`<div class="card"><p class="mu">Đối chất ${d.k+1} / ${d.l.length}</p><div class="speaker">${esc(P(i).nm)}</div><div class="prompt">${d.st===0?'Người tố trình bày: vì sao người này thuộc phe Ác?':i===S.mute?esc(P(i).nm)+' đang bị câm lặng, không được bào chữa. Ai muốn bênh vực có thể nói thay.':esc(P(i).nm)+' tự bào chữa, có thể tố ngược lại người khác.'}</div>${timerV()}</div><button class="btn red big" data-a="duNext">Tiếp</button>`;
+  }else if(sub==='vote'){
+    const v=S.vt,tot=Object.values(v).reduce((a,b)=>a+b,0),al=alive().length,mb=S.mayor!=null&&P(S.mayor).alive?1:0;
+    h+=`<div class="card"><h3>Biểu quyết</h3><p class="mu">Gọi tên từng người, ai đồng ý xử thì giơ tay. Mỗi người còn sống một phiếu, có thể bỏ phiếu tha.</p>
+    ${[...S.du.l,'x'].map(k=>`<div class="vote"><div><b>${k==='x'?'Tha, không xử ai':esc(P(k).nm)}</b></div><button class="btn" data-a="vD" data-v="${k}" aria-label="Bớt">−</button><span class="n">${v[k]||0}</span><button class="btn" data-a="vU" data-v="${k}" aria-label="Thêm">+</button></div>`).join('')}
+    ${S.mayor!=null&&P(S.mayor).alive?`<p><b>${esc(P(S.mayor).nm)}</b> (${esc(s.R.mayor)}) có 2 phiếu.</p>`:''}<p class="${tot>al+mb?'err':'mu'}">Đã ghi ${tot} / ${al+mb} phiếu.</p>${S.mayor==null&&S.pl.some(q=>q.role==='mayor')?`<button class="btn" data-a="clm" data-v="mayor">Có người nhận là ${esc(s.R.mayor)}?</button>`:''}</div><button class="btn red big" data-a="vOk" ${tot>al+mb||!tot?'disabled':''}>Công bố kết quả</button>`;
+  }else if(sub==='res'){
+    const r=S.res;
+    if(r==null)h+=`<div class="card"><p style="font-size:19px">Phiếu chia đều hoặc cả nhóm chọn tha. Hôm nay không ai bị xử.</p></div>`;
+    else if(!P(r).alive){const p=P(r);h+=`<div class="card"><div class="speaker">${esc(p.nm)}</div><p>${esc(ch(p)[0])} bị cả nhóm biểu quyết xử. Mời nói lời cuối.</p>${timerV()}<p class="mu">Khám nghiệm: ${autopsy(p)}</p>${!(S.used||{}).judge&&S.pl.some(q=>q.role==='judge'&&q.alive)?`<button class="btn" data-a="clm" data-v="judge">Có người dùng quyền ${esc(s.R.judge)}?</button>`:''}</div>`}
+    h+=`<button class="btn red big" data-a="night">Màn đêm buông xuống</button>`;
+  }
+  return h+dossier();
+}
+function eff(i){const p=P(i),r=p.role,u=S.used||{},dead=S.pl.some(q=>!q.alive);
+  if(S.block===i&&BLK[r])return'blocked';
+  if((r==='poisoner'&&u.poison)||(r==='healer'&&(u.heal||!dead))||(r==='tCharm'&&u.charm)||(r==='medium'&&!dead))return'civ';
+  return ['judge','mayor','hunter','twinA','twinB','traitor','tShield','tConv'].includes(r)?'civ':r}
+function vNight(){
+  const n=S.nt,s=sc();
+  if(n.k<0&&GM())return `<h2>Đêm thứ ${S.day}</h2><div class="hero">${scene(s.scene)}</div><div class="card"><p class="mu">Quản trò đọc:</p><p style="font-size:18px">Màn đêm buông xuống. Tất cả nhắm mắt.${S.day===1?` ${s.T.evil} mở mắt nhận mặt nhau, rồi nhắm lại.${S.pl.some(q=>THIRD[q.role])?` ${s.T.third} cũng mở mắt nhận mặt nhau, rồi nhắm lại.`:''}`:''}</p><p class="sm mu">Máy sẽ nhắc gọi từng vai theo thứ tự: phe Ác trước, rồi phe thứ ba, rồi phe Thiện. Người được gọi mở mắt, chỉ tay vào người mình chọn; quản trò bấm theo. Kết quả soi, dò sẽ được ra hiệu tại chỗ và gửi vào hồ sơ trên máy người chơi.</p></div><button class="btn red big" data-a="ntGo">Bắt đầu gọi vai</button>`;
+  if(n.k<0)return `<h2>Đêm thứ ${S.day}</h2><div class="hero">${scene(s.scene)}</div><div class="card"><p>Tất cả im lặng. Máy được chuyền lần lượt theo vòng. Ai cũng phải chọn một người, kể cả người không có năng lực, để không lộ ai đang hành động.</p></div><button class="btn red big" data-a="ntGo">Bắt đầu chuyền máy</button>`;
+  const i=n.o[n.k],p=P(i);
+  if(!n.on)return `<h2>Đêm thứ ${S.day}</h2><p class="mu">Người ${n.k+1} / ${n.o.length}</p>`+cover(p.nm,'ntOn');
+  const gh=GM()?`<h2>Đêm thứ ${S.day}</h2><p class="mu">Gọi vai ${n.k+1} / ${n.o.length}</p><div class="card"><h3>Gọi ${esc(s.R[p.role])} dậy</h3><p>Người giữ vai: <b>${esc(lb(p))}</b>${eff(i)==='blocked'?'. Đêm nay người này bị phá rối: vẫn gọi dậy, ra hiệu năng lực mất tác dụng.':''}</p></div>`:card(i,1);
+  if(n.done)return gh+`<div class="card"><h3>${esc(n.res)}</h3>${GM()?'<p class="sm mu">Ra hiệu hoặc thì thầm kết quả cho người này. Kết quả cũng đã vào hồ sơ trên máy họ.</p>':''}</div><button class="btn red big" data-a="ntNext">${GM()?'Bảo người này nhắm mắt, gọi vai tiếp':'Ẩn và chuyền máy'}</button>`;
+  const r=eff(i),sel=n.sel,dead=S.pl.map((x,j)=>j).filter(j=>!P(j).alive);
+  let opts=alive().filter(j=>j!==i),q='',skip=false;
+  const kp=n.kp!=null?` Đồng bọn đang nhắm giết: <b>${esc(P(n.kp).nm)}</b>.`:'',tk=n.tk!=null?` Thủ lĩnh đang nhắm giết: <b>${esc(P(n.tk).nm)}</b>.`:'';
+  const notKnow=j=>!KNOW[P(j).role];
+  if(r==='killer'){opts=opts.filter(notKnow);q=`Chọn người sẽ bị giết đêm nay.${n.kp!=null?` Đồng bọn vừa đề xuất: <b>${esc(P(n.kp).nm)}</b>.`:''}`}
+  else if(r==='silencer'){opts=opts.filter(notKnow);q='Chọn người sẽ không thể cất lời suốt ngày mai.'+kp}
+  else if(r==='acc'){opts=opts.filter(notKnow);q='Chọn người để giá hoạ. Đêm kế tiếp, nếu bị soi, họ sẽ hiện ÁC.'+kp}
+  else if(r==='scout'){opts=opts.filter(notKnow);q='Chọn người để biết chính xác vai của họ.'+kp}
+  else if(r==='blocker'){opts=opts.filter(notKnow);q='Chọn người sẽ bị phá rối: suốt đêm kế tiếp, năng lực của họ mất tác dụng.'+kp}
+  else if(r==='poisoner'){opts=opts.filter(notKnow);skip=true;q='Bạn chỉ có một liều độc. Chọn người để đầu độc đêm nay, hoặc để dành.'+kp}
+  else if(r==='det')q='Chọn người để soi phe.';
+  else if(r==='med')q=`Chọn người để biết họ thật sự ở đâu ${esc(s.hs)}.`;
+  else if(r==='guard'){opts=alive().filter(j=>j!==S.lastP);q=`Chọn người để bảo vệ đêm nay${S.lastP!=null?` (không được chọn lại ${esc(P(S.lastP).nm)})`:''}.`}
+  else if(r==='spy')q='Chọn người để biết họ có năng lực đặc biệt hay không.';
+  else if(r==='msg')q='Chọn người nhận mật thư. Sáng mai họ sẽ biết chắc bạn là người phe Thiện.';
+  else if(r==='seer')q='Chọn hai người để biết họ cùng phe hay khác phe.';
+  else if(r==='medium'){opts=dead;q='Chọn một người đã chết để biết vai thật của họ.'}
+  else if(r==='healer'){opts=dead;skip=true;q='Bạn chỉ cứu được một lần. Chọn người đã chết để họ sống lại vào sáng mai, hoặc để dành.'}
+  else if(r==='tracker')q='Chọn người để bám theo. Sáng mai bạn sẽ biết đêm nay họ đã chọn ai.';
+  else if(r==='tLead'){opts=opts.filter(j=>!THIRD[P(j).role]);q='Chọn người phe bạn sẽ giết đêm nay.'}
+  else if(r==='tCharm'){opts=opts.filter(j=>!THIRD[P(j).role]);skip=true;q='Bạn chỉ chiêu mộ được một lần, và chỉ thành công với Người Vô Can. Chọn người, hoặc để dành.'+tk}
+  else q=(r==='blocked'?'<b>Đêm nay bạn bị phá rối, năng lực không có tác dụng.</b> ':'')+(['judge','mayor'].includes(p.role)?'Năng lực của bạn dùng vào ban ngày. ':'')+'Ghi tên người bạn nghi nhất.'+(THIRD[p.role]?tk:'');
+  const isSel=j=>Array.isArray(sel)?sel.includes(j):sel===j,ready=r==='seer'?Array.isArray(sel)&&sel.length===2:sel!=null;
+  return gh+`<div class="card">${GM()?'':`<h3>${esc(s.R[p.role])}</h3>`}<p>${q}</p><div class="picks">${opts.map(j=>`<button class="pick" data-a="ntSel" data-v="${j}" aria-pressed="${isSel(j)}">${esc(P(j).nm)}<small>${esc(sb(P(j)))}</small></button>`).join('')}</div></div><button class="btn red big" data-a="ntOk" ${ready?'':'disabled'}>Xác nhận</button>${skip?`<button class="btn big" data-a="ntSkip" style="margin-top:8px">Để dành, đêm nay không dùng</button>`:''}`;
+}
+function vEnd(){
+  const s=sc(),W=S.win,ev=S.pl.filter(isE),orig=S.pl.filter(p=>p.role==='killer'&&!p.promo),wn=W==='good'?s.T.good+' thắng':W==='evil'?s.T.evil+' thắng':W==='third'?s.T.third+' thắng':'Hoà',wc=W==='good'?'var(--tl)':W==='third'?'#b07cff':'var(--red)',wt=W==='good'?'Kẻ ác cuối cùng đã bị lôi ra ánh sáng.':W==='evil'?'Khi trời sáng, không còn đủ người để chống lại bóng tối.':W==='third'?'Trong lúc hai phe kia lo tìm nhau, thế lực thứ ba đã lặng lẽ nắm trọn cục diện.':'Hai thế lực đen tối đã cùng nhau tận diệt, không ai còn đứng lại.';
+  return `<div class="hero">${scene(s.scene)}</div><div class="card win"><div class="dsp" style="color:${wc}">${esc(wn)}</div><p>${esc(wt)}</p></div>
+  <div class="card"><h3>Sự thật</h3><p>Kẻ ra tay đêm án mạng: ${orig.map(p=>`<b>${esc(p.nm)}</b> trong vai ${esc(p.own?ch(p)[1]:ch(p)[0])}`).join(' và ')}. ${esc(tx(s.motive[S.motive]))}</p>
+  <p>${ev.map(p=>`${esc(ch(p)[0])} thật ra ở ${esc(p.loc)} và mang theo ${esc(p.item.toLowerCase())}`).join('; ')}.</p></div>
+  <div class="card"><h3>Toàn bộ hồ sơ</h3><div class="tbl"><table><tr><th>Người chơi</th><th>Nhân vật và bí mật</th><th>Vai</th><th>Sự thật</th><th>Kết cục</th></tr>${S.pl.map(p=>`<tr><td><b>${esc(p.nm)}</b></td><td>${esc(ch(p)[0])}<br><span class="mu">${esc(ch(p)[3])}</span></td><td><span class="chip ${fac(p)==='evil'?'e':fac(p)==='third'?'t':'g'}">${esc(s.R[p.promo?p.was:p.role])}${p.promo?' → '+esc(s.R[p.role]):''}</span></td><td>${esc(p.loc)} · ${esc(p.item)}</td><td>${p.alive?'Sống sót':p.out.how==='night'?`Chết đêm ${p.out.d}`:p.out.how==='hunt'?`Bị kéo theo ngày ${p.out.d}`:`Bị xử ngày ${p.out.d}`}</td></tr>`).join('')}</table></div></div>
+  <div class="row"><button class="btn red" data-a="again">Chơi lại cùng nhóm</button><button class="btn" data-a="reset">Về màn hình đầu</button></div>`;
+}
+function vPeek(){
+  const k=S.pk;
+  if(k.i==null)return `<h2>Xem lại hồ sơ mật</h2><div class="card"><p>Ai muốn xem lại hồ sơ của mình?</p><div class="picks">${S.pl.map((p,i)=>`<button class="pick" data-a="pkSel" data-v="${i}">${esc(p.nm)}</button>`).join('')}</div></div><button class="btn" data-a="pkX">Quay lại</button>`;
+  if(!k.on)return cover(P(k.i).nm,'pkOn')+`<button class="btn" data-a="pkX">Quay lại</button>`;
+  return card(k.i)+`<button class="btn red big" data-a="pkX">Ẩn hồ sơ và quay lại</button>`;
+}
+/* ===== Tên nhân vật hay tên riêng ===== */
+const rid=n=>{const a='abcdefghijkmnpqrstuvwxyz23456789';let s='';const r=new Uint32Array(n);crypto.getRandomValues(r);r.forEach(x=>s+=a[x%a.length]);return s};
+const VL='\\p{L}\\p{M}';
+function aliases(full){const w=full.split(' '),f=[full];if(w.length>=3&&w[1][0]===w[1][0].toUpperCase())f.push(w.slice(1).join(' '));return f}
+function tx(str){if(!S.pl||!str)return str;let s=String(str);
+  S.pl.forEach(p=>{if(!p.own)return;aliases(sc().ch[p.ch][0]).forEach(a=>{s=s.replace(new RegExp(`(?<![${VL}])${a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?![${VL}])`,'gu'),()=>`..${p.nm}..`)})});return s}
+const lb=p=>p.own?`..${p.nm}..`:`${p.nm} (${ch(p)[0]})`;
+const sb=p=>p.own?ch(p)[1]:ch(p)[0];
+function vNames(){const s=sc();return `<h2>Chọn tên</h2><div class="card"><p>Lần lượt từng người nói với quản trò: dùng <b>tên nhân vật</b> hay <b>tên riêng</b> của mình. Nếu chọn tên riêng, tên nhân vật sẽ được thay bằng <b>..tên riêng..</b> trong mọi hồ sơ, kể cả hồ sơ và ký ức của người khác. Chức danh vẫn giữ nguyên.</p></div>
+  ${S.pl.map((p,i)=>{const c=s.ch[p.ch];return `<div class="card"><div class="row sp"><div><b>${esc(p.nm)}</b><br><span class="mu sm">được xếp vai ${esc(c[0])}, ${esc(c[1])}</span></div><div class="row"><button class="btn${p.own?'':' red'}" data-a="own0" data-v="${i}" aria-pressed="${!p.own}">${esc(c[0])}</button><button class="btn${p.own?' red':''}" data-a="own1" data-v="${i}" aria-pressed="${!!p.own}">..${esc(p.nm)}..</button></div></div></div>`}).join('')}
+  <button class="btn red big" data-a="namesOk">Chốt tên, phát hồ sơ</button>`}
+
+/* ===== Mỗi người một máy: QR và đồng bộ ===== */
+const BASE='https://claude.ai/artifact/PvWtayV1m5dSpV9BFQ7gGy';
+const ONCL=typeof window.claude?.use==='function';
+const purl=p=>ONCL?`${BASE}#p-${p.tk}`:`${location.origin}${location.pathname}#join=${S.gid}&tk=${p.tk}`;
+/* Phòng chơi qua PeerJS (giống file masoi): máy quản trò làm phòng, máy người chơi nối thẳng vào */
+const PEER_URLS=['https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];
+const peerId=c=>'demdauto-v1-'+c;
+function loadScript(urls){return new Promise((res,rej)=>{let i=0;const next=()=>{if(i>=urls.length)return rej(new Error('load'));const sc_=document.createElement('script');sc_.src=urls[i++];sc_.onload=()=>res();sc_.onerror=()=>{sc_.remove();next()};document.head.appendChild(sc_)};next()})}
+const NET={peer:null,gid:null,on:false,err:null,busy:false,conns:{},sent:{}};
+const online=p=>{const c=NET.conns[p.tk];return !!(c&&c.open)};
+async function hostUp(){if(ONCL||!S||!S.pl||!S.dev||S.dev==='one'||S.phase==='setup'||NET.busy)return;if(NET.peer&&!NET.peer.destroyed&&NET.gid===S.gid)return;
+  NET.busy=true;try{if(!window.Peer)await loadScript(PEER_URLS)}catch(e){NET.busy=false;NET.err='Không tải được thư viện kết nối. Kiểm tra mạng Internet rồi tải lại trang.';render();return}
+  if(NET.peer)try{NET.peer.destroy()}catch(e){}
+  NET.conns={};NET.sent={};NET.on=false;NET.err=null;NET.gid=S.gid;
+  const peer=new Peer(peerId(S.gid),Object.assign({debug:0},window.__peerCfg||{}));NET.peer=peer;NET.busy=false;
+  peer.on('open',()=>{NET.on=true;NET.err=null;netPaint()});
+  peer.on('connection',conn=>{conn.on('data',d=>{if(!d||typeof d!=='object'||d.t!=='hello')return;const tk=String(d.tk||'').replace(/[^a-z0-9]/g,'').slice(0,24),i=S.pl?S.pl.findIndex(p=>p.tk===tk):-1;
+      if(i<0||String(d.g)!==S.gid){try{conn.send({t:'err',msg:'Mã này không thuộc ván đang chơi. Nhờ quản trò hiện lại mã QR của bạn.'})}catch(e){}return}
+      const old=NET.conns[tk];if(old&&old!==conn)try{old.close()}catch(e){}NET.conns[tk]=conn;const v=pview(i);NET.sent[tk]=JSON.stringify(v);try{conn.send({t:'state',v})}catch(e){}netPaint()});
+    const drop=()=>{for(const k in NET.conns)if(NET.conns[k]===conn)delete NET.conns[k];netPaint()};conn.on('close',drop);conn.on('error',drop)});
+  peer.on('disconnected',()=>{NET.on=false;netPaint();setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},2500)});
+  peer.on('error',err=>{if(err.type==='unavailable-id')NET.err='Phòng của ván này đang mở trên một máy khác. Đóng máy kia rồi tải lại trang.';else if(err.type!=='peer-unavailable')NET.err='Không kết nối được máy chủ phòng. Kiểm tra mạng Internet.';netPaint()});
+}
+function netPaint(){const el=document.getElementById('netst');if(el)render()}
+function netNote(){if(ONCL)return dbNote();const n=S.pl?S.pl.filter(online).length:0;return `<p id="netst" class="${NET.err?'err':'sm mu'}">${NET.err?esc(NET.err):NET.on?`🟢 Phòng đang mở · ${n}/${S.pl.length} máy đang kết nối. Giữ trang này mở trên máy quản trò suốt ván.`:'Đang mở phòng…'}</p>`}
+function hostPush(){if(ONCL||!NET.peer)return;S.pl.forEach((p,i)=>{const c=NET.conns[p.tk];if(!c||!c.open)return;const v=pview(i),j=JSON.stringify(v);if(NET.sent[p.tk]===j)return;try{c.send({t:'state',v});NET.sent[p.tk]=j}catch(e){}})}
+let DB=null,dbSt='wait',QRL=null;
+function qrLib(){return Promise.resolve(typeof window.qrcode==='function')}
+function paintQR(){const b=document.getElementById('qrbox');if(!b)return;const u=b.dataset.u;qrLib().then(ok=>{if(!ok||!document.body.contains(b)){if(!ok)b.textContent='Không tải được bộ tạo QR. Hãy mở đường link bên dưới trên máy người chơi.';return}const q=window.qrcode(0,'M');q.addData(u);q.make();b.innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true})})}
+function dbNote(){return dbSt==='ok'?'':dbSt==='wait'?`<p class="sm mu">Đang kết nối kho dữ liệu chung…</p>`:`<p class="err">Chưa kết nối được kho dữ liệu chung, nên máy người chơi sẽ không nhận được hồ sơ. Bạn cần đăng nhập claude.ai và mở trang này từ tài khoản chủ trang. Tạm thời có thể chuyển sang chơi chung một máy.</p>`}
+function vQRList(back){const ms=S.dev==='gm';return `<h2>${back==='reveal'?'Phát hồ sơ qua QR':'Quét QR để vào lại phòng'}</h2><div class="card"><p>Chọn người chơi để hiện mã QR. Người đó quét bằng camera điện thoại${ONCL?', đăng nhập claude.ai':''} và sẽ thấy đúng hồ sơ mật của mình. Ai lỡ thoát ra, mất mạng hay đổi máy thì quét lại mã của mình là vào lại đúng vai, đúng năng lực.</p><p class="sm mu">Trang cần được chia sẻ cho người chơi (bằng link hoặc mời từng người). Hồ sơ trên máy người chơi tự cập nhật sau mỗi đêm.</p>${netNote()}<div class="picks">${S.pl.map((p,i)=>`<button class="pick" data-a="qrSel" data-v="${i}">${esc(p.nm)}<small>${ms?esc(sc().R[p.role])+' · ':''}${p.alive?'Còn sống':'Đã chết'}${!ONCL&&online(p)?' · 🟢 đã vào':''}</small></button>`).join('')}</div></div>${back==='reveal'?`<button class="btn red big" data-a="qrDone">Mọi người đã có hồ sơ, bắt đầu</button>`:`<button class="btn big" data-a="qrX">Quay lại ván</button>`}`}
+function vQR(){const q=S.qr;if(q.i==null)return vQRList(q.back);const p=P(q.i),u=purl(p);
+  return `<div class="card" style="text-align:center"><p class="mu">Mã riêng của</p><div class="who" style="font-size:30px;font-family:'Playfair Display',serif;font-weight:900">${esc(p.nm)}</div>${S.dev==='gm'?`<p class="sm mu">Vai: ${esc(sc().R[p.role])} (chỉ quản trò thấy dòng này)</p>`:''}<div id="qrbox" data-u="${esc(u)}" style="background:#fff;border-radius:12px;padding:10px;max-width:340px;margin:12px auto;color:#111">Đang tạo mã…</div><p class="sm" style="word-break:break-all">${esc(u)}</p><p class="sm mu">Chỉ đưa mã này cho đúng ${esc(p.nm)}: ai quét được mã cũng xem được hồ sơ của người này.</p></div><button class="btn red big" data-a="qrBack">Xong, quay lại danh sách</button>`}
+function pview(i){const p=P(i),s=sc();
+  const v={g:S.gid,title:s.name,me:p.nm,alive:p.alive,ph:S.phase,day:S.day,file:cardB(i),al:S.pl.filter(q=>q.alive).map(lb),de:S.pl.filter(q=>!q.alive).map(lb),news:[],clues:(S.clues||[]).map(c=>({d:c.d,t:c.t,e:c.e}))};
+  if(S.phase!=='reveal')v.news.push({d:0,t:tx(s.intro)});
+  if(S.phase==='end')v.end=S.win==='good'?s.T.good+' thắng':S.win==='evil'?s.T.evil+' thắng':S.win==='third'?s.T.third+' thắng':'Hoà';
+  return v}
+const sent={};let syT=null,syRun=false;
+function sync(){if(S.dev==='one'||!S.dev||!S.pl||S.phase==='setup'||S.phase==='names')return;hostUp();clearTimeout(syT);syT=setTimeout(()=>{hostPush();syncNow()},500)}
+async function syncNow(){if(syRun){sync();return}if(!DB)return;syRun=true;
+  try{for(let i=0;i<S.pl.length;i++){const p=P(i),v=pview(i),j=JSON.stringify(v);if(sent[p.tk]===j)continue;
+    try{await DB.doc('pv/'+p.tk).set({...v,at:Date.now()});sent[p.tk]=j}catch(e){dbSt='err'}}}finally{syRun=false}}
+async function initDB(){if(!ONCL){dbSt='none';return}try{DB=await window.claude?.use?.('db')}catch(e){DB=null}dbSt=DB?'ok':'none';if(S&&!S.pv&&(S.qr||S.phase==='reveal'))render();sync()}
+
+/* ===== Màn hình trên máy người chơi ===== */
+let PV=null;
+function pvRender(){const d=PV.d;let h='';
+  if(PV.st==='wait')h=`<div class="card"><p>${esc(PV.msg||'Đang mở hồ sơ của bạn…')}</p></div>`;
+  else if(PV.st==='err')h=`<div class="card"><h3>Chưa vào được phòng</h3><p>${esc(PV.msg)}</p></div>`;
+  else if(PV.st==='nodb')h=`<div class="card"><h3>Chưa mở được hồ sơ</h3><p>Hãy đăng nhập claude.ai trên máy này, rồi quét lại mã QR. Nếu vẫn không được, nhờ quản trò kiểm tra trang đã được chia sẻ cho bạn chưa.</p></div>`;
+  else if(PV.st==='none')h=`<div class="card"><h3>Không tìm thấy hồ sơ</h3><p>Mã này không còn dùng được hoặc ván chưa phát hồ sơ. Nhờ quản trò hiện lại mã QR của bạn.</p></div>`;
+  else{h=(PV.msg&&PV.live===false?`<p class="err">${esc(PV.msg)}</p>`:'')+`<p class="mu">${esc(d.title)} · ${d.ph==='night'?'Đêm':'Ngày'} ${esc(d.day)}${d.alive?'':' · bạn đã chết'}</p>`;
+    if(d.end)h+=`<div class="card win"><div class="dsp">${esc(d.end)}</div><p>Ván đã kết thúc. Xem tổng kết trên máy quản trò.</p></div>`;
+    h+=fileH(d.file);
+    if(d.news&&d.news.length)h+=`<div class="card"><h3>Thông báo</h3>${d.news.map(n=>`<p>${n.d?`<span class="sm mu">Ngày ${esc(n.d)} · </span>`:''}${esc(n.t)}</p>`).join('')}</div>`;
+    if(d.clues&&d.clues.length)h+=`<div class="card"><h3>Manh mối</h3>${d.clues.map((c,j)=>`<div class="clue${j?' old':''}"><span class="sm mu">Ngày ${esc(c.d)}</span><br>${esc(c.t)}<em>→ ${esc(c.e)}</em></div>`).join('')}</div>`;
+    h+=`<div class="card"><h3>Còn sống (${d.al.length})</h3><div class="chips">${d.al.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}${d.de.map(x=>`<span class="chip dead">${esc(x)}</span>`).join('')}</div></div>`}
+  topEl.innerHTML=`<div class="top"><div><b>Đêm đấu tố</b> <span>${PV.d?'Hồ sơ của '+esc(PV.d.me):'Hồ sơ người chơi'}</span></div><button class="btn" data-pv="hide">${PV.hide?'Hiện hồ sơ':'Che màn hình'}</button></div>`;
+  app.innerHTML=PV.hide?`<div class="card cover"><p class="mu">Đã che hồ sơ</p><button class="btn red big" data-pv="hide">Hiện lại</button></div>`:h}
+const PL={peer:null,conn:null,timer:null};
+async function pvPeer(code,tk){PV={st:'wait',d:null,hide:false};pvRender();
+  document.addEventListener('click',e=>{if(e.target.closest('[data-pv]')){PV.hide=!PV.hide;pvRender()}});
+  const say=t=>{PV.msg=t;if(PV.st!=='ok'){PV.st='wait'}pvRender()};
+  try{if(!window.Peer)await loadScript(PEER_URLS)}catch(e){PV.st='err';PV.msg='Không tải được thư viện kết nối. Kiểm tra mạng rồi tải lại trang.';return pvRender()}
+  const retry=()=>{clearTimeout(PL.timer);PL.timer=setTimeout(()=>{if(PL.peer&&PL.peer.open)dial();else start()},3000)};
+  const dial=()=>{if(PL.conn)try{PL.conn.close()}catch(e){}const c=PL.peer.connect(peerId(code),{reliable:true});PL.conn=c;
+    c.on('open',()=>c.send({t:'hello',g:code,tk}));
+    c.on('data',d=>{if(!d||typeof d!=='object')return;if(d.t==='err'){PV.st='err';PV.msg=String(d.msg||'');return pvRender()}if(d.t==='state'&&d.v){const old=PV.d;PV.d=d.v;PV.st='ok';PV.live=true;if(old&&JSON.stringify(old.file)!==JSON.stringify(d.v.file))try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}pvRender()}});
+    c.on('close',()=>{if(PL.conn===c){PV.live=false;say('Mất kết nối với máy quản trò, đang thử lại…');retry()}})};
+  const start=()=>{if(PL.peer&&!PL.peer.destroyed){if(PL.peer.open)dial();return}PL.peer=new Peer(undefined,Object.assign({debug:0},window.__peerCfg||{}));
+    PL.peer.on('open',dial);PL.peer.on('error',err=>{say(err.type==='peer-unavailable'?'Chưa thấy phòng. Máy quản trò cần đang mở trang. Đang thử lại…':'Mạng chập chờn, đang thử lại…');retry()});
+    PL.peer.on('disconnected',()=>setTimeout(()=>{try{if(!PL.peer.destroyed)PL.peer.reconnect()}catch(e){}},2000))};
+  start()}
+async function pvBoot(tk){PV={st:'wait',d:null,hide:false};pvRender();
+  document.addEventListener('click',e=>{if(e.target.closest('[data-pv]')){PV.hide=!PV.hide;pvRender()}});
+  const to=setTimeout(()=>{if(PV.st==='wait'){PV.st='nodb';pvRender()}},15000);
+  let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
+  if(!db){clearTimeout(to);PV.st='nodb';pvRender();return}
+  db.doc('pv/'+tk).onSnapshot(s=>{if(!s.exists){if(s.metadata&&s.metadata.fromCache)return;clearTimeout(to);PV.st='none';pvRender();return}clearTimeout(to);PV.d=s.data();PV.st='ok';pvRender()},()=>{clearTimeout(to);PV.st='nodb';pvRender()});
+}
+
+function devSel(){return `<label class="f" for="dv">Cách chơi</label><select id="dv"><option value="one"${!S.dev||S.dev==='one'?' selected':''}>Chung một máy, chuyền tay nhau</option><option value="qr"${S.dev==='qr'?' selected':''}>Mỗi người một máy (quét QR), không quản trò</option><option value="gm"${S.dev==='gm'?' selected':''}>Có quản trò, mỗi người một máy (giống Ma sói)</option></select><p class="sm mu">${S.dev==='gm'?'Một người làm quản trò, cầm máy chính và không chơi. Người chơi quét QR để xem hồ sơ trên máy mình. Ban đêm, cả bàn nhắm mắt. Quản trò gọi từng vai dậy theo thứ tự, người chơi chỉ tay chọn, quản trò bấm trên máy. Ai thoát ra thì quản trò chọn vai của người đó để hiện lại mã QR.':S.dev==='qr'?'Người chơi quét QR để xem hồ sơ trên máy mình. Ban đêm vẫn chuyền máy chính để chọn mục tiêu.':'Mọi thao tác trên một điện thoại, chuyền tay khi cần xem bí mật.'}${S.dev&&S.dev!=='one'?(ONCL?' Người chơi cần đăng nhập claude.ai, và trang phải được chia sẻ cho họ.':' Máy quản trò phải giữ trang mở suốt ván; mọi máy cần có mạng Internet.'):''}</p>`}
+function vRoles(){const s=SC.find(x=>x.id===S.scen)||SC[0],X=(n,d)=>`<div class="mem"><b>${esc(n)}</b>${esc(d)}</div>`;
+  return `<h2>Danh sách vai và chức năng</h2><p class="mu">Tên vai đổi theo bối cảnh. Đang xem theo: ${esc(s.name)}.</p>
+  ${[['Phe Ác',['killer',...EOPT]],['Phe Thiện',['det','civ',...GOPT.map(r=>r==='twin'?'twinA':r)]],[`Phe thứ ba: ${XR[s.id]?XR[s.id].T3||s.T.third:s.T.third} (từ 12 người)`,['tLead',...TOPT,'tConv']]].map(([t,rl])=>`<div class="card"><h3>${esc(t)}</h3>${rl.map(r=>X(r==='twinA'?s.R.twinA.replace(/ \(A\)$/,'')+' (2 người)':s.R[r]||r,RD[r])).join('')}</div>`).join('')}
+  <button class="btn" data-a="rolesX">Quay lại</button>`}
+
+let rs=0;
+function render(){
+  const s=sc(),ph=S.phase;
+  topEl.innerHTML=`<div class="top"><div class="row"><a class="btn" href="/" aria-label="Về trang chủ Game Của Sóc">← Trang chủ</a><div><b>Đêm đấu tố</b> <span>${ph==='setup'?'':esc(s.name)+(ph==='day'?` · Ngày ${S.day}`:ph==='night'?` · Đêm ${S.day}`:'')}</span></div></div><div class="row">${S.dev&&S.dev!=='one'&&S.pl&&!['setup','names','reveal'].includes(ph)&&!S.qr?`<button class="btn" data-a="qrOpen">Mã QR</button>`:''}${ph==='setup'?'':`<button class="btn" data-a="reset">${rs?'Bấm lần nữa để huỷ':'Ván mới'}</button>`}</div></div>`;
+  app.innerHTML=S.roles?vRoles():S.qr?vQR():S.pk?vPeek():ph==='setup'?vSetup():ph==='names'?vNames():ph==='reveal'?(S.dev&&S.dev!=='one'?vQRList('reveal'):vReveal()):ph==='intro'?vIntro():ph==='day'?vDay():ph==='night'?vNight():vEnd();
+  const nm=document.getElementById('nm');
+  if(nm){nm.addEventListener('input',()=>{S.names=nm.value;save();document.getElementById('nml').textContent=`Người chơi, mỗi dòng một tên (đang có ${names().length})`});nm.addEventListener('change',()=>render())}
+  const sk=document.getElementById('spk');if(sk)sk.onchange=()=>{S.speak=+sk.value;save()};
+  const fr=document.getElementById('fr');if(fr)fr.onchange=()=>{S.free=+fr.value;save()};
+  const ev=document.getElementById('ev');if(ev)ev.onchange=()=>{S.evil=+ev.value;save();render()};
+  const dv=document.getElementById('dv');if(dv)dv.onchange=()=>{S.dev=dv.value;save();render()};
+  const nd=document.getElementById('nmd');if(nd)nd.onchange=()=>{S.nmode=nd.value;save()};
+  const rv=document.getElementById('rv');if(rv)rv.onchange=()=>{S.reveal=rv.checked;save()};
+  paintQR();sync();
+}
+const keep=()=>({dev:S.dev,nmode:S.nmode,third:S.third,off:S.off,evil:S.evil,scen:S.scen,names:S.names,speak:S.speak,free:S.free,reveal:S.reveal});
+const A={
+  roles:()=>{S.roles=true},rolesX:()=>{S.roles=false},
+  own0:v=>{P(+v).own=false},own1:v=>{P(+v).own=true},namesOk:()=>{S.phase='reveal'},
+  qrOpen:()=>{S.qr={i:null,back:'game'}},qrSel:v=>{S.qr={i:+v,back:S.phase==='reveal'?'reveal':'game'}},qrBack:()=>{S.qr=S.phase==='reveal'?null:{i:null,back:'game'}},qrX:()=>{S.qr=null},qrDone:()=>{S.qr=null;S.phase='intro'},
+  scen:v=>{S.scen=v},start:()=>start(),
+  t3:()=>{S.third=S.third===false?true:false},
+  rt:v=>{S.off=S.off||[];const j=S.off.indexOf(v);if(j>=0)S.off.splice(j,1);else S.off.push(v)},
+  rvOn:()=>{S.rv.on=true},rvNext:()=>{S.rv.i++;S.rv.on=false;if(S.rv.i>=S.pl.length)S.phase='intro'},
+  day1:()=>toDay({kind:'intro'}),speak:()=>speakStart(),
+  tmT:()=>{if(TM.left>0)TM.run=!TM.run;paintT();return 1},tmA:()=>{TM.left+=15;TM.total=Math.max(TM.total,TM.left);TM.run=true;paintT();return 1},
+  spNext:()=>{S.sp.k++;if(S.sp.k>=S.sp.o.length){S.sub='free';startT(S.free)}else startT(S.speak)},
+  toNom:()=>{TM.run=false;S.sub='nom';S.nom=[]},
+  nomT:v=>{v=+v;const a=S.nom,j=a.indexOf(v);if(j>=0)a.splice(j,1);else if(a.length<3)a.push(v)},
+  duel:()=>{S.du={l:S.nom.slice(),k:0,st:0};S.sub='duel';startT(30)},
+  duNext:()=>{const d=S.du;if(d.st===0){d.st=1;startT(45)}else{d.st=0;d.k++;if(d.k>=d.l.length){S.sub='vote';S.vt={};TM.run=false}else startT(30)}},
+  vU:v=>{S.vt[v]=(S.vt[v]||0)+1},vD:v=>{S.vt[v]=Math.max(0,(S.vt[v]||0)-1)},
+  vOk:()=>{const e=Object.entries(S.vt).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);let r=null;if(e.length&&e[0][0]!=='x'&&!(e[1]&&e[1][1]===e[0][1]))r=+e[0][0];S.res=r;S.sub='res';if(r!=null){kill(r,'vote');startT(30)}},
+  huSel:v=>{S.husel=+v},
+  huOk:()=>{const t=S.husel,by=S.hq;P(by).shot=1;S.hq=null;S.husel=null;S.hlog={d:S.day,by,t};kill(t,'hunt');if(S.hq==null&&S.sub!=='res'){const w=win();if(w){S.win=w;S.phase='end'}}},
+  skipDay:()=>nightStart(),night:()=>{TM.run=false;const w=win();if(w){S.win=w;S.phase='end'}else nightStart()},
+  clm:v=>{S.claim={r:v,sel:null}},clSel:v=>{S.claim.sel=+v},clX:()=>{S.claim=null},
+  clOk:()=>{const c=S.claim,p=P(c.sel),s=sc();S.used=S.used||{};let t;if(p.role!==c.r){t=`${p.nm} KHÔNG phải ${s.R[c.r]}. Đó là lời nói dối!`}else if(c.r==='judge'){const v=P(S.res);v.alive=true;v.out=null;if(S.hq===S.res)S.hq=null;S.used.judge=1;t=`${p.nm} đúng là ${s.R.judge}, và đã ân xá cho ${v.nm}. ${v.nm} được sống.`}else{S.mayor=c.sel;t=`${p.nm} đúng là ${s.R.mayor}. Từ giờ phiếu của ${p.nm} tính là 2.`}S.clog={d:S.day,t};S.claim=null},
+  ntGo:()=>{S.nt.k=0;S.nt.on=GM();if(!S.nt.o.length)resolveNight()},ntOn:()=>{S.nt.on=true;S.nt.sel=null;S.nt.done=false},
+  ntSel:v=>{v=+v;const n=S.nt;if(eff(n.o[n.k])==='seer'){const a=Array.isArray(n.sel)?n.sel:[];const j=a.indexOf(v);if(j>=0)a.splice(j,1);else if(a.length<2)a.push(v);n.sel=a}else n.sel=v},
+  ntSkip:()=>{const n=S.nt;n.cho[n.o[n.k]]=null;n.res='Bạn để dành năng lực cho đêm khác.';n.done=true},
+  ntOk:()=>{const n=S.nt,i=n.o[n.k],p=P(i),s=sc(),r=eff(i);S.used=S.used||{};n.cho[i]=Array.isArray(n.sel)?n.sel.slice():n.sel;
+    if(r==='seer'){const [a,b]=n.sel;n.res=`${P(a).nm} và ${P(b).nm} ${fac(P(a))===fac(P(b))?'CÙNG PHE':'KHÁC PHE'}.`;(p.nlog=p.nlog||[]).push(`Đêm ${S.day}: ${n.res}`);n.done=true;return}
+    const j=n.sel,t=P(j),fn=x=>fac(x)==='evil'?'ÁC':fac(x)==='third'?s.T.third.toUpperCase():'THIỆN';
+    if(r==='killer'){n.kp=j;n.res=`Đã chọn ${t.nm}.`}
+    else if(r==='tLead'){n.tk=j;n.res=`Đã chọn ${t.nm}.`}
+    else if(r==='silencer'){n.mu=j;n.res=`${t.nm} sẽ không thể cất lời suốt ngày mai.`}
+    else if(r==='acc'){n.fr=j;n.res=`Đã giá hoạ ${t.nm} cho đêm sau.`}
+    else if(r==='scout'){n.res=`${t.nm} là ${s.R[t.role]}.`}
+    else if(r==='blocker'){n.bl=j;n.res=`Đêm mai năng lực của ${t.nm} sẽ mất tác dụng.`}
+    else if(r==='poisoner'){n.pz=j;S.used.poison=1;n.res=`Bạn đã đầu độc ${t.nm}.`}
+    else if(r==='det'){const v=S.frame===j?'ÁC':['acc','traitor'].includes(t.role)?'THIỆN':fn(t);n.res=`${t.nm} thuộc phe ${v}.`}
+    else if(r==='med'){n.res=`${cap(s.hs)}, ${t.nm} thật sự ở ${t.loc}.`}
+    else if(r==='guard'){n.pr=j;n.res=`Đêm nay bạn bảo vệ ${t.nm}.`}
+    else if(r==='spy'){n.res=`${t.nm} ${NOPOW[t.role]?'KHÔNG có':'CÓ'} năng lực đặc biệt.`}
+    else if(r==='msg'){n.mail.push([j,i]);n.res=`Mật thư đã gửi tới ${t.nm}. Sáng mai họ sẽ biết bạn là người phe Thiện.`}
+    else if(r==='medium'){n.res=`Khi còn sống, ${t.nm} là ${s.R[t.promo?t.was:t.role]}, thuộc phe ${fn(t)}.`}
+    else if(r==='healer'){n.hl=j;S.used.heal=1;n.res=`Sáng mai ${t.nm} sẽ tỉnh lại.`}
+    else if(r==='tracker'){n.tr.push([i,j]);n.res=`Bạn sẽ bám theo ${t.nm}. Sáng mai xem kết quả trong hồ sơ.`}
+    else if(r==='tCharm'){S.used.charm=1;if(t.role==='civ'){n.cm=j;n.res=`Thành công: từ sáng mai ${t.nm} sẽ theo phe bạn.`}else n.res=`Thất bại: ${t.nm} không chịu theo bạn.`}
+    else{n.sus[j]=(n.sus[j]||0)+1;n.res=`Đã ghi tên ${t.nm}.`}
+    if(n.res&&!/^Đã ghi tên/.test(n.res))(p.nlog=p.nlog||[]).push(`Đêm ${S.day}: ${n.res}`);
+    n.done=true},
+  ntNext:()=>{const n=S.nt;n.k++;n.on=GM();n.sel=null;n.done=false;n.res='';if(n.k>=n.o.length)resolveNight()},
+  pk:()=>{S.pk={i:null,on:false}},pkSel:v=>{S.pk.i=+v},pkOn:()=>{S.pk.on=true},pkX:()=>{S.pk=null},
+  again:()=>{S={...DEF,...keep()};start()},
+  reset:()=>{S.roles=false;S.qr=null;if(S.phase!=='end'&&S.phase!=='setup'&&!rs){rs=1;setTimeout(()=>{rs=0;if(S.phase!=='setup')render()},3000);return}rs=0;TM.run=false;S={...DEF,...keep()}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(!f)return;const r=f(b.dataset.v);save();if(r!==1){render();window.scrollTo(0,0)}});
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset.cl==null)return;S.cl=S.cl||{};const i=t.dataset.cl;S.cl[i]=S.cl[i]||{};S.cl[i][t.dataset.k]=t.value;save();t.className='';const c=S.clues;const pos=c.some(x=>x.ty===t.dataset.k&&x.v===t.value),neg=c.some(x=>x.ty==='n'+t.dataset.k&&x.v===t.value);if(t.value)t.className=pos?'hit':neg?'no':''});
+const HM=location.hash.match(/^#p-([a-z0-9]{6,20})$/),HJ=location.hash.match(/^#join=([a-z0-9]{4,12})&tk=([a-z0-9]{6,24})$/);
+if(HJ)pvPeer(HJ[1],HJ[2]);else if(HM)pvBoot(HM[1]);else{window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);initDB()}
+}
+</script>
+</body>
+</html>

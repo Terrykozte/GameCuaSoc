@@ -1,0 +1,21 @@
+{
+  "name": "Game Của Sóc — Đêm Nay Ai Chết?",
+  "short_name": "Game Của Sóc",
+  "description": "Bộ ba trò chơi suy luận xã hội cho nhóm 5–20 người: Ma Sói, Kịch Bản Sát và Đêm Đấu Tố. Chơi ngay trên trình duyệt, hỗ trợ quét mã QR và chơi online.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#110b0f",
+  "theme_color": "#110b0f",
+  "categories": ["games", "entertainment", "social"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
